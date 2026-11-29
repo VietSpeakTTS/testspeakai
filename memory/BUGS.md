@@ -37,3 +37,10 @@ Nguyên nhân: MAS theo âm tiết trên khung 80 ms — 51% âm tiết bị gá
 
 ## B-009 — Lệnh bị chặn khi lọc output bằng `grep -v`
 Auto-mode từ chối lệnh lọc bỏ cảnh báo. **Sửa:** chạy lại không lọc, hoặc đặt script vào repo.
+
+## B-010 — Giọng v1 nghe "ngắn lưỡi", phụ âm nhoè
+Triệu chứng: HF chỉ 0,52 bản thật; Whisper nghe bốc→bốt, Bác sĩ→bọc xí. Chẩn đoán (`diag_ngan_luoi.py`): với độ dài MFA HF = 0,80 (bằng trần codec) — nguyên nhân là **độ dài G1 đóng băng (giọng Mai)** lệch nhịp (phụ âm dài hơn 18%).
+**Sửa:** `train_dur_v1.py` fine-tune `g1.dur` trên nhãn MFA → `dur.pt`; `ReaderV1` tự nạp. HF 0,84, CER 3 câu 25% → 12%.
+
+## B-011 — Trùng tên `model.py` với VietSpeak
+`from synth import ...` trong synth_v1 kéo `model.py` của VietSpeak (đứng trước trong sys.path) → ImportError. **Sửa:** tách `common.py` (SONTINH, hf_ratio) không import model.

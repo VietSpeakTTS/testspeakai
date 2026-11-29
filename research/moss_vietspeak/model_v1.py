@@ -75,12 +75,18 @@ class VSMossHead(nn.Module):
         super().__init__()
         self.cond = CondEncoder()
         self.dec = FlowDecoder()
+        # Điều kiện "rỗng" cho classifier-free guidance (CFG): học khi giấu văn bản đi
+        self.null = nn.Parameter(torch.zeros(1, 1, 320))
 
-    def loss(self, x100, z, t_len):
-        """x100 [B, T*8, IN_CH] (đặc trưng backbone), z [B, T, 512] đã chuẩn hoá."""
+    def loss(self, x100, z, t_len, p_uncond=0.0):
+        """x100 [B, T*8, IN_CH] (đặc trưng backbone), z [B, T, 512] đã chuẩn hoá.
+        p_uncond > 0: thay điều kiện bằng `null` cho một phần câu -> học được nhánh vô điều kiện cho CFG."""
         B, T, _ = z.shape
         pad = torch.arange(T, device=z.device)[None] >= t_len[:, None]
         cond = self.cond(x100, pad)
+        if p_uncond > 0:
+            drop = (torch.rand(B, device=z.device) < p_uncond)[:, None, None]
+            cond = torch.where(drop, self.null.to(cond.dtype).expand_as(cond), cond)
         t = torch.sigmoid(torch.randn(B, device=z.device))
         x0 = torch.randn_like(z)
         tt = t[:, None, None]
@@ -91,14 +97,23 @@ class VSMossHead(nn.Module):
         return (((pred - v) ** 2) * fm).sum() / (fm.sum() * LAT)
 
     @torch.no_grad()
-    def generate(self, x100, steps=8, temp=0.8):
+    def generate(self, x100, steps=8, temp=0.8, cfg=1.0):
+        """cfg > 1: v = v_rỗng + cfg·(v_điều_kiện − v_rỗng) — phóng đại khác biệt do văn bản tạo ra
+        (tách các âm gần nhau như đ/n). Chạy lô 2 nên chậm ~2 lần."""
         T = x100.shape[1] // RATIO
         pad = torch.zeros(1, T, dtype=torch.bool, device=x100.device)
         cond = self.cond(x100, pad)
         x = torch.randn(1, T, LAT, device=x100.device) * temp
+        if cfg != 1.0:
+            cond2, pad2 = torch.cat([cond, self.null.expand_as(cond)]), pad.expand(2, -1)
         for k in range(steps):
             t = torch.full((1,), k / steps, device=x100.device)
-            x = x + self.dec(x, t, cond, pad) / steps
+            if cfg != 1.0:
+                vc, vu = self.dec(x.expand(2, -1, -1), t.expand(2), cond2, pad2).chunk(2)
+                v = vu + cfg * (vc - vu)
+            else:
+                v = self.dec(x, t, cond, pad)
+            x = x + v / steps
         return x
 
 

@@ -35,3 +35,12 @@ Voice encoder ZeroTTS: đưa preview của giọng có sẵn vào, so với `voi
 
 ## L-009 — Phép thử overfit v1 xác nhận nguyên nhân v0
 Cùng dữ liệu, cùng MOSS, cùng flow matching; chỉ đổi căn chỉnh (MAS @12,5 Hz → MFA + backbone VietSpeak): CER câu đã học 68,6% → 13,7% sau 1.500 bước (57 s). Căn chỉnh là nút thắt, không phải decoder hay codec.
+
+## L-010 — Chấm 3 câu là quá nhiễu; chốt bằng ≥10 câu
+Cùng checkpoint v1.1 step20000: 3 câu → 18,1% ("kém"), 10 câu → 15,6% (TỐT NHẤT). Dùng `compare_final.py` để chốt.
+
+## L-011 — CFG là đòn bẩy lớn nhất cho mô hình flow nhỏ, ít dữ liệu
+Cùng model v1.1: không CFG 23,3% → CFG 2,0: 16,4% (CFG 3,0 kém hơn 2,0). Chạy lô 2 trên GPU nên tốc độ gần như không đổi.
+
+## L-012 — Fine-tune từng phần backbone theo giọng
+G1.dur và G2 đóng băng từ giọng khác gây lệch nhịp/thanh điệu. Fine-tune riêng (vài phút, <1,5M tham số) sửa được mà không đụng phần còn lại. Lưu riêng (`bb_v1/`) để không làm lệch đặc trưng của head cũ.

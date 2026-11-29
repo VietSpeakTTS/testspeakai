@@ -24,8 +24,16 @@ class ReaderV1:
         self.dev = dev
         self.vs = VietSpeakLPCNet(); load_backbone_safe(self.vs, VS / "training" / "ckpt_D.pt")
         self.vs.freeze_backbone(); self.vs = self.vs.to(dev).eval()
+        dur_p = os.path.join(os.path.dirname(ckpt), "dur.pt")        # nhánh độ dài đã fine-tune cho giọng này
+        if os.path.exists(dur_p):
+            self.vs.g1.dur.load_state_dict(torch.load(dur_p, map_location=dev, weights_only=True)["dur"])
+            print(f"nạp độ dài riêng của giọng: {dur_p}")
+        g2_p = os.path.join(os.path.dirname(ckpt), "g2.pt")          # cao độ đã fine-tune cho giọng này
+        if os.path.exists(g2_p):
+            self.vs.g2.load_state_dict(torch.load(g2_p, map_location=dev, weights_only=True)["g2"])
+            print(f"nạp cao độ riêng của giọng: {g2_p}")
         ck = torch.load(ckpt, map_location=dev, weights_only=False)
-        self.head = VSMossHead().to(dev).eval(); self.head.load_state_dict(ck["head"])
+        self.head = VSMossHead().to(dev).eval(); self.head.load_state_dict(ck["head"], strict=False)   # bản cũ chưa có `null` (CFG)
         self.mean, self.std, self.step = ck["mean"].to(dev), ck["std"].to(dev), ck["step"]
         self.moss = AutoModel.from_pretrained(r"D:\models\moss-audio-tokenizer-nano", trust_remote_code=True).eval().to(dev)
         self.norm = Normalizer()
@@ -40,14 +48,14 @@ class ReaderV1:
         return [torch.tensor(v, device=self.dev)[None] for v in (ph, tone, pos, bnd, cls)]
 
     @torch.no_grad()
-    def say(self, text, steps=8, temp=0.8, speed=1.0):
+    def say(self, text, steps=8, temp=0.8, speed=1.0, cfg=1.0):
         ph, tone, pos, bnd, cls = self.tokens(text)
         _, dur_log, _, _ = self.vs.g1(ph, tone, pos, bnd, cls)
         dur75 = ((torch.exp(dur_log[0, 0]) - 1.0) / speed).round().long().clamp_min(MIN_FRAMES)
         dur100 = torch.from_numpy(fx.dur75_to_dur100(dur75.cpu().numpy())).to(self.dev)
         x, *_ = self.vs.backbone(ph, tone, pos, bnd, cls, dur75[None], dur100[None])
         T12 = -(-x.shape[-1] // RATIO)
-        z = self.head.generate(fit_frames(x.transpose(1, 2), T12), steps=steps, temp=temp)
+        z = self.head.generate(fit_frames(x.transpose(1, 2), T12), steps=steps, temp=temp, cfg=cfg)
         s = (z[0] * self.std + self.mean).T[None]
         a = self.moss.quantizer.output_proj(s).float(); L = torch.tensor([a.shape[-1]], device=self.dev)
         for mod in self.moss.decoder:
@@ -57,8 +65,7 @@ class ReaderV1:
 
 
 def main():
-    sys.path.insert(0, HERE)
-    from synth import SONTINH, hf_ratio
+    from common import SONTINH, hf_ratio
     ap = argparse.ArgumentParser()
     ap.add_argument("ckpt"); ap.add_argument("text", nargs="?"); ap.add_argument("-o", "--out", default="ra.wav")
     ap.add_argument("--sontinh", action="store_true"); ap.add_argument("--steps", type=int, default=8)

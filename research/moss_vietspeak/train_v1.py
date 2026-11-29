@@ -14,11 +14,20 @@ ap = argparse.ArgumentParser()
 ap.add_argument("data"); ap.add_argument("--steps", type=int, default=30000)
 ap.add_argument("--frames", type=int, default=2400); ap.add_argument("--lr", type=float, default=2e-4)
 ap.add_argument("--save", type=int, default=2000); ap.add_argument("--val", type=int, default=60)
+ap.add_argument("--out", default="ckpt_v1", help="thư mục checkpoint trong data/<giọng>/")
+ap.add_argument("--p-uncond", type=float, default=0.0, help="tỉ lệ giấu điều kiện (CFG), vd 0.1")
+ap.add_argument("--bb", default="ckpt_v1", help="thư mục chứa dur.pt/g2.pt đã fine-tune")
 a = ap.parse_args()
 dev = "cuda"; torch.manual_seed(0); random.seed(0)
-CK = os.path.join(a.data, "ckpt_v1"); os.makedirs(CK, exist_ok=True)
+CK = os.path.join(a.data, a.out); os.makedirs(CK, exist_ok=True)
 
 vs = VietSpeakLPCNet(); load_backbone_safe(vs, VS / "training" / "ckpt_D.pt"); vs.freeze_backbone(); vs = vs.to(dev).eval()
+import shutil
+for name, mod, key in (("dur.pt", vs.g1.dur, "dur"), ("g2.pt", vs.g2, "g2")):      # backbone đã fine-tune cho giọng này
+    pth = os.path.join(a.data, a.bb, name)
+    if os.path.exists(pth):
+        mod.load_state_dict(torch.load(pth, map_location=dev, weights_only=True)[key]); print(f"nạp {pth}", flush=True)
+        if os.path.abspath(os.path.dirname(pth)) != os.path.abspath(CK): shutil.copy(pth, CK)
 
 items = []
 t0 = time.time()
@@ -81,7 +90,7 @@ step, acc, nacc, t0 = 0, 0.0, 0, time.time()
 while step < a.steps:
     for b in batches(train):
         with torch.autocast("cuda", dtype=torch.float16):
-            loss = head.loss(*collate(b))
+            loss = head.loss(*collate(b), p_uncond=a.p_uncond)
         opt.zero_grad(set_to_none=True); scaler.scale(loss).backward()
         scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(head.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sched.step(); step += 1

@@ -50,3 +50,6 @@ Mã giọng không dấu, không cách (`nhongotngao`, `giongadam`, `duyenhamy`)
 
 ## D-014 — Repo GitHub công khai
 2026-11-29. Người dùng chọn đẩy lên `VietSpeakTTS/testspeakai` dạng **public** (dù quy tắc 8 nói private). Tác giả commit: `VietSpeakTTS <VietSpeakTTS@users.noreply.github.com>` (email ẩn). Hệ quả: không bao giờ commit dữ liệu giọng, model, secret; `.gitignore` chặn sẵn.
+
+## D-015 — Cấu hình chính thức hiện tại của giọng `nhongotngao`
+2026-11-29. `ckpt_v1_cfg/step20000.pt` + `dur.pt` + `g2.pt` (cùng thư mục), đọc với **CFG 2,0**, 8 bước, temp 0,8. CER 15,6% trên 10 câu mới.
