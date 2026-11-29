@@ -20,6 +20,8 @@ updated: 2026-11-29
 - [ ] Train v1.1 lâu hơn/thêm dữ liệu? Kiểm lại 'đ→n' trên v1.1 (`diag_am_vi.py`)
 - [ ] Xuất giọng: `D:\models\vietspeak-moss\voices\nhongotngao\{model.pt, voice.json}`
 - [ ] Đo tốc độ trên CPU
+- [ ] (Tuỳ chọn) Phép thử khứ hồi WavTokenizer 75 khung/s vs MOSS-Nano trên 20 câu — xem [[DECISIONS#D-017]]
+- [x] Chống run (B-012): train đầu với F0 điều kiện mạnh (F0 thật lúc train, G2 lúc đọc), kiểm bằng phép dịch F0
 
 ## Sau đó
 - [ ] v2 nhiều giọng có điều kiện vector giọng ZeroTTS ([[DECISIONS#D-010]]); xem dataset VieNeu-TTS-140h (`tools/prepare_manifest.py` có từ trước)

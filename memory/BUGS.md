@@ -44,3 +44,8 @@ Triệu chứng: HF chỉ 0,52 bản thật; Whisper nghe bốc→bốt, Bác s�
 
 ## B-011 — Trùng tên `model.py` với VietSpeak
 `from synth import ...` trong synth_v1 kéo `model.py` của VietSpeak (đứng trước trong sys.path) → ImportError. **Sửa:** tách `common.py` (SONTINH, hf_ratio) không import model.
+
+## B-012 — Giọng v1 nghe "rung, run" (codec thì không)
+Triệu chứng: người dùng nghe `8_model.wav` run, `8_codec.wav` không. Run cao độ (lệch khỏi đường mượt 90 ms): gốc 7,6 / codec 8,5 / model **21** cent.
+Nguyên nhân: **đầu MOSS bỏ qua F0 của G2** — dịch logF0 +0,3 (≈+5 nửa cung) → F0 ra không đổi (282 Hz). F0 chỉ chiếm 1/213 kênh, nhân 0,2 → model tự "bịa" cao độ từ nhiễu ở mỗi khung 80 ms. Làm mượt F0 G2 hay snap về lưới mã (21→16) đều không chữa được.
+**Sửa (đề xuất):** train lại đầu với F0 là điều kiện mạnh (kênh riêng, chuẩn hoá, F0 THẬT lúc train), xem [[TASKS]]. File: `thu_snap.py`, `thu_muot_f0.py`, `diag_rung.py`.

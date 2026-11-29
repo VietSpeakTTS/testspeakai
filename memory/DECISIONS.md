@@ -53,3 +53,17 @@ Mã giọng không dấu, không cách (`nhongotngao`, `giongadam`, `duyenhamy`)
 
 ## D-015 — Cấu hình chính thức hiện tại của giọng `nhongotngao`
 2026-11-29. `ckpt_v1_cfg/step20000.pt` + `dur.pt` + `g2.pt` (cùng thư mục), đọc với **CFG 2,0**, 8 bước, temp 0,8. CER 15,6% trên 10 câu mới.
+
+## D-016 — v1.2: nhánh cao độ riêng (thay thế cấu hình D-015)
+Giọng `nhongotngao` dùng `data/nho_ngot_ngao/ckpt_v1_f0/step20000.pt` (+dur.pt, g2.pt cùng thư mục), cfg 2.0, 8 bước, temp 0,8. Train: `train_v1.py --f0 --p-uncond 0.1 --bb bb_v1` (F0 thật lúc train, 30% dùng F0 G2).
+Lý do: sửa B-012. Run câu 8: 20,8 → 15,1 cent (gốc 7,6); dịch F0 +5 nửa cung → đầu ra +3,2 (bản cũ +0,0); CER 10 câu 15,8% (cũ 15,6%; step18000 14,0%). Người dùng nghe: chữ "đơn" hết rung.
+
+## D-017 — MỐC "MOSS-Nano" (2026-11-29) — điểm quay lại trước khi thử codec khác
+> [!info] Git tag `moss-nano-v1.2`. Quay lại: `git checkout moss-nano-v1.2` (mã + bộ nhớ); dữ liệu/checkpoint không nằm trong git — giữ nguyên các thư mục dưới.
+
+- **Codec:** MOSS-Audio-Tokenizer-Nano `D:\models\moss-audio-tokenizer-nano` (HF commit 6aa02b01…), 48 kHz, 12,5 khung/s, 16 tầng RLFQ. Đầu model sinh vector RVQ 512 chiều liên tục → `output_proj` → decoder.
+- **Giọng chính thức:** `data/nho_ngot_ngao/ckpt_v1_f0/step20000.pt` + `dur.pt` + `g2.pt` ([[#D-016 — v1.2: nhánh cao độ riêng (thay thế cấu hình D-015)]]), cfg 2.0, 8 bước Euler, temp 0,8. Dữ liệu: `data/nho_ngot_ngao/{raw,vs_feats,v1,mfa_textgrid,mfa_model.zip}`.
+- **Số đo tại mốc:** CER 10 câu mới 15,8% (step18000: 14,0%); run cao độ 15,1 cent (gốc 7,6); tốc độ 0,089 s/s GPU; phổ thiếu trầm −2 dB / ấm −1,3 dB, dư 1–4 kHz; codec khứ hồi ≈ bản gốc (trần chất lượng không phải vấn đề).
+- **Điểm yếu còn lại:** khung 80 ms thô → phụ âm/chuyển âm gắt ("đ"), giọng mỏng hơn bản thu.
+- **Đang cân nhắc:** WavTokenizer (24 kHz, 75 khung/s, 1 bộ mã) — CHỈ đổi sau phép thử khứ hồi so với MOSS ([[LESSONS#L-001]]). Nếu đổi: ghi D-mới "thay thế D-017".
+- v2 cách A (nhiều giọng) đang làm trên MOSS-Nano: `train_v2.py`, `synth_v2.py`, `spk_v2.py`, `pipeline_v2.sh` (chưa chạy thử).

@@ -7,7 +7,7 @@ import argparse, glob, os, random, sys, time, pathlib
 import numpy as np, torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model_v1 import VietSpeakLPCNet, VSMossHead, load_backbone_safe, fit_frames, LAT, RATIO, VS  # noqa: E402
+from model_v1 import VietSpeakLPCNet, VSMossHead, load_backbone_safe, fit_frames, f0_feat, LAT, RATIO, VS  # noqa: E402
 from train_utils import codes_to_lat                                                              # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -17,6 +17,9 @@ ap.add_argument("--save", type=int, default=2000); ap.add_argument("--val", type
 ap.add_argument("--out", default="ckpt_v1", help="thư mục checkpoint trong data/<giọng>/")
 ap.add_argument("--p-uncond", type=float, default=0.0, help="tỉ lệ giấu điều kiện (CFG), vd 0.1")
 ap.add_argument("--bb", default="ckpt_v1", help="thư mục chứa dur.pt/g2.pt đã fine-tune")
+ap.add_argument("--f0", action="store_true", help="B-012: nhánh cao độ riêng (F0 thật lúc train)")
+ap.add_argument("--p-g2", type=float, default=0.3, help="tỉ lệ dùng F0 của G2 thay F0 thật (cho quen lúc đọc)")
+ap.add_argument("--f0-noise", type=float, default=0.05, help="nhiễu Gauss thêm vào logF0 chuẩn hoá")
 a = ap.parse_args()
 dev = "cuda"; torch.manual_seed(0); random.seed(0)
 CK = os.path.join(a.data, a.out); os.makedirs(CK, exist_ok=True)
@@ -31,13 +34,23 @@ for name, mod, key in (("dur.pt", vs.g1.dur, "dur"), ("g2.pt", vs.g2, "g2")):   
 
 items = []
 t0 = time.time()
+mu = sd = None
+if a.f0:                                                   # thống kê logF0 có thanh của giọng
+    allf = np.concatenate([(lambda y: y["logf0"][y["vuv"] > 0.5])(np.load(f)) for f in glob.glob(os.path.join(a.data, "vs_feats", "*.npz"))])
+    mu, sd = float(allf.mean()), float(allf.std()); print(f"logF0 giọng: mu {mu:.3f} ({np.exp(mu):.0f} Hz) sd {sd:.3f}", flush=True)
 for f in sorted(glob.glob(os.path.join(a.data, "v1", "*.npz"))):
     z = np.load(f)
     t = lambda k: torch.from_numpy(np.asarray(z[k], np.int64))[None].to(dev)
     with torch.no_grad():
-        x, *_ = vs.backbone(t("ph"), t("tone"), t("pos"), t("bnd"), t("cls"), t("dur75"), t("dur100"))
+        x, _, g2f, g2v = vs.backbone(t("ph"), t("tone"), t("pos"), t("bnd"), t("cls"), t("dur75"), t("dur100"))
     lat = codes_to_lat(z["codes"])                         # (T12, 512)
-    items.append({"id": pathlib.Path(f).stem, "x": fit_frames(x.transpose(1, 2), lat.shape[0])[0].half(), "z": lat})
+    it = {"id": pathlib.Path(f).stem, "x": fit_frames(x.transpose(1, 2), lat.shape[0])[0].half(), "z": lat}
+    if a.f0:
+        y = np.load(os.path.join(a.data, "vs_feats", it["id"] + ".npz")); T100, T12 = x.shape[-1], lat.shape[0]
+        assert len(y["logf0"]) == g2f.shape[-1], (it["id"], len(y["logf0"]), g2f.shape)
+        it["fr"] = f0_feat(y["logf0"], y["vuv"], T100, T12, mu, sd)[0].to(dev)
+        it["fg"] = f0_feat(g2f[0, 0].cpu().numpy(), g2v[0, 0].cpu().numpy(), T100, T12, mu, sd, fill=False)[0].to(dev)
+    items.append(it)
 allz = torch.cat([it["z"] for it in items]); mean, std = allz.mean(0), allz.std(0).clamp(min=1e-3)
 for it in items:
     it["z"] = ((it["z"] - mean) / std).half()
@@ -60,12 +73,19 @@ def batches(pool):
 def collate(b):
     T = max(len(x["z"]) for x in b)
     X = torch.zeros(len(b), T * RATIO, b[0]["x"].shape[-1], device=dev); Z = torch.zeros(len(b), T, LAT, device=dev)
+    Fz = torch.zeros(len(b), T * RATIO, 2, device=dev)
     for i, it in enumerate(b):
         n = len(it["z"]); X[i, : n * RATIO] = it["x"].float(); Z[i, :n] = it["z"].float()
-    return X, Z, torch.tensor([len(x["z"]) for x in b], device=dev)
+        if a.f0:
+            fe = it["fg"] if (train_mode and random.random() < a.p_g2) else it["fr"]
+            Fz[i, : n * RATIO] = fe
+    if a.f0 and train_mode and a.f0_noise > 0:
+        Fz[..., 0] += torch.randn_like(Fz[..., 0]) * a.f0_noise
+    return X, Z, torch.tensor([len(x["z"]) for x in b], device=dev), (Fz if a.f0 else None)
 
 
-head = VSMossHead().to(dev)
+head = VSMossHead(use_f0=a.f0).to(dev)
+train_mode = True
 opt = torch.optim.AdamW(head.parameters(), lr=a.lr, betas=(0.9, 0.98), weight_decay=0.01)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, s / 1000) * max(0.05, 1 - s / a.steps))
 scaler = torch.amp.GradScaler()
@@ -73,16 +93,17 @@ g = torch.Generator(device=dev)
 
 
 def save(p, step):
-    torch.save({"head": head.state_dict(), "step": step, "mean": mean.cpu(), "std": std.cpu()}, p)
+    torch.save({"head": head.state_dict(), "step": step, "mean": mean.cpu(), "std": std.cpu(), "use_f0": a.f0, "f0_mu": mu, "f0_sd": sd}, p)
 
 
 @torch.no_grad()
 def validate():
-    head.eval(); tot = n = 0
+    global train_mode
+    head.eval(); tot = n = 0; train_mode = False
     torch.manual_seed(1234)                                  # cố định nhiễu/t -> số val so sánh được giữa các mốc
     for b in batches(val):
-        tot += head.loss(*collate(b)).item(); n += 1
-    head.train(); torch.manual_seed(int(time.time()))
+        X, Z, L, Fz = collate(b); tot += head.loss(X, Z, L, f0=Fz).item(); n += 1
+    head.train(); train_mode = True; torch.manual_seed(int(time.time()))
     return tot / n
 
 
@@ -90,7 +111,7 @@ step, acc, nacc, t0 = 0, 0.0, 0, time.time()
 while step < a.steps:
     for b in batches(train):
         with torch.autocast("cuda", dtype=torch.float16):
-            loss = head.loss(*collate(b), p_uncond=a.p_uncond)
+            X, Z, L, Fz = collate(b); loss = head.loss(X, Z, L, p_uncond=a.p_uncond, f0=Fz)
         opt.zero_grad(set_to_none=True); scaler.scale(loss).backward()
         scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(head.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sched.step(); step += 1

@@ -44,3 +44,6 @@ Cùng model v1.1: không CFG 23,3% → CFG 2,0: 16,4% (CFG 3,0 kém hơn 2,0). C
 
 ## L-012 — Fine-tune từng phần backbone theo giọng
 G1.dur và G2 đóng băng từ giọng khác gây lệch nhịp/thanh điệu. Fine-tune riêng (vài phút, <1,5M tham số) sửa được mà không đụng phần còn lại. Lưu riêng (`bb_v1/`) để không làm lệch đặc trưng của head cũ.
+
+## L-013 — Kiểm tra model có THẬT SỰ dùng một điều kiện không
+Fine-tune G2 (pitch 358→148 cent) tưởng giúp v1.1, nhưng đầu MOSS bỏ qua F0 hoàn toàn (dịch +5 nửa cung → đầu ra y nguyên). Cải thiện v1.1 là nhờ CFG. Bài học: với mỗi đầu vào điều kiện, làm phép thử "nhiễu/dịch đầu vào → đầu ra có đổi không" trước khi tối ưu nó. Kênh nhỏ trộn giữa 213 kênh dễ bị bỏ qua.

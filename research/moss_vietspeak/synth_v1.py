@@ -9,7 +9,7 @@ from transformers import AutoModel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from model_v1 import VietSpeakLPCNet, VSMossHead, load_backbone_safe, fit_frames, RATIO, VS   # noqa: E402
+from model_v1 import VietSpeakLPCNet, VSMossHead, load_backbone_safe, fit_frames, f0_feat, RATIO, VS   # noqa: E402
 sys.path.insert(0, str(VS / "training" / "lpcnet"))
 import features as fx                                                                       # noqa: E402
 from vietspeak.frontend.phonemizer.g2p import text_to_phonemes                              # noqa: E402
@@ -33,7 +33,8 @@ class ReaderV1:
             self.vs.g2.load_state_dict(torch.load(g2_p, map_location=dev, weights_only=True)["g2"])
             print(f"nạp cao độ riêng của giọng: {g2_p}")
         ck = torch.load(ckpt, map_location=dev, weights_only=False)
-        self.head = VSMossHead().to(dev).eval(); self.head.load_state_dict(ck["head"], strict=False)   # bản cũ chưa có `null` (CFG)
+        self.use_f0 = bool(ck.get("use_f0", False)); self.f0_mu, self.f0_sd = ck.get("f0_mu"), ck.get("f0_sd")
+        self.head = VSMossHead(use_f0=self.use_f0).to(dev).eval(); self.head.load_state_dict(ck["head"], strict=False)   # bản cũ chưa có `null` (CFG)
         self.mean, self.std, self.step = ck["mean"].to(dev), ck["std"].to(dev), ck["step"]
         self.moss = AutoModel.from_pretrained(r"D:\models\moss-audio-tokenizer-nano", trust_remote_code=True).eval().to(dev)
         self.norm = Normalizer()
@@ -48,14 +49,19 @@ class ReaderV1:
         return [torch.tensor(v, device=self.dev)[None] for v in (ph, tone, pos, bnd, cls)]
 
     @torch.no_grad()
-    def say(self, text, steps=8, temp=0.8, speed=1.0, cfg=1.0):
+    def say(self, text, steps=8, temp=0.8, speed=1.0, cfg=1.0, f0_shift=0.0):
+        """f0_shift: dịch cao độ (nửa cung) — chỉ có tác dụng với checkpoint có nhánh cao độ (use_f0)."""
         ph, tone, pos, bnd, cls = self.tokens(text)
         _, dur_log, _, _ = self.vs.g1(ph, tone, pos, bnd, cls)
         dur75 = ((torch.exp(dur_log[0, 0]) - 1.0) / speed).round().long().clamp_min(MIN_FRAMES)
         dur100 = torch.from_numpy(fx.dur75_to_dur100(dur75.cpu().numpy())).to(self.dev)
-        x, *_ = self.vs.backbone(ph, tone, pos, bnd, cls, dur75[None], dur100[None])
+        x, _, f0_75, vuv_75 = self.vs.backbone(ph, tone, pos, bnd, cls, dur75[None], dur100[None])
         T12 = -(-x.shape[-1] // RATIO)
-        z = self.head.generate(fit_frames(x.transpose(1, 2), T12), steps=steps, temp=temp, cfg=cfg)
+        f0 = None
+        if self.use_f0:
+            lf = f0_75[0, 0].cpu().numpy() + f0_shift * np.log(2) / 12
+            f0 = f0_feat(lf, vuv_75[0, 0].cpu().numpy(), x.shape[-1], T12, self.f0_mu, self.f0_sd, fill=False).to(self.dev)
+        z = self.head.generate(fit_frames(x.transpose(1, 2), T12), steps=steps, temp=temp, cfg=cfg, f0=f0)
         s = (z[0] * self.std + self.mean).T[None]
         a = self.moss.quantizer.output_proj(s).float(); L = torch.tensor([a.shape[-1]], device=self.dev)
         for mod in self.moss.decoder:

@@ -44,3 +44,7 @@ updated: 2026-11-29
 - Chuyển sang v1 (VietSpeak backbone + MFA).
 - Dựng hệ thống bộ nhớ `memory/` + CLAUDE.md, khởi tạo git, đẩy lên GitHub (public).
 - v1: MFA (43 phút), overfit 16 câu đạt, train 30k; chẩn đoán "ngắn lưỡi" (độ dài G1) và "đ→n"; fine-tune g1.dur + G2; v1.1 với CFG -> CER 15,6%.
+- So sánh 1 âm tiết "đợi" (`diag_mot_am.py`): codec gần như y bản gốc (sai mel 0,45–0,54); model sai gấp 2–2,4 lần (đ 1,16, ow 0,74, j 1,16). Cao độ đúng (252/250/246 Hz). Model: sau đoạn đóng của "đ" âm bật ra đột ngột, thiếu đoạn chuyển formant; nguyên âm to hơn ~3 dB. → lỗi nằm ở model, không phải codec.
+- Câu 8 "Em đã thanh toán…" (seen): Whisper nghe cả bản GỐC là "thành toàn" → lỗi Whisper. Người dùng thấy model "rung, run": đo 12 câu (`diag_rung.py`) jitter p90 gốc 68 / codec 77 / model 80 cent; không rung 12,5 Hz; temp 0,3–0,8 & 16 bước không đổi → phần lớn do codec MOSS-Nano. Script mới: `so_sanh_cau.py`, `diag_rung.py`.
+- Truy nguyên "run" (B-012): đầu MOSS bỏ qua F0 của G2 → tự bịa cao độ → run 21 cent (gốc 7,6). Snap lưới mã chỉ giảm còn 16.
+- v1.2 (`ckpt_v1_f0`, nhánh F0 riêng): run câu 8 20,8→15,1 cent, model đã nghe theo F0 (+5 nửa cung → +3,2), CER 15,8% (step18000 14,0%). Đo âm trầm (`diag_tram.py`): model thiếu 60–200 Hz −2 dB, 200–500 −1,3 dB, dư 1–4 kHz +1,5–1,9 dB; codec không lệch → thử EQ bù (`eq_sau.wav`). Bắt đầu v2 cách A: tải 23 giọng vieneu (`tai_v2.sh`), viết `spk_v2.py`, `train_v2.py`, `synth_v2.py`, `pipeline_v2.sh`.
