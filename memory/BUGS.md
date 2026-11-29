@@ -1,7 +1,7 @@
 ---
 title: Lỗi và cách khắc phục
 tags: [memory, bugs]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Lỗi đã gặp
@@ -49,3 +49,21 @@ Triệu chứng: HF chỉ 0,52 bản thật; Whisper nghe bốc→bốt, Bác s�
 Triệu chứng: người dùng nghe `8_model.wav` run, `8_codec.wav` không. Run cao độ (lệch khỏi đường mượt 90 ms): gốc 7,6 / codec 8,5 / model **21** cent.
 Nguyên nhân: **đầu MOSS bỏ qua F0 của G2** — dịch logF0 +0,3 (≈+5 nửa cung) → F0 ra không đổi (282 Hz). F0 chỉ chiếm 1/213 kênh, nhân 0,2 → model tự "bịa" cao độ từ nhiễu ở mỗi khung 80 ms. Làm mượt F0 G2 hay snap về lưới mã (21→16) đều không chữa được.
 **Sửa (đề xuất):** train lại đầu với F0 là điều kiện mạnh (kênh riêng, chuẩn hoá, F0 THẬT lúc train), xem [[TASKS]]. File: `thu_snap.py`, `thu_muot_f0.py`, `diag_rung.py`.
+
+## B-013 — Bộ sinh độ dài flow (`prosody_flow.py`) học thuộc
+Triệu chứng: `dur_flow` train loss 1,13→0,29 nhưng val 0,88 (bước 2000) → 1,50 (bước 12000). Nguyên nhân: ~3.100 câu × ~30 âm vị là ít cho mạng 4 lớp d=192. **Sửa:** đo val mỗi 500 bước (TB 4 hạt nhiễu), chỉ lưu bản val tốt nhất; 6000 bước.
+
+## B-014 — MFA align v2 chỉ ra 1.904/6.000 TextGrid (giọng nam gần như hỏng) — ĐÃ SỬA: beam 100/400 → 6.000/6.000
+Triệu chứng: giọng nữ đủ 300 câu, giọng nam chỉ 4–15 câu (`pipeline_v2.sh` bước 3). Không có lỗi trong log, MFA im lặng bỏ câu không căn được. Nguyên nhân: `mfa_model.zip` train trên MỘT giọng nữ (nho) → beam mặc định không tìm được đường cho giọng nam. **Sửa:** `mfa align ... --beam 100 --retry_beam 400`; nếu vẫn thiếu thì `mfa train` trên toàn bộ corpus v2. Bài học: luôn đếm số TextGrid/giọng sau MFA.
+
+## B-015 — ZeroTTS cắt ngang chữ cuối câu ("dáng đi" nghe hụt)
+- **Triệu chứng:** chữ cuối câu bị hụt/cụt; 50 ms cuối file vẫn ~−20 dB (đang nói thì dừng).
+- **Nguyên nhân:** `synthesize(eoa_extra_frames=1)` mặc định — chỉ giữ 1 khung (80 ms) sau khi model báo <eoa>, chưa đủ cho phần nhả âm.
+- **Sửa:** `eoa_extra_frames=3` (240 ms) để chữ cuối nói trọn; nhưng khung thêm sinh tiếng lạ SAU khoảng lặng ở 7/19 câu (5 khung còn tệ hơn) → `tools/zt_duoi.py: sua_duoi()` cắt tại khoảng lặng đầu tiên (≥60 ms < −60 dB) trong 0,45 s cuối + fade 10 ms. Kiểm 19 câu Adam dai: 19/19 tắt về im lặng, không tiếng lạ.
+- **File:** tools/zt_duoi.py, tools/zerotts_nhanh.py, research/so_sanh_adam_dai/gen.py
+
+## B-016 — `chuan_dau()` làm mất dấu phẩy/chấm (ký tự \x01)
+- **Triệu chứng:** ZeroTTS đọc liền, không ngắt nghỉ; `chuan_dau("a , b .")` trả về chuỗi có ký tự vô hình thay cho dấu.
+- **Nguyên nhân:** viết hàm bằng heredoc Python lồng nhau, `r"\1"` bị hiểu thành ký tự `\x01` (lại là bẫy thoát chuỗi như B-005).
+- **Sửa:** `lambda m: m.group(1)` thay cho chuỗi thay thế `\1`; kiểm bằng chạy thử in `repr()`.
+- **File:** tools/zt_duoi.py

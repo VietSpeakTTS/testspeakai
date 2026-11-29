@@ -1,7 +1,7 @@
 ---
 title: Nhiệm vụ
 tags: [memory, tasks]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Nhiệm vụ
@@ -19,20 +19,30 @@ updated: 2026-11-29
 - [x] Nếu nhịp sai: fine-tune `g1.dur` trên nhãn MFA (như `--train-dur` của VietSpeak)
 - [ ] Train v1.1 lâu hơn/thêm dữ liệu? Kiểm lại 'đ→n' trên v1.1 (`diag_am_vi.py`)
 - [ ] Xuất giọng: `D:\models\vietspeak-moss\voices\nhongotngao\{model.pt, voice.json}`
-- [ ] Đo tốc độ trên CPU
+- [x] Đo tốc độ trên CPU (2026-11-30: VietSpeak gốc RTF 0,20; ZeroTTS 4-bit 0,24–0,54; LiquidCodec 0,35 — `research/so_sanh_tocdo/`)
 - [ ] (Tuỳ chọn) Phép thử khứ hồi WavTokenizer 75 khung/s vs MOSS-Nano trên 20 câu — xem [[DECISIONS#D-017]]
 - [x] Chống run (B-012): train đầu với F0 điều kiện mạnh (F0 thật lúc train, G2 lúc đọc), kiểm bằng phép dịch F0
 
 ## Sau đó
-- [ ] v2 nhiều giọng có điều kiện vector giọng ZeroTTS ([[DECISIONS#D-010]]); xem dataset VieNeu-TTS-140h (`tools/prepare_manifest.py` có từ trước)
-- [ ] Dùng lại `mfa_model.zip` với `mfa align` cho giọng mới (nhanh hơn `mfa train`)
-- [ ] Gộp pipeline thành 1 lệnh `train_giong.bat <nguồn> <tên>`
+- [x] v2 nhiều giọng cách A (vector ZeroTTS, 20 giọng): đọc rõ nhưng âm sắc chỉ 0,32–0,55 ([[LESSONS#L-019 — Thước đo âm sắc đúng: x-vector VieNeu `speaker_encoder.onnx` (192 chiều) (2026-11-29)]]) — cần nhiều giọng hơn hẳn
+- [x] Dùng lại `mfa_model.zip` với `mfa align` cho giọng mới — song song 12 tiến trình, 3091 câu ~3 phút ([[LESSONS#L-023 — Train VietSpeak gốc NHANH: song song + GPU theo lô (2026-11-30)]])
+- [x] Gộp pipeline VietSpeak gốc thành 1 lệnh: `sh research/vietspeak_nhanh/train_giong_nhanh.sh <giọng>` (~10–20 phút, G2 + độ dài riêng — [[DECISIONS#D-021 — MỖI GIỌNG có G2 (cao độ) + G1.dur (độ dài) RIÊNG, lưu kèm giọng (2026-11-30)]])
 
-## ZeroTTS (tạm hoãn)
-- [ ] Tối ưu: batch nhiều câu / INT8 / bản C++-GGUF chính hãng
+## ZeroTTS
+- [x] Tối ưu CPU: 4-bit MatMulNBits + đọc song song đoạn 15 s (`tools/zerotts_nhanh.py`, `D:\models\zerotts_w4`) — [[DECISIONS#D-020 — Đường đọc nhanh chất lượng cao = ZeroTTS 8-bit + song song câu (2026-11-29)]], L-020/L-021
+- [x] Sửa hụt chữ cuối / tiếng lạ đuôi câu / dừng sớm / dấu câu ([[BUGS#B-015 — ZeroTTS cắt ngang chữ cuối câu ("dáng đi" nghe hụt)]], [[BUGS#B-016]])
+- [ ] **Chấm phép thử bỏ chữ 100 câu** (đã sinh `research/thu_bo_chu/{goc,sua}`, chưa chấm — người dùng bảo dừng): `.venv-tts\Scripts\python research\thu_bo_chu\cham.py goc sua`
+- [ ] (Tuỳ chọn) Chế độ "kiểm tra kỹ": nhận dạng lại từng câu, thiếu chữ thì đọc lại (chậm hơn 30–50%)
 - [ ] Giới hạn `max_frames` theo số âm tiết để chặn đọc lan man
+- [ ] Bộ cài 700 giọng: bỏ preview.wav (480 KB/giọng) hoặc nén ogg — vector giọng chỉ 30 KB
+
+## LiquidCodec / bản gộp (đề xuất, chờ người dùng)
+- [ ] Quy trình train nhanh 1 lệnh cho LiquidCodec (~25–30 phút/giọng; tự dừng sớm theo val) — đã đề xuất, chưa làm
+- [ ] Hướng gộp VietSpeak (độ dài/G2/flow) + ZeroTTS (vector giọng, codec 48 kHz) — đã phác, chưa làm
+- [ ] Vocos-LPC48 (vocoder GAN 24–48 kHz cho VietSpeak, ước 6–14 giờ GPU) — chờ quyết định
 
 ## Dọn dẹp
+- [ ] `data/ngochuyen/v1` là bản chép của `liq/` (dùng cho G2/flow) — có thể bỏ khi xong
 - [ ] `voice_samples/duyen_ha_my/` (749 clip, 210 MB, chỉ dùng 9) — hỏi người dùng trước khi xoá
 - [ ] `C:\Users\Admin\Documents\MFA\` (file tạm MFA) sau khi xong v1
 - [ ] Checkpoint v0 `data/nho_ngot_ngao/ckpt/` (~330 MB mỗi file)

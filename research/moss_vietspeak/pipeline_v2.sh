@@ -21,7 +21,7 @@ sort -u $V2/mfa_tudien_v2.txt -o $V2/mfa_tudien_v2.txt   # gộp, bỏ trùng (G
 if [ ! -d $V2/mfa_tg ]; then
   echo "2) MFA align $(date +%H:%M)"
   $CONDA run --no-capture-output -n mfa mfa align $(cygpath -w $V2/mfa_corpus) "D:/phanmem/claude/doctiengviet/data/v2/mfa_tudien_v2.txt" \
-     "D:/phanmem/claude/doctiengviet/data/nho_ngot_ngao/mfa_model.zip" $(cygpath -w $V2/mfa_tg) --clean --no_use_mp -j 6 > $V2/mfa_align.log 2>&1
+     "D:/phanmem/claude/doctiengviet/data/nho_ngot_ngao/mfa_model.zip" $(cygpath -w $V2/mfa_tg) --clean --no_use_mp -j 6 --beam 100 --retry_beam 400 > $V2/mfa_align.log 2>&1
   echo "   xong $(date +%H:%M): $(find $V2/mfa_tg -name '*.TextGrid' | wc -l) TextGrid"
 fi
 for ma in $(cat $V2/train_list.txt); do

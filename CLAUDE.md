@@ -30,6 +30,7 @@ Nghiên cứu & công cụ TTS tiếng Việt: ZeroTTS (động cơ hiện tại
 8. **Push** lên GitHub (repo private) chỉ khi người dùng cho phép. Remote: `origin` (xem `git remote -v`).
 9. **Không lưu API key, mật khẩu, token, secret** trong code, bộ nhớ hay commit. Không commit dữ liệu giọng/model (đã có `.gitignore`).
 10. **Sau khi context bị compact:** đọc lại `memory/TASKS.md` + trạng thái trong `memory/PROGRESS.md`, rồi các mục DECISIONS/BUGS liên quan đến việc đang dở.
+11. **Đường dẫn Windows / dấu `\`:** không viết `\` trong heredoc hay chuỗi Python thường (`\v`, `\t`, `\1` thành ký tự điều khiển — B-005, B-016). Dùng `/`, chuỗi `r"..."` trong file viết bằng Write/Edit; sau khi ghi file bằng script, kiểm: `grep -rlP '[\x00-\x08\x0b\x0c\x0e-\x1f]' memory tools research`.
 
 ## Định dạng bộ nhớ (tương thích Obsidian)
 - Mỗi file có YAML frontmatter (`title`, `tags`, `updated`) — cập nhật `updated` khi sửa.

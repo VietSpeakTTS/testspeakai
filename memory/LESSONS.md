@@ -1,7 +1,7 @@
 ---
 title: Kinh nghiệm kỹ thuật
 tags: [memory, lessons]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Kinh nghiệm
@@ -47,3 +47,68 @@ G1.dur và G2 đóng băng từ giọng khác gây lệch nhịp/thanh điệu. 
 
 ## L-013 — Kiểm tra model có THẬT SỰ dùng một điều kiện không
 Fine-tune G2 (pitch 358→148 cent) tưởng giúp v1.1, nhưng đầu MOSS bỏ qua F0 hoàn toàn (dịch +5 nửa cung → đầu ra y nguyên). Cải thiện v1.1 là nhờ CFG. Bài học: với mỗi đầu vào điều kiện, làm phép thử "nhiễu/dịch đầu vào → đầu ra có đổi không" trước khi tối ưu nó. Kênh nhỏ trộn giữa 213 kênh dễ bị bỏ qua.
+
+## L-014 — So sánh codec khứ hồi (10 câu: nho + 3 giọng chưa train), 2026-11-29
+| codec | sr | khung/s | giống giọng* | sai mel | run | giải mã GPU / CPU (s/s) |
+|---|---|---|---|---|---|---|
+| MOSS-Nano | 48k | 12,5 | 0,999 | 0,820 | 8,0 | 0,0068 / 0,097 |
+| WavTokenizer large-75 | 24k | 75 | 0,992 | 0,812 | 7,5 | **0,0032 / 0,059** |
+| Qwen3-TTS-Tokenizer-12Hz | 24k | 12,5 | 0,996 | **0,626** | 8,8 | 0,0274 / **0,50** |
+*cosine vector giọng ZeroTTS — thang "dễ tính", mọi codec > 0,98. Không codec nào mất trầm/ấm (±0,5 dB). Qwen3 tái tạo sát nhất nhưng giải mã CPU chậm gấp 5–8 lần → trái ưu tiên tốc độ. Script `thu_wavtok.py`, file nghe `out_v1/wavtok/`.
+
+## L-015 — VieNeu-TTS xử lý thanh điệu / vần / ngắt nghỉ thế nào (đọc mã `D:\models\vieneu-src`, commit 2e3532fd, 2026-11-26)
+- **Văn bản:** `sea-g2p` (cùng tác giả) chuẩn hoá + phiên âm (thanh điệu nằm trong chuỗi âm vị). Tách câu trên văn bản THÔ trước rồi mới chuẩn hoá (để `"…?"` trong ngoặc không bị cắt sai). `punc_norm` chỉ chốt ở cấp chunk: câu < 5 từ ép dấu cuối về ".", câu dài thiếu dấu thì thêm "."; KHÔNG chốt ở cấp câu để giữ ngữ điệu hỏi.
+- **Chunk:** gói câu ≤ 256 ký tự (đo SAU chuẩn hoá), chunk < 20 ký tự gộp vào hàng xóm (chunk 1–2 từ làm model AR ảo giác).
+- **Ngắt nghỉ giữa chunk = luật cứng:** đoạn 0,70 s, hết câu (.!?) 0,50 s, trong câu (,;:) 0,30 s; cắt lặng model tự sinh ở mép (giữ 40 ms, fade 15 ms) rồi chèn đủ khoảng nghỉ.
+- **Thanh điệu/nhịp TRONG câu: KHÔNG mô hình hoá tường minh** — model tự học từ dữ liệu lớn. v3 Turbo: backbone Qwen3 tự hồi quy sinh mã MOSS-Nano 48 kHz (giống ZeroTTS). v3 Nano: flow matching 48M, 24 kHz, chỉ dự đoán TỔNG thời lượng câu (log giây), căn chỉnh ngầm; cfg 3.0, 16 bước Euler, "sway sampling"; clone = speaker encoder + reference encoder (mã codec của clip mẫu → phong cách/ngữ điệu).
+- Khác dự án mình: mình dùng G1 (độ dài từng âm vị) + G2 (cao độ) TƯỜNG MINH → hợp với ít dữ liệu; VieNeu cần dữ liệu lớn.
+
+## L-016 — sea-g2p (bộ chuyển chữ→phiên âm của VieNeu), đọc mã `D:\models\sea-g2p-src` commit b98ca19a (2026-11-26)
+- Lõi Rust (gọi từ Python/C), từ điển nhị phân 62 MB (`sea_g2p.bin`) + luật; tiếng Việt/Thái/Indonesia + chen tiếng Anh.
+- **Chuẩn hoá rất kỹ:** số, thập phân, tiền tệ, %, ngày giờ, đơn vị, công thức, số La Mã, viết tắt, email/URL, tên thương hiệu (`brands.tsv`), từ tiếng Anh bọc `<en>…</en>` đọc theo phiên âm Anh; từ lạ tách bằng quy hoạch động ("vietinbank" → viet in bank).
+- **Đầu ra:** IPA kiểu espeak, mỗi âm tiết cách nhau 1 dấu cách, thanh điệu = ký tự cuối (ɜ sắc, 2 huyền, 4 hỏi, 5 ngã, 6 nặng, ngang không ký hiệu). **Có dấu trọng âm:** `ˈ` âm tiết mang nghĩa, `ˌ` hư từ đọc nhẹ (là, từ, không, đến…) → gợi ý nhịp/nhấn cho model.
+- Dấu câu giữ `, . ! ?`; `; :` → `,`; `…` → `.`; ngoặc/kép/gạch bị bỏ.
+- So với VietSpeak G2P của mình: mình có sẵn ranh giới ngữ điệu `bnd` 0–4 và `cls`, nhưng THIẾU (1) dấu nhấn/nhẹ của hư từ, (2) chuẩn hoá tiếng Anh/ký hiệu rộng như sea-g2p.
+
+## L-017 — Đầu sinh MÃ MOSS rời rạc song song (SoundStorm/MaskGIT) THẤT BẠI trên 1,7 giờ dữ liệu (2026-11-29)
+`model_disc.py` + `train_disc.py` (33M, 20k bước, CE 7,05→~5,7). 10 câu mới, ngữ điệu LAI: CER 27,7–35,1% (flow 12,0%). Phổ chỉ khá hơn chút: ấm +0,4–0,6 dB, bớt gắt 1–4 kHz ~1 dB — không phải bước nhảy. Lai "tầng thô từ flow (snap lưới) + tầng mịn từ disc": k=1/2/4/8 tầng flow → CER 39/38/34/28% → các tầng mịn do disc sinh LÀM HỎNG chữ, không chỉ tầng thô. Kết luận: sinh mã rời rạc cần nhiều dữ liệu hơn hẳn (ZeroTTS/VieNeu: hàng nghìn giờ). Lưu ý: CER 10 câu dao động ±3–4 điểm theo seed (flow LAI 12,0% vs 15,6% ở đường gọi khác).
+
+## L-018 — Vector giọng ZeroTTS (cosine) KHÔNG dùng được làm thước đo độ giống giọng
+Giọng thật của người KHÁC NHAU: nho (nữ) vs adam (nam) = 0,985 (TB 10 vector) / 0,996 (nối); mọi cặp 0,945–0,987. Bản clone v2 vì vậy luôn "0,96–0,99" dù đúng hay sai. Cần bộ xác minh người nói thật (ECAPA/WavLM-SV, hoặc `speaker_encoder.onnx` 192 chiều của VieNeu) + nghe tai. Cao độ thì đo được: clone v2 bước 30000 khớp mức cao độ giọng thật (adam 156 vs 169 Hz, tuong_vy 276 vs 262, duyen 195 vs 193).
+
+## L-019 — Thước đo âm sắc đúng: x-vector VieNeu `speaker_encoder.onnx` (192 chiều) (2026-11-29)
+`research/moss_vietspeak/do_am_sac.py` (fbank Kaldi 80, mean-norm, 16 kHz; model tải về `D:\models\vieneu-spk`). Kiểm 24 giọng: cùng người 0,944 (min 0,884), khác người 0,333 (max 0,883) → phân biệt tốt (khác L-018).
+Clone v2 bước 30000 (giống gốc | giống nho | giọng train gần nhất): adam 0,548 | 0,221 | adam_vui 0,569; duyen_ha_my 0,315 | 0,392 | mai_phuong 0,568; tuong_vy 0,403 | 0,404 | mai_be_phuong 0,513.
+→ Cách A (20 giọng train) mới bắt được giới tính/cao độ, âm sắc bị kéo về giọng train gần nhất; chưa phải clone thật (cần ≥0,7). Muốn clone tốt phải nhiều giọng hơn hẳn (hàng trăm) hoặc điều kiện bằng chính audio mẫu (prompt).
+
+## L-020 — Tăng tốc ZeroTTS trên CPU: nghẽn ở BĂNG THÔNG BỘ NHỚ của local_frame_decode (2026-11-29)
+Profile 4 câu (16 nhân): local_frame_decode 73% (12,3 s), prefix_step 3,1 s, codec 1,0 s; đổi số luồng 2–16 KHÔNG nhanh hơn (16 luồng còn chậm gấp đôi). Lý do: mỗi khung 17 bước tuần tự, mỗi bước đọc lại toàn bộ ~88 MB trọng số fp32.
+- Trọng số dùng chung qua nút **Identity** → `quantize_dynamic` chỉ nén 41/561 MatMul; phải gỡ Identity trước (`research/zerotts_fast/quant_zt.py`).
+- int8 động (kích hoạt uint8 theo tensor): RTF 1,17→0,59 nhưng **giảm chất lượng**: CER 3,7→7,4%, giống nho 0,670→0,635 (4 lần lấy mẫu). Chỉ nén prefix_step cũng giảm; giữ fp32 đầu ra không cứu được.
+- **MatMulNBits 8-bit, block 32, accuracy_level 4** (`quant_nbits.py`): RTF 0,66, CER 3,7%, giống 0,677 = như gốc. accuracy_level 1 thì chậm 14× (đường giải nén chậm).
+- Đọc **song song nhiều câu** dùng chung 1 phiên ORT (ThreadPool): 4 câu × 2 luồng RTF 0,35; 8×2 0,31. Tổng ~3,4× so với gốc, chất lượng không đổi.
+- ZeroTTS lấy mẫu ngẫu nhiên → so chất lượng phải ≥3–4 lần chạy (1 lần 10 câu dao động CER 3–17%).
+
+## L-021 — 4-bit ZeroTTS giữ chất lượng; đọc rời từng câu/vế làm MẤT tự nhiên; LiquidCodec khứ hồi (2026-11-29)
+- MatMulNBits **4-bit** block 32 acc 4 (`D:\models\zerotts_w4`): RTF 0,56 (8-bit 0,66, gốc 1,17), CER 3,7%, giống nho 0,679 (4 lần) = gốc.
+- Người dùng nghe: đọc **từng câu riêng** rồi nối, và nhất là **tách ở dấu phẩy**, KHÔNG tự nhiên như ZeroTTS gốc (gốc gom nhiều câu ~15 s/đoạn bằng `chunk_text` → ngữ điệu nối câu liền mạch). → `zerotts_nhanh.py` mặc định gom đoạn 15 s, chỉ song song GIỮA các đoạn. Đoạn văn 4 câu: gốc RTF 1,33 → 4-bit song song đoạn 0,59 (2,25×). Đoạn dài → mỗi khung chậm hơn (KV dài).
+- LiquidCodec (`LiquidAI/Liquid-Codec`, 24 kHz, 12 mã GFSQ ×12,5 khung/s, 74M, LFM Open License; cần trust_remote_code, venv riêng `.venv-codec` transformers 5.x): khứ hồi 10 câu `out_v1/wavtok/*_liquid.wav`: giống giọng gốc 0,856 (MOSS 0,821, Qwen3 0,873, WavTok 0,662), sai lệch mel 16 kHz 0,655 (MOSS 0,765). Giải mã CPU 4 luồng RTF 0,084 (MOSS ~0,1). Không dùng thẳng cho ZeroTTS được (khác bộ mã).
+
+## L-022 — Bản thử VietSpeak + đầu sinh MÃ LiquidCodec song song THÀNH CÔNG trên 1,7 giờ (2026-11-30)
+`model_liq.py` (LiqHead 20,7M, MaskGIT trên 48 "chữ số" FSQ [8,7,6,6]×12 nhóm, che từng (khung, chữ số)), `prep_liq.py`, `train_liq.py`, `eval_liq.py` + `cham_liq.py`; nho thật 1,76 giờ, backbone/G1/G2 của ckpt_v1_f0, ngữ điệu LAI. Val CE thấp nhất bước 2000–6000 (1,26) rồi tăng (quá khớp) tới 1,87 ở 20k.
+| | CER câu mới | giống nho (x-vector) |
+|---|---|---|
+| v1.2 flow MOSS (D-018) | 12,0–12,4% | 0,69 |
+| **liq bước 6000** | **7,2%** | **0,787** (câu so sánh 0,795) |
+| liq bước 20000 | 8,2% | 0,760 |
+| ZeroTTS clone nho | 3,6–4,3% | 0,80 |
+Khác MOSS disc thất bại (L-017, CER 27–35%): FSQ nhóm song song + tách chữ số nhỏ dễ học hơn RVQ 16×1024 thô→mịn. Chưa nghe người dùng xác nhận.
+
+## L-023 — Train VietSpeak gốc NHANH: song song + GPU theo lô (2026-11-30)
+`research/vietspeak_nhanh/{song_song.py, train_gpu.py, train_giong_nhanh.sh}` — Ngọc Huyền 3091 câu: **toàn bộ ~17 phút** (gốc ~3–4 giờ).
+- prepare.py 12 tiến trình (junction `wavs` + metadata.csv, không chép file): 1809 câu 72 s (tuần tự ~40 phút/1282 câu).
+- MFA `align` 12 tiến trình: 3091 câu 167 s (gốc ~55 phút). **Bẫy:** các tiến trình dùng chung `Documents\MFA\extracted_models` → giải nén model đè nhau, 11/12 lỗi "Could not find tree" → mỗi tiến trình 1 `MFA_ROOT_DIR` riêng.
+- dataset (lpcnet_demo.exe) song song, mỗi tiến trình 1 thư mục tạm: ~1 phút.
+- train_gpu.py: tính trước phần đóng băng; lô 16, đặt 0 vị trí đệm trước mỗi conv → khớp chạy từng câu (sai khác 1e-6); ~5 s/vòng, 120 vòng ~10 phút (gốc 3,4 phút/vòng CPU). Val ceps tốt nhất vòng 26: 0,425 rồi quá khớp (0,445 ở vòng 90) → nên ~30–40 vòng.
+- Kết quả (4 câu): VietSpeak gốc CER 4,9%, giống Ngọc Huyền 0,890, RTF 0,41 (ke_chuyen 2 luồng); ZeroTTS gốc 5,8%/0,905; ZeroTTS 4-bit 0,917.
+- ZeroTTS đôi khi dừng <eoa> quá sớm → MẤT câu cuối của đoạn (gặp 1/3 lần) → `zerotts_nhanh.py` đọc lại khi < 0,17 s/âm tiết.

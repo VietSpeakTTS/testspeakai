@@ -1,7 +1,7 @@
 ---
 title: Tiến độ
 tags: [memory, progress]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Tiến độ
@@ -9,7 +9,17 @@ updated: 2026-11-29
 > [!info] Đọc khi
 > Bắt đầu phiên mới, hoặc cần biết "đang tới đâu". Việc còn lại ở [[TASKS]].
 
-## Trạng thái hiện tại (2026-11-29)
+## Trạng thái hiện tại (2026-11-30)
+- **Đường đọc khuyên dùng:** ZeroTTS 4-bit `tools/zerotts_nhanh.py` (RTF 0,24 song song / 0,54 tuần tự, 48 kHz, CER ~5,8%, đã sửa đuôi câu B-015/B-016). Giọng: 11 có sẵn + `nho_clone`, `ngochuyen` (Ngọc Huyền), `adamdai` (Adam dai).
+- **VietSpeak gốc (LPCNet):** train 1 lệnh `research/vietspeak_nhanh/train_giong_nhanh.sh` (~10–20 phút, song song + GPU theo lô, G2/độ dài riêng D-021). Ngọc Huyền: CER 8,2%, giống 0,793, RTF 0,20 nhưng 16 kHz (mỏng).
+- **LiquidCodec (VietSpeak + mã Liquid, L-022):** nho CER 7,2%; Ngọc Huyền 12,1% (g2+flow). RTF 0,35 chưa tối ưu. Chưa thắng.
+- **VietSpeak-MOSS v1.2 (D-016/D-018):** mốc tag `moss-nano-v1.2`; robot/nhòe; dừng phát triển.
+- **v2 clone cách A:** âm sắc 0,32–0,55 → chưa đạt.
+- **Đang dở:** chấm 100 câu bỏ chữ (`research/thu_bo_chu`); quyết định hướng tiếp (quy trình nhanh LiquidCodec / bản gộp / Vocos-LPC48).
+- Thư mục so sánh nghe: `research/so_sanh_ngochuyen_sua`, `so_sanh_vietspeak_liquid`, `so_sanh_adam_dai`.
+
+<details><summary>Trạng thái cũ 2026-11-29</summary>
+
 - **ZeroTTS:** chạy được trên CPU, 8 giọng có sẵn + 4 giọng clone (`test_kore`, `duyenhamy`, `giongadam`, …). Tool clone ổn định.
 - **VietSpeak-MOSS v0:** XONG, KẾT LUẬN HỎNG — nhanh (0,05 s/s GPU), không đục (HF bằng bản gốc), nhưng sai chữ (CER 67–69% cả câu seen lẫn novel). Nguyên nhân: [[BUGS#B-008]].
 - **VietSpeak-MOSS v1:** đang chạy pipeline.
@@ -28,6 +38,8 @@ updated: 2026-11-29
   - [x] v1.1 = G2 mới + CFG (p_uncond 0,1), 20k bước (`ckpt_v1_cfg/`)
   - [x] **So sánh chốt 10 câu mới: v1.1 step20000 CFG 2,0 = CER 15,6%** (v1 cũ 19,3%; ZeroTTS ~8% trên 3 câu). 0,086 s/s GPU
   - Âm "đ": model lệch về "n" 22% (thật 9%) — CFG nhắm vào lỗi này
+
+</details>
 
 ## Nhật ký
 ### 2026-11-28
@@ -48,3 +60,18 @@ updated: 2026-11-29
 - Câu 8 "Em đã thanh toán…" (seen): Whisper nghe cả bản GỐC là "thành toàn" → lỗi Whisper. Người dùng thấy model "rung, run": đo 12 câu (`diag_rung.py`) jitter p90 gốc 68 / codec 77 / model 80 cent; không rung 12,5 Hz; temp 0,3–0,8 & 16 bước không đổi → phần lớn do codec MOSS-Nano. Script mới: `so_sanh_cau.py`, `diag_rung.py`.
 - Truy nguyên "run" (B-012): đầu MOSS bỏ qua F0 của G2 → tự bịa cao độ → run 21 cent (gốc 7,6). Snap lưới mã chỉ giảm còn 16.
 - v1.2 (`ckpt_v1_f0`, nhánh F0 riêng): run câu 8 20,8→15,1 cent, model đã nghe theo F0 (+5 nửa cung → +3,2), CER 15,8% (step18000 14,0%). Đo âm trầm (`diag_tram.py`): model thiếu 60–200 Hz −2 dB, 200–500 −1,3 dB, dư 1–4 kHz +1,5–1,9 dB; codec không lệch → thử EQ bù (`eq_sau.wav`). Bắt đầu v2 cách A: tải 23 giọng vieneu (`tai_v2.sh`), viết `spk_v2.py`, `train_v2.py`, `synth_v2.py`, `pipeline_v2.sh`.
+- Bộ sinh ngữ điệu flow (`prosody_flow.py`, `stress_vi.py`, `eval_pros.py`): 7 cấu hình. Thắng: LAI độ dài G1 + cao độ flow có nhấn, CER 12,0% (tốt nhất từ trước tới nay; cũ 15,8%) → D-018. Người dùng vẫn thấy giọng "robot", LPCNet nghe thật hơn nhưng mỏng → đề xuất Vocos-LPC48 (26 đặc trưng: 18 dải 0–8k + 6 dải 8–24k + logF0 + vuv; GAN; 21 giọng). Bản Qwen3 train xong 20k (`ckpt_q3`), chưa chấm. MFA v2 đang chạy lại với beam rộng (B-014).
+- v2 cách A train xong 30k bước (`data/v2/ckpt_v2`, 21 giọng, 3,49 giờ). Clone 3 giọng chưa học: đọc rõ (CER 5–24%), cao độ khớp giọng thật; độ giống âm sắc CHƯA đo được (L-018) → cần nghe + bộ xác minh người nói.
+- 2026-11-29: Đo âm sắc clone v2 bằng x-vector VieNeu (L-019): adam 0,55, duyen 0,32, tuong_vy 0,40 (cùng người 0,94, khác người 0,33) → âm sắc chưa giống, bị kéo về giọng train gần nhất.
+- 2026-11-29: So tai + x-vector: ZeroTTS clone nho (mẫu 30 s) 0,80 > VietSpeak v1.2 LAI 0,69; người dùng xác nhận ZeroTTS nói tốt + giữ âm tốt hơn rất nhiều (file out_v1/disc_vs_flow/0_zerotts_clone_nho.wav). ZeroTTS CPU: 16,8 s cho 14,6 s audio.
+- 2026-11-29: Tăng tốc ZeroTTS CPU ~3,4× giữ chất lượng (L-020, D-020): `tools/zerotts_nhanh.py`, model `D:\models\zerotts_w8`. Demo out_v1/disc_vs_flow/0c_zerotts_nhanh_8bit_songsong.wav (14,7 s audio / 4,9 s; gốc 16,8 s).
+- 2026-11-29: 1 câu 33 chữ: gốc 9,75 s (RTF 1,32) → 8-bit 5,17 s (0,71) → 8-bit + tách phẩy song song 4,1 s (0,55; nhanh 2,4×). `zerotts_nhanh.py --tach-phay`; giới hạn bởi vế dài nhất.
+- 2026-11-29: ZeroTTS 4-bit (L-021) thành mặc định `zerotts_nhanh.py`; bỏ tách câu/phẩy theo phản hồi người dùng; thử LiquidCodec khứ hồi.
+- 2026-11-29: Thử Piper giọng Việt (`research/piper/thu_piper.py`, `.venv-piper`, `D:\models\piper-vi`): vais1000-medium 22 kHz RTF 0,066 CER 2,6% (4 câu); 25hours 16 kHz 0,051 / 15%; vivos 0,039 / 18,5%. So: ZeroTTS 4,3%, VietSpeak v1.2 12,4%. Đang train `train_liq.py` (LiquidCodec, ckpt_liq).
+- 2026-11-29: Clone giọng **Ngọc Huyền** (`ngochuyen`) vào ZeroTTS từ 30 câu đầu (30 s) của http://103.68.251.92/kichbanfull2/ngochuyen/ (3091 câu, 48 kHz; mẫu ở `voice_samples/ngochuyen*`). Đã chép vào zerotts_w4/w8. Demo out_v1/disc_vs_flow/ngochuyen_zerotts_4bit.wav.
+- 2026-11-30: Bản thử LiquidCodec (L-022): CER câu mới 7,2%, giống nho 0,787 (v1.2: 12%, 0,69; ZeroTTS 0,80). File nghe out_v1/liq_thu_6k, liq_thu_20k. Pipeline VietSpeak gốc Ngọc Huyền đang chạy (`pipeline_ngochuyen.sh`, data/ngochuyen).
+- 2026-11-30: VietSpeak gốc giọng Ngọc Huyền train xong theo quy trình nhanh (~17 phút, L-023). Nghe: research/vietspeak_nhanh/out_ngochuyen/. Người dùng cho phép chạy lpcnet.dll/lpcnet_demo.exe của LearningAI.
+- 2026-11-30: So sánh Ngọc Huyền 19 câu (`research/so_sanh_vietspeak_liquid`): VietSpeak gốc CER 7,6% giống 0,786 RTF 0,20 (16 kHz); ZeroTTS 4-bit 6,4% / 0,781; LiquidCodec bước 4000 (val tốt nhất ~3000–4000) 12,7% / 0,767 — thiếu G2 fine-tune + ngữ điệu flow riêng giọng (nho có cả hai).
+- 2026-11-30: G2 + flow riêng Ngọc Huyền (D-021). 19 câu: VietSpeak g2 riêng CER 8,2% giống 0,793 cao độ 97%; ZeroTTS 6,4%/0,781/102%; Liquid g2+flow 12,1%/0,777/105%. Chuẩn hoá −16 LUFS mọi bản trong research/so_sanh_vietspeak_liquid.
+- 2026-11-30: Tốc độ CPU 19 câu Ngọc Huyền (~50 s audio): VietSpeak gốc RTF 0,20 (luồng không ảnh hưởng); ZeroTTS gốc 1,27; ZeroTTS 4-bit 0,54 (lần lượt) / 0,24 (4 câu song song); LiquidCodec 0,35 (sinh mã 0,287 + giải mã 0,061; chưa tối ưu). Script: research/so_sanh_tocdo/.
+- 2026-11-30: Clone **Adam dai** (`adamdai`) vào ZeroTTS từ 2 đoạn câu dài (21,6 s + 21,9 s, ghép cắt 30 s; nguồn http://103.68.251.92/downvoice/caudai/vieneu/adam%20top%20top/, mẫu ở voice_samples/adam_dai). 19 câu: CER 4,5%, giống Adam thật 0,769 (đoạn 1: 4,9%/0,763; đoạn 2: 4,5%/0,764; giongadam cũ 4,4%/0,750). Nghe: research/so_sanh_adam_dai.

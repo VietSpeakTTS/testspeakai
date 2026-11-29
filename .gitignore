@@ -32,3 +32,6 @@ credentials*.json
 # Obsidian (cấu hình cá nhân)
 memory/.obsidian/
 .obsidian/
+
+# Nhật ký chạy
+*.log

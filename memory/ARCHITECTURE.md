@@ -1,7 +1,7 @@
 ---
 title: Kiến trúc hệ thống
 tags: [memory, architecture]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Kiến trúc — doctiengviet
@@ -58,7 +58,7 @@ Căn chỉnh lúc train: MFA (độ dài theo âm vị, ms). Lúc đọc: G1.dur
 | Model ZeroTTS | `D:\models\zerotts` | commit HF `18d66815…`, giọng ở `voices/` |
 | MOSS-Nano | `D:\models\moss-audio-tokenizer-nano` | commit `6aa02b01…`, Apache-2.0 |
 | Qwen VI | `D:\models\qwen3-tts-vi` | chỉ `checkpoint-epoch-4` + `vendor/` |
-| VietSpeak | `D:\phanmem\claude\LearningAI` | repo ngoài (MIT), KHÔNG chạy .exe/.dll kèm theo |
+| VietSpeak | `D:\phanmem\claude\LearningAI` | repo ngoài (MIT). Người dùng CHO PHÉP chạy lpcnet.dll / lpcnet_demo.exe kèm theo (2026-11-29) |
 
 ## 5. Dữ liệu (không commit — xem `.gitignore`)
 
@@ -73,3 +73,14 @@ Căn chỉnh lúc train: MFA (độ dài theo âm vị, ms). Lúc đọc: G1.dur
 ## 6. Phần cứng
 RTX 2060 6 GB (Turing: không bf16 tốt, không FlashAttention 2), Ryzen 7 2700 8C/16T, driver NVIDIA 621.40.
 ZeroTTS trên CPU bị nghẽn băng thông RAM, không phải nhân CPU ([[LESSONS#L-004]]).
+
+
+## Bổ sung 2026-11-30
+| Thứ | Đường dẫn | Ghi chú |
+|---|---|---|
+| ZeroTTS 4-bit / 8-bit | `D:\models\zerotts_w4`, `D:\models\zerotts_w8` | MatMulNBits; giọng phải chép vào `voices/` của từng bản |
+| LiquidCodec | `D:\models\liquid-codec` | LFM Open License; cần `.venv-codec` (transformers 5.x, torch CPU) |
+| x-vector VieNeu | `D:\models\vieneu-spk\speaker_encoder.onnx` | thước đo giống giọng (L-019) |
+| Piper tiếng Việt | `D:\models\piper-vi`, `.venv-piper` | để so sánh |
+| Giọng Ngọc Huyền | `data/ngochuyen/` (raw 3091 câu, vs_feats, mfa_tg, lpcnet, liq, ckpt_lpcnet_gpu.pt, ckpt_v1/g2.pt, ckpt_liq, prosody_st) | nguồn http://103.68.251.92/kichbanfull2/ngochuyen/ |
+| venv mới | `.venv-codec`, `.venv-piper` | |

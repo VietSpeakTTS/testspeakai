@@ -1,7 +1,7 @@
 ---
 title: Quyết định kỹ thuật
 tags: [memory, decisions, adr]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Quyết định (ADR)
@@ -67,3 +67,19 @@ Lý do: sửa B-012. Run câu 8: 20,8 → 15,1 cent (gốc 7,6); dịch F0 +5 n�
 - **Điểm yếu còn lại:** khung 80 ms thô → phụ âm/chuyển âm gắt ("đ"), giọng mỏng hơn bản thu.
 - **Đang cân nhắc:** WavTokenizer (24 kHz, 75 khung/s, 1 bộ mã) — CHỈ đổi sau phép thử khứ hồi so với MOSS ([[LESSONS#L-001]]). Nếu đổi: ghi D-mới "thay thế D-017".
 - v2 cách A (nhiều giọng) đang làm trên MOSS-Nano: `train_v2.py`, `synth_v2.py`, `spk_v2.py`, `pipeline_v2.sh` (chưa chạy thử).
+
+## D-018 — Ngữ điệu: bản LAI (độ dài G1 + cao độ flow có nhấn) — bổ sung D-016
+`ReaderV1(ckpt_v1_f0/step20000.pt)` + `load_prosody("data/nho_ngot_ngao/prosody_st")`, `say(..., cfg=2.0, pros=True, pros_dur=False)`.
+Số đo (`eval_pros.py`, 10 câu mới): CER **12,0%** (G1/G2 cũ 15,8%; flow tự sinh độ dài 16,8–20,8%). Độ rộng cao độ mức đặc trưng: G2 80% → flow 105% so với giọng thật. Bộ sinh độ dài flow học thuộc sớm (B-013) → KHÔNG dùng, giữ G1.dur. Dấu nhấn sea-g2p (L-016) giúp thêm ~1 điểm CER.
+
+## D-019 — KHÔNG dùng đầu mã rời rạc song song (thử 2026-11-29)
+Xem [[LESSONS#L-017 — Đầu sinh MÃ MOSS rời rạc song song (SoundStorm/MaskGIT) THẤT BẠI trên 1,7 giờ dữ liệu (2026-11-29)]]. Giữ đầu flow (D-016/D-018). Hướng chống "robot" tiếp theo: Vocos-LPC48 + GAN, hoặc thử lại disc khi có dữ liệu nhiều giọng (v2, 3,5 giờ+).
+
+## D-020 — Đường đọc nhanh chất lượng cao = ZeroTTS 8-bit + song song câu (2026-11-29)
+Người dùng nghe: ZeroTTS clone nho (mẫu 30 s) "nói tốt và giữ âm tốt hơn rất nhiều" so với VietSpeak v1.2 LAI (x-vector 0,80 vs 0,69). Dùng `tools/zerotts_nhanh.py` (model `D:\models\zerotts_w8`, MatMulNBits 8-bit, 4 câu song song): RTF 0,33–0,35 trên CPU, chất lượng như gốc ([[LESSONS#L-020 — Tăng tốc ZeroTTS trên CPU: nghẽn ở BĂNG THÔNG BỘ NHỚ của local_frame_decode (2026-11-29)]]). Không dùng int8 động (giảm chất lượng). VietSpeak-MOSS vẫn là hướng nghiên cứu cho tốc độ cực cao.
+
+## D-021 — MỖI GIỌNG có G2 (cao độ) + G1.dur (độ dài) RIÊNG, lưu kèm giọng (2026-11-30)
+Người dùng nghe Ngọc Huyền: "mỗi giọng có g2 và có độ dài riêng nghe ổn hơn". G2 gốc (`ckpt_D.pt`) học trên giọng Mai: với Ngọc Huyền lệch 244 cent, hữu/vô thanh đúng 73,9% → sau `train_g2_v1.py` 10 vòng: 136 cent, 93,9%.
+- VietSpeak gốc: `train_giong_nhanh.sh` bước 6 tinh chỉnh G2 → `train_gpu.py --g2` nạp G2 riêng TRƯỚC khi train đầu LPCNet (đầu học trên đường F0 của G2) và `--train-dur` cho G1.dur; cả hai nằm TRONG `ckpt_lpcnet_*.pt` → `synth.py`/`ke_chuyen.py` tự dùng đúng giọng.
+- LiquidCodec/v1: `ReaderV1` tự nạp `g2.pt`, `dur.pt` trong thư mục ckpt của giọng; ngữ điệu flow riêng `data/<giọng>/prosody_st` (`prosody_flow.py --stress`, dur 6000 + f0 12000 bước, chạy song song trên GPU).
+- Đầu ra mọi bản chuẩn hoá −16 LUFS như VietSpeak (`chuan_hoa_phat`); LiquidCodec trước đó nhỏ hơn ~7 dB vì dữ liệu train ở −23 dB.

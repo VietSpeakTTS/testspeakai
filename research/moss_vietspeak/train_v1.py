@@ -17,6 +17,7 @@ ap.add_argument("--save", type=int, default=2000); ap.add_argument("--val", type
 ap.add_argument("--out", default="ckpt_v1", help="thư mục checkpoint trong data/<giọng>/")
 ap.add_argument("--p-uncond", type=float, default=0.0, help="tỉ lệ giấu điều kiện (CFG), vd 0.1")
 ap.add_argument("--bb", default="ckpt_v1", help="thư mục chứa dur.pt/g2.pt đã fine-tune")
+ap.add_argument("--codec", default="moss", choices=["moss", "q3"], help="q3 = Qwen3-TTS-Tokenizer (dữ liệu data/<giọng>/q3, tạo bằng prep_q3.py)")
 ap.add_argument("--f0", action="store_true", help="B-012: nhánh cao độ riêng (F0 thật lúc train)")
 ap.add_argument("--p-g2", type=float, default=0.3, help="tỉ lệ dùng F0 của G2 thay F0 thật (cho quen lúc đọc)")
 ap.add_argument("--f0-noise", type=float, default=0.05, help="nhiễu Gauss thêm vào logF0 chuẩn hoá")
@@ -38,12 +39,12 @@ mu = sd = None
 if a.f0:                                                   # thống kê logF0 có thanh của giọng
     allf = np.concatenate([(lambda y: y["logf0"][y["vuv"] > 0.5])(np.load(f)) for f in glob.glob(os.path.join(a.data, "vs_feats", "*.npz"))])
     mu, sd = float(allf.mean()), float(allf.std()); print(f"logF0 giọng: mu {mu:.3f} ({np.exp(mu):.0f} Hz) sd {sd:.3f}", flush=True)
-for f in sorted(glob.glob(os.path.join(a.data, "v1", "*.npz"))):
+for f in sorted(glob.glob(os.path.join(a.data, "v1" if a.codec == "moss" else "q3", "*.npz"))):
     z = np.load(f)
     t = lambda k: torch.from_numpy(np.asarray(z[k], np.int64))[None].to(dev)
     with torch.no_grad():
         x, _, g2f, g2v = vs.backbone(t("ph"), t("tone"), t("pos"), t("bnd"), t("cls"), t("dur75"), t("dur100"))
-    lat = codes_to_lat(z["codes"])                         # (T12, 512)
+    lat = codes_to_lat(z["codes"]) if a.codec == "moss" else torch.from_numpy(z["lat"].astype(np.float32)).to(dev)   # (T12, 512)
     it = {"id": pathlib.Path(f).stem, "x": fit_frames(x.transpose(1, 2), lat.shape[0])[0].half(), "z": lat}
     if a.f0:
         y = np.load(os.path.join(a.data, "vs_feats", it["id"] + ".npz")); T100, T12 = x.shape[-1], lat.shape[0]
@@ -93,7 +94,7 @@ g = torch.Generator(device=dev)
 
 
 def save(p, step):
-    torch.save({"head": head.state_dict(), "step": step, "mean": mean.cpu(), "std": std.cpu(), "use_f0": a.f0, "f0_mu": mu, "f0_sd": sd}, p)
+    torch.save({"head": head.state_dict(), "step": step, "mean": mean.cpu(), "std": std.cpu(), "use_f0": a.f0, "f0_mu": mu, "f0_sd": sd, "codec": a.codec}, p)
 
 
 @torch.no_grad()

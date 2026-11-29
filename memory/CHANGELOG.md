@@ -1,15 +1,29 @@
 ---
 title: Nhật ký thay đổi
 tags: [memory, changelog]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Changelog
 
 > [!info] Thay đổi ở mức file/code. Diễn biến công việc ở [[PROGRESS]].
 
+## 2026-11-30
+### Thêm
+- `research/vietspeak_nhanh/{song_song.py, train_gpu.py, train_giong_nhanh.sh}` — train VietSpeak gốc nhanh (prepare/MFA/dataset song song, GPU theo lô, G2 riêng) (L-023, D-021).
+- `research/moss_vietspeak/{model_liq.py, prep_liq.py, train_liq.py, eval_liq.py, cham_liq.py}` — đầu sinh mã LiquidCodec (L-022).
+- `research/piper/thu_piper.py`; `research/so_sanh_tocdo/{bench_vs,bench_zt,bench_liq}.py`; `research/thu_bo_chu/{gen,cham}.py`; các thư mục so sánh (`gen*.py`, `cau.txt`).
+- `tools/zt_duoi.py` — sửa đuôi câu ZeroTTS, kiểm "tắt hẳn", chuẩn hoá dấu câu (B-015, B-016).
+### Sửa
+- `tools/zerotts_nhanh.py` — mặc định model 4-bit, gom đoạn 15 s (không tách câu/phẩy), `eoa_extra_frames=3` + `sua_duoi`, đọc lại tối đa 6 lần.
+- `synth_v1.py` — kind `liq` (trả mã LiquidCodec).
+- `research/moss_vietspeak/prep_liq.py` — chạy song song theo phần.
+
 ## 2026-11-29
 ### Thêm
+- `tools/zerotts_nhanh.py` — ZeroTTS nhanh: model 8-bit (MatMulNBits) + đọc song song câu (D-020).
+- `research/zerotts_fast/{profile_zt,quant_zt,quant_nbits,gen_novel,eval_q,par_zt,render_zt}.py` — đo, nén, đánh giá ZeroTTS (L-020).
+- `research/moss_vietspeak/do_am_sac.py` — đo âm sắc bằng x-vector VieNeu (L-019).
 - v1.2: `model_v1.py` (nhánh F0 `f0p`, `f0_feat`, vector giọng `use_spk`), `train_v1.py --f0`, `synth_v1.py` (f0_shift), `eval_run.py`, `watch_cau.py`, `diag_tram.py`.
 - v2 cách A: `tai_v2.sh`, `pipeline_v2.sh`, `spk_v2.py`, `train_v2.py`, `synth_v2.py`.
 - `research/moss_vietspeak/thu_snap.py`, `thu_muot_f0.py` — thử chống run (snap lưới mã, làm mượt F0).
@@ -26,4 +40,7 @@ updated: 2026-11-29
 
 ## 2026-11-28
 ### Thêm
+- `tools/zerotts_nhanh.py` — ZeroTTS nhanh: model 8-bit (MatMulNBits) + đọc song song câu (D-020).
+- `research/zerotts_fast/{profile_zt,quant_zt,quant_nbits,gen_novel,eval_q,par_zt,render_zt}.py` — đo, nén, đánh giá ZeroTTS (L-020).
+- `research/moss_vietspeak/do_am_sac.py` — đo âm sắc bằng x-vector VieNeu (L-019).
 - `test_tts_vi.py`, `read_long.py` — Qwen3-TTS-Vietnamese trên GPU 6 GB.
