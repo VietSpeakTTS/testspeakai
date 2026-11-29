@@ -11,9 +11,9 @@ updated: 2026-11-29
 
 ## Đang làm — VietSpeak-MOSS v1
 - [x] Chờ MFA xong → kiểm `data/nho_ngot_ngao/mfa_textgrid/` có ~3.202 TextGrid, lưu `mfa_model.zip`
-- [ ] `python training/align/mfa_sang_dur.py --tg <mfa_textgrid> --feats <vs_feats>` (chạy trong LearningAI, `.venv-zerotts`)
-- [ ] `prep_v1.py data/nho_ngot_ngao` (`.venv-tts`, GPU) — kiểm độ lệch `dur100 − 8·T12` nhỏ
-- [ ] **Phép thử overfit**: train 10–20 câu vài trăm bước, đọc lại bằng độ dài MFA → Whisper phải nghe ra chữ. KHÔNG train cả bộ trước khi đạt.
+- [x] `python training/align/mfa_sang_dur.py --tg <mfa_textgrid> --feats <vs_feats>` (chạy trong LearningAI, `.venv-zerotts`)
+- [x] `prep_v1.py data/nho_ngot_ngao` (`.venv-tts`, GPU) — kiểm độ lệch `dur100 − 8·T12` nhỏ
+- [x] **Phép thử overfit**: train 10–20 câu vài trăm bước, đọc lại bằng độ dài MFA → Whisper phải nghe ra chữ. KHÔNG train cả bộ trước khi đạt.
 - [ ] Train cả bộ `train_v1.py`, chọn checkpoint theo val + CER
 - [ ] Mở rộng `eval_asr.py` cho `ReaderV1` (hiện chỉ hỗ trợ v0 `Reader`)
 - [ ] Nếu nhịp sai: fine-tune `g1.dur` trên nhãn MFA (như `--train-dur` của VietSpeak)

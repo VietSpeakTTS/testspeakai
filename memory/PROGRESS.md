@@ -19,7 +19,11 @@ updated: 2026-11-29
   - [x] Kiểm tra khứ hồi MOSS trên audio cắt kiểu VietSpeak: ĐẠT (Whisper nghe như bản gốc)
   - [x] Code v1 (model/prep/train/synth) chạy thử với dữ liệu giả
   - [x] MFA train + align — 43 phút, 3.202 TextGrid, model `data/nho_ngot_ngao/mfa_model.zip`
-  - [ ] `mfa_sang_dur.py` → `prep_v1.py` → phép thử overfit vài câu → train cả bộ → chấm CER
+  - [x] `mfa_sang_dur.py`: 3.201 câu, 811 `<sil>` giữa câu ở 688 câu
+  - [x] `prep_v1.py`: 3.201 câu, lệch dur100−8·T12 = 1–8 khung (≤80 ms, cuối câu)
+  - [x] **Phép thử overfit 16 câu: CER 13,7%** (v0: 68,6%) → pipeline v1 ĐÚNG. File: `research/moss_vietspeak/out_v1/overfit/`
+  - [ ] Train cả bộ `train_v1.py --steps 30000` (đang chạy, log `data/nho_ngot_ngao/train_v1.log`)
+  - [ ] Chấm CER câu MỚI
 
 ## Nhật ký
 ### 2026-11-28

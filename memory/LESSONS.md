@@ -32,3 +32,6 @@ VietSpeak ~2,5M tham số đọc rõ nhờ G2P + MFA + F0 chuyên trách. Số t
 
 ## L-008 — Kiểm chứng tool "mở khoá" bằng dữ liệu có đáp án
 Voice encoder ZeroTTS: đưa preview của giọng có sẵn vào, so với `voice.npz` gốc (trừ trung bình, đo sai số tương đối) — cosine thô không phân biệt được giọng.
+
+## L-009 — Phép thử overfit v1 xác nhận nguyên nhân v0
+Cùng dữ liệu, cùng MOSS, cùng flow matching; chỉ đổi căn chỉnh (MAS @12,5 Hz → MFA + backbone VietSpeak): CER câu đã học 68,6% → 13,7% sau 1.500 bước (57 s). Căn chỉnh là nút thắt, không phải decoder hay codec.
