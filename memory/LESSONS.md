@@ -112,3 +112,17 @@ Khác MOSS disc thất bại (L-017, CER 27–35%): FSQ nhóm song song + tách 
 - train_gpu.py: tính trước phần đóng băng; lô 16, đặt 0 vị trí đệm trước mỗi conv → khớp chạy từng câu (sai khác 1e-6); ~5 s/vòng, 120 vòng ~10 phút (gốc 3,4 phút/vòng CPU). Val ceps tốt nhất vòng 26: 0,425 rồi quá khớp (0,445 ở vòng 90) → nên ~30–40 vòng.
 - Kết quả (4 câu): VietSpeak gốc CER 4,9%, giống Ngọc Huyền 0,890, RTF 0,41 (ke_chuyen 2 luồng); ZeroTTS gốc 5,8%/0,905; ZeroTTS 4-bit 0,917.
 - ZeroTTS đôi khi dừng <eoa> quá sớm → MẤT câu cuối của đoạn (gặp 1/3 lần) → `zerotts_nhanh.py` đọc lại khi < 0,17 s/âm tiết.
+
+## L-024 — Vì sao ZeroTTS dừng sớm / mất chữ cuối, và cách giảm (2026-11-30)
+Model tự hồi quy TỰ quyết định "hết câu" (<eoa>) ở mỗi khung; câu lặp từ (số điện thoại "không… không…") làm chú ý chéo lạc vị trí -> báo hết sớm. Đo (adamdai/ngochuyen, 10–12 lần mỗi cấu hình, Whisper kiểm chữ cuối):
+- Tiếng Anh: mặc định 8/10 đủ; `text_temperature=0.1` 10/10; thêm `<en>` 10/10.
+- Tiếng Việt (số điện thoại): mặc định 6/12; temp 0,1 6/12; `<vi>` **1/12 (tệ)**; `min_frames = 0,20 s × số âm tiết` **9/12**; 0,24 s 8/12.
+→ `zerotts_nhanh.py`: min_frames 0,2 s/âm tiết + text_temperature 0,1 + đọc lại tối đa 6 lần nếu ngắn/không tắt hẳn. Không chặn được lỗi bỏ chữ GIỮA câu (cần chế độ nghe lại bằng ASR).
+
+## L-025 — Clone hàng loạt 707 giọng caudai + gán thông tin tự động (2026-11-30)
+`research/caudai/{phan_tich.py, train_vung.py, lam_trang.py, cai_giong.py, cap_nhat_meta.py, chuoi.sh}`; nguồn http://103.68.251.92/downvoice/caudai/vieneu/ (707 giọng × 2 đoạn văn mẫu ~21 s).
+- Clone hàng loạt: MOSS-Nano trên GPU + voice_encoder.onnx ~3,5 s/giọng (clone_voice.py CPU 30–60 s) -> 707 giọng ~45 phút; nghe thử 4-bit 4 song song ~24 phút.
+- Giới tính theo cao độ (<165 Hz nam) khớp audeering 90%.
+- Miền bằng x-vector + hồi quy logistic (ViSpeech hr16): chỉ ~60%/miền trên tập kiểm tra (x-vector nhận NGƯỜI, không nhận GIỌNG VÙNG) -> chỉ ghi khi chắc ≥80%, còn lại "chưa rõ" (481/707). Đọc parquet cả file + phân tích GPU cùng lúc -> hết RAM, bị hệ thống dừng; đọc theo batch 64.
+- Tuổi audeering (giọng nước ngoài) đoán cao: trung vị 43, 35% "≥50" -> nới ngưỡng trẻ <40, trung niên 40–55, già ≥55; ghi rõ ƯỚC ĐOÁN.
+- 16/707 giọng có nhãn sẵn trong VieNeu `voices*.json` (giới · miền · phong cách).

@@ -41,6 +41,11 @@ updated: 2026-11-30
 - [ ] Hướng gộp VietSpeak (độ dài/G2/flow) + ZeroTTS (vector giọng, codec 48 kHz) — đã phác, chưa làm
 - [ ] Vocos-LPC48 (vocoder GAN 24–48 kHz cho VietSpeak, ước 6–14 giờ GPU) — chờ quyết định
 
+## Giọng caudai (707 giọng, [[LESSONS#L-025 — Clone hàng loạt 707 giọng caudai + gán thông tin tự động (2026-11-30)]])
+- [x] Tải, phân tích, đặt tên mới, JSON + HTML, cài vào ZeroTTS (gốc/4-bit/8-bit) + nghe thử
+- [ ] Miền/tuổi đang là ước đoán yếu (miền ~60%, 481 "chưa rõ"): bộ phân loại dùng đặc trưng Whisper, hoặc thêm ô sửa tay trên HTML
+- [ ] Quyền sử dụng giọng nguồn chưa rõ → chỉ dùng nội bộ
+
 ## Dọn dẹp
 - [ ] `data/ngochuyen/v1` là bản chép của `liq/` (dùng cho G2/flow) — có thể bỏ khi xong
 - [ ] `voice_samples/duyen_ha_my/` (749 clip, 210 MB, chỉ dùng 9) — hỏi người dùng trước khi xoá

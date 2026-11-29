@@ -29,11 +29,13 @@ parts = chunk_text(text, max_chunk_sec=a.doan)   # gom nhiều câu/đoạn như
 if a.tach_phay:
     parts = [v.strip() for p in parts for v in re.split(r"(?<=,)\s+", p) if v.strip()]   # mỗi câu 1 đoạn -> song song được nhiều
 def doc(c, thu=6):
-    """eoa_extra_frames=3: mặc định 1 khung (80 ms) làm CẮT NGANG chữ cuối ("dáng đi" -> "dáng đ-"); 3 khung tắt hẳn về im lặng, 5 khung sinh tiếng lạ.
+    """min_frames ~0,2 s/âm tiết: CẤM model báo hết câu quá sớm (câu số điện thoại đọc đủ 6/12 -> 9/12); text_temperature 0,1: kênh
+    "hết câu" bớt ngẫu nhiên (tiếng Anh đọc đủ 8/10 -> 10/10; tiếng Việt không đổi). Thẻ <vi> làm TỆ hơn (1/12) -> không dùng.
+    eoa_extra_frames=3: mặc định 1 khung (80 ms) làm CẮT NGANG chữ cuối ("dáng đi" -> "dáng đ-"); 3 khung tắt hẳn về im lặng, 5 khung sinh tiếng lạ.
     ZeroTTS thỉnh thoảng dừng (<eoa>) quá sớm -> mất chữ. Âm thanh ngắn bất thường so với số âm tiết thì đọc lại (giữ bản dài nhất)."""
     tot = None
     for _ in range(thu):
-        y = tts.synthesize(chuan_dau(c), voice=a.voice, eoa_extra_frames=3).reshape(-1).astype(np.float32); y = sua_duoi(y, tts.sample_rate)
+        y = tts.synthesize(chuan_dau(c), voice=a.voice, eoa_extra_frames=3, min_frames=int(0.20 * len(c.split()) * 12.5), text_temperature=0.1).reshape(-1).astype(np.float32); y = sua_duoi(y, tts.sample_rate)
         if tot is None or (tat_han(y, tts.sample_rate), len(y)) > (tat_han(tot, tts.sample_rate), len(tot)): tot = y
         if len(y) / tts.sample_rate >= 0.17 * len(c.split()) and tat_han(y, tts.sample_rate): break   # đủ dài + kết thúc tự nhiên   # ~0,17 s/âm tiết là mức tối thiểu hợp lý (thường 0,25–0,3)
     return tot
