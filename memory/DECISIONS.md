@@ -96,3 +96,4 @@ Cấu hình: chuẩn hoá + âm vị VietSpeak → G1 (độ dài, riêng giọn
 MelHead **có nhánh F0** (`mel_head_f0.pt`, L-031) → phổ mel 100 dải 24 kHz, 100 khung/s → **Vocos tinh chỉnh GTA** (`vocos_hd_*.pt`, GAN).
 Số đo: CER 4,4%, giống 0,886, độ rộng cao độ 315/320 cent, RTF ~0,35 CPU (~19 triệu tham số). Thay thế LPCNet (16 kHz) và bản LiquidCodec.
 Đọc: `synth_hd.py data\<giọng> --head mel_head_f0.pt --flow data\<giọng>\prosody_st --vocos <vocos>.pt`.
+Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (người dùng gọi loại giọng này là "VietSpeak-HD + flow").
