@@ -34,7 +34,9 @@ class VietSpeakHD:
         """Ngữ điệu LAI (D-018) như bản LiquidCodec: độ dài từ G1, CAO ĐỘ từ bộ sinh flow có nhấn (sea-g2p) thay cho G2."""
         sys.path.insert(0, "D:/phanmem/claude/doctiengviet/research/moss_vietspeak")
         from prosody_flow import Prosody
-        self.pros = Prosody(thu_muc, "cpu")
+        self.pros = Prosody(thu_muc, "cpu"); self.flow_steps = 4
+        from vietspeak.frontend.normalizer.normalizer import Normalizer
+        self._norm = Normalizer()                                         # tạo 1 lần (trước đây tạo lại mỗi câu)
 
     @torch.no_grad()
     def mel(self, text, speed=1.0):
@@ -50,9 +52,10 @@ class VietSpeakHD:
                 from stress_vi import phone_stress
                 from vietspeak.frontend.phonemizer import phoneme_set as ps
                 from vietspeak.frontend.normalizer.normalizer import Normalizer
-                words = [w.text for w in Normalizer().normalize(text)]
+                words = [w.text for w in self._norm.normalize(text)]
                 st = phone_stress([ps.PHONEMES[p] for p in t["ph"][0].tolist()], t["bnd"][0].tolist(), words)
-            _, lf = self.pros(g1_feats(m, t["ph"], t["tone"], t["pos"], t["bnd"], t["cls"], st), durs_in=dur75, temp=0.8, cfg=1.5)
+            _, lf = self.pros(g1_feats(m, t["ph"], t["tone"], t["pos"], t["bnd"], t["cls"], st), durs_in=dur75, temp=0.8, cfg=1.5,
+                              steps=self.flow_steps)   # 4 bước: RTF 0,32->0,19, độ rộng cao độ giữ nguyên (313 vs 317 cent)
             lf = torch.as_tensor(np.asarray(lf), dtype=f0_75.dtype)[None, None]
             f0_75 = lf[..., : f0_75.shape[-1]] if lf.shape[-1] >= f0_75.shape[-1] else torch.nn.functional.pad(lf, (0, f0_75.shape[-1] - lf.shape[-1]), mode="replicate")
         i100 = torch.repeat_interleave(torch.arange(n), dur100); T = i100.shape[0]
@@ -68,11 +71,14 @@ class VietSpeakHD:
 
     @torch.no_grad()
     def say(self, text, speed=1.0, nghi=0.35):
+        """Mọi câu -> phổ mel nối liền (chèn khung LẶNG cho khoảng nghỉ) -> MỘT lần giải mã Vocos (nhanh hơn gọi lẻ từng câu)."""
         cau = [c.strip() for c in re.split(r"(?<=[.!?…])\s+|\n+", text) if c.strip()]
-        parts = []
+        if not cau: return np.zeros(0, np.float32)
+        lang = torch.full((1, 100, int(nghi * 100)), float(np.log(1e-7)))  # log-mel của im lặng (safe_log kẹp 1e-7)
+        mels = []
         for c in cau:
-            parts += [self.voc.decode(self.mel(c, speed))[0].numpy(), np.zeros(int(nghi * 24000), np.float32)]
-        y = np.concatenate(parts) if parts else np.zeros(0, np.float32)
+            mels += [self.mel(c, speed), lang]
+        y = self.voc.decode(torch.cat(mels, -1))[0].numpy()
         return ac.chuan_hoa_phat(y.astype(np.float32), 24000, -16.0, -1.5, -2.0)
 
 
@@ -80,10 +86,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("giong"); ap.add_argument("text", nargs="?"); ap.add_argument("--file")
     ap.add_argument("-o", "--out", default="ra_hd.wav"); ap.add_argument("--vocos"); ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--head", default="mel_head.pt", help="mel_head_f0.pt = bản có nhánh cao độ")
+    ap.add_argument("--flow-steps", type=int, default=4, help="số bước bộ sinh flow (4: RTF ~0,2; CER như 10 bước — chênh chỉ là dao động ±1,5%)")
     ap.add_argument("--flow", help="thư mục bộ sinh ngữ điệu flow (vd data/ngochuyen/prosody_st): cao độ flow thay G2")
     a = ap.parse_args(); sys.stdout.reconfigure(encoding="utf-8")
     tts = VietSpeakHD(a.giong, a.vocos, head=a.head)
-    if a.flow: tts.dung_ngu_dieu_flow(a.flow)
+    if a.flow: tts.dung_ngu_dieu_flow(a.flow); tts.flow_steps = a.flow_steps
     text = open(a.file, encoding="utf-8").read() if a.file else a.text
     t = time.perf_counter(); y = tts.say(text, a.speed); el = time.perf_counter() - t
     sf.write(a.out, y, 24000); print(f"{a.out}: {len(y)/24000:.1f}s âm thanh trong {el:.1f}s (RTF {el/(len(y)/24000):.3f})")

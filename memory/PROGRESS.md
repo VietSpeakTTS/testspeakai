@@ -81,3 +81,4 @@ updated: 2026-11-30
 - 2026-11-30: Thử ZONOS3-Mini (L-030): CER 6,3–6,5%, RTF 3,8–116 trên CPU → loại.
 - 2026-11-30: Người dùng nghe Sơn Tinh: **sontinh_liquid_ngochuyen.wav (LiquidCodec + G2 riêng + ngữ điệu flow LAI có nhấn)** hay nhất — dù CER 11% (cao hơn HD 5,0%, SaymeAI 4,3%). Giả thuyết: ngữ điệu flow (lên xuống rõ) quan trọng với tai hơn độ rõ chữ.
 - 2026-11-30: VietSpeak-HD + nhánh F0 + ngữ điệu flow: Sơn Tinh CER 4,4%, cao độ 315/320 cent, 24 kHz (L-031). Người dùng thích bản có ngữ điệu flow.
+- 2026-11-30: train_giong_hd.sh (một lệnh bước 1–5), flow 4 bước (RTF ~0,2), GTA từ MelHead F0, huongdan.html (L-032).

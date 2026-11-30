@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy trình VietSpeak-HD + flow</title>
+<style>
+:root{--bg:#f7f7f4;--fg:#1c1c1a;--mut:#66665f;--card:#fff;--line:#e3e3dc;--acc:#2f6fed;--ok:#1f9d55;--warn:#b7791f;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#ececea;--mut:#9b9b94;--card:#1e1e1c;--line:#34342f;--acc:#7aa2ff;--ok:#4cc38a;--warn:#e0b341;--code:#262623}}
+:root[data-theme="dark"]{--bg:#141413;--fg:#ececea;--mut:#9b9b94;--card:#1e1e1c;--line:#34342f;--acc:#7aa2ff;--ok:#4cc38a;--warn:#e0b341;--code:#262623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 12px}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.flow span{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.flow b{color:var(--mut);font-weight:400}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.num{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.step h3{margin:2px 0 6px;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px;font-size:13px;color:var(--mut)}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0;white-space:pre}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+.gop{border-left:4px solid var(--ok)}
+.chu{border-left:4px solid var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}th{color:var(--mut);font-weight:600}
+ul{margin:6px 0;padding-left:20px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Quy trình làm giọng VietSpeak-HD + flow</h1>
+<p class="sub">Giọng mẫu: <b>Ngọc Huyền</b>. Bài Sơn Tinh đạt CER khoảng 4–6%, giống giọng 0,885, ngữ điệu 315/320 cent, 24 kHz, RTF khoảng 0,2 trên CPU, khoảng 19 triệu tham số.</p>
+
+<div class="card"><div class="flow">
+<span>Văn bản</span><b>→</b><span>Chuẩn hoá + âm vị</span><b>→</b><span>G1: độ dài</span><b>→</b><span>Flow: cao độ có nhấn</span><b>→</b><span>MelHead có nhánh F0</span><b>→</b><span>Phổ mel 24 kHz</span><b>→</b><span>Vocos đã tinh chỉnh</span><b>→</b><span>Âm thanh</span>
+</div></div>
+
+<h2>Chuẩn bị</h2>
+<div class="card">
+<ul>
+<li>Dữ liệu: <code>data\&lt;giọng&gt;\raw\*.wav</code> và <code>*.txt</code> (lời thoại khớp từng câu). <b>Tối thiểu khoảng 1500 câu (khoảng 1 giờ)</b>, tốt nhất khoảng 3000 câu.</li>
+<li>Thu ở phòng yên tĩnh, cùng micro, giọng đọc ổn định.</li>
+<li>Mọi lệnh chạy trong thư mục <code>D:\phanmem\claude\doctiengviet</code>.</li>
+</ul>
+</div>
+
+<h2>Cách nhanh: bước 1–5 bằng một lệnh</h2>
+<div class="card gop">
+<pre>sh research/vietspeak_hd/train_giong_hd.sh &lt;giọng&gt;</pre>
+<p>Chạy hết bước 1–5 trên máy nhà (khoảng 40–50 phút với 3000 câu), tự bỏ qua bước đã xong, chạy song song khi được, nghe thử với Vocos gốc, rồi <b>đóng gói sẵn cho bước 6</b>. Log nằm ở <code>data\&lt;giọng&gt;\hd_*.log</code>.</p>
+</div>
+
+<h2>Chi tiết 8 bước</h2>
+
+<div class="card step"><div class="num">1</div><div>
+<h3>Khung VietSpeak</h3>
+<div class="meta"><span>Máy nhà · CPU song song + GPU</span><span>10–20 phút</span></div>
+Trích đặc trưng, gióng MFA song song, nhãn độ dài, <b>G2 riêng của giọng</b>, G1.dur.
+<pre>sh research/vietspeak_nhanh/train_giong_nhanh.sh &lt;giọng&gt;</pre>
+Ra: <code>vs_feats\</code>, <code>mfa_tg\</code>, <code>lpcnet\</code>, <code>ckpt_v1\g2.pt</code>, <code>ckpt_lpcnet_gpu.pt</code>
+</div></div>
+
+<div class="card step"><div class="num">2</div><div>
+<h3>Bộ sinh ngữ điệu flow (có nhấn)</h3>
+<div class="meta"><span>Máy nhà · GPU, 2 lệnh song song</span><span>khoảng 15 phút</span></div>
+<pre>.venv-tts\Scripts\python research\moss_vietspeak\prosody_flow.py data\&lt;giọng&gt; --stress --out prosody_st --only dur_flow --steps 6000
+.venv-tts\Scripts\python research\moss_vietspeak\prosody_flow.py data\&lt;giọng&gt; --stress --out prosody_st --only f0_flow --steps 12000</pre>
+Ra: <code>prosody_st\dur_flow.pt</code>, <code>prosody_st\f0_flow.pt</code>
+</div></div>
+
+<div class="card step"><div class="num">3</div><div>
+<h3>Phổ mel 24 kHz</h3>
+<div class="meta"><span>Máy nhà · CPU</span><span>khoảng 2 phút</span></div>
+100 dải, hop 240 = 100 khung/giây, khớp đúng khung VietSpeak.
+<pre>.venv-tts\Scripts\python research\vietspeak_hd\chuan_bi.py data\&lt;giọng&gt; -n 8</pre>
+Ra: <code>hd\*.npz</code>
+</div></div>
+
+<div class="card step"><div class="num">4</div><div>
+<h3>Phổ dự đoán (GTA) cho Vocos</h3>
+<div class="meta"><span>Gộp vào bước 5</span></div>
+Bước 5 sinh luôn GTA từ <b>chính MelHead có nhánh F0</b> (với cao độ thật), nên Vocos học đúng loại phổ dùng khi đọc. Không cần train MelHead thường riêng nữa.
+</div></div>
+
+<div class="card step"><div class="num">5</div><div>
+<h3>MelHead có nhánh cao độ</h3>
+<div class="meta"><span>Máy nhà · GPU</span><span>khoảng 5 phút</span></div>
+Train bằng cao độ thật (70%) hoặc cao độ G2 (30%, có nhiễu), để MelHead <b>nghe theo</b> đường cao độ đưa vào.
+<pre>.venv-tts\Scripts\python research\vietspeak_hd\train_mel.py data\&lt;giọng&gt; --bb data\&lt;giọng&gt;\ckpt_lpcnet_gpu.pt --f0 --epochs 40</pre>
+Ra: <code>ckpt_hd\mel_head_f0.pt</code> và khoá <code>gta</code> trong <code>hd\*.npz</code>
+</div></div>
+
+<div class="card step chu"><div class="num">6</div><div>
+<h3>Tinh chỉnh Vocos trên GPU thuê</h3>
+<div class="meta"><span>GPU thuê (RTX 4090/5090)</span><span>khoảng 40–60 phút (10.000–15.000 bước)</span></div>
+<pre>sh research/vietspeak_hd/dong_goi.sh &lt;giọng&gt;        # tạo D:\phanmem\claude\vietspeak_hd_cloud_&lt;giọng&gt;.tar</pre>
+Trên máy thuê (image PyTorch; <b>RTX 50 cần PyTorch ≥ 2.7 + CUDA 12.8</b>; ổ 16–30 GB là đủ):
+<pre>cd /workspace
+tar -xf vietspeak_hd_cloud_&lt;giọng&gt;.tar &amp;&amp; rm vietspeak_hd_cloud_&lt;giọng&gt;.tar &amp;&amp; cd vietspeak_hd
+pip install -r requirements_cloud.txt
+nohup python train_vocos.py --data hd --out ckpt_vocos --steps 60000 --batch 32 --workers 8 &gt; train.log 2&gt;&amp;1 &amp;
+tail -f train.log</pre>
+<ul>
+<li>Mỗi 5000 bước lưu một bản; dòng <code>★ TỐT NHẤT</code> nghĩa là đã ghi <code>vocos_hd_best.pt</code>.</li>
+<li><code>val mel L1</code> thường chững khoảng 0,51 từ bước 5000, nhưng nghe vẫn tốt lên tới khoảng 15.000. Dừng: <code>pkill -f train_vocos.py</code>.</li>
+<li>Tải <code>ckpt_vocos/vocos_hd_best.pt</code> về <code>data\&lt;giọng&gt;\ckpt_hd\</code>. <b>Destroy máy thuê</b> khi xong.</li>
+<li>Bị ngắt: chạy lại cùng lệnh, thêm <code>--resume</code>.</li>
+</ul>
+</div></div>
+
+<div class="card step"><div class="num">7</div><div>
+<h3>Đọc</h3>
+<div class="meta"><span>CPU</span><span>RTF khoảng 0,2</span></div>
+<pre>.venv-tts\Scripts\python research\vietspeak_hd\synth_hd.py data\&lt;giọng&gt; --head mel_head_f0.pt --flow data\&lt;giọng&gt;\prosody_st --vocos data\&lt;giọng&gt;\ckpt_hd\vocos_hd_best.pt --file truyen.txt -o ra.wav</pre>
+Tuỳ chọn: <code>--speed 1.1</code> (đọc nhanh hơn), <code>--flow-steps 4</code> (mặc định; 10 = chậm hơn, độ rõ như nhau).
+</div></div>
+
+<div class="card step"><div class="num">8</div><div>
+<h3>Chấm điểm</h3>
+<div class="meta"><span>CPU</span></div>
+<pre>.venv-tts\Scripts\python research\vietspeak_hd\cham_hd.py ra.wav</pre>
+In ra CER (Whisper), độ giống giọng thật (x-vector) và năng lượng trên 8 kHz. Chấm xong vẫn nên <b>nghe bằng tai</b>.
+</div></div>
+
+<h2>Quy tắc đã kiểm chứng</h2>
+<div class="card"><table>
+<tr><th>Quy tắc</th><th>Vì sao</th></tr>
+<tr><td>Mỗi giọng có G1, G2 và flow riêng</td><td>G2 gốc (giọng Mai) lệch 244 cent với Ngọc Huyền; sau tinh chỉnh còn 136 cent</td></tr>
+<tr><td>Luôn dùng MelHead có nhánh F0</td><td>Không có nhánh F0, MelHead lờ cao độ nên ngữ điệu flow không có tác dụng (303 so với 301 cent)</td></tr>
+<tr><td>Độ dài từ G1, cao độ từ flow</td><td>Tai người dùng thích ngữ điệu flow; cao độ 315/320 cent so với G2 275</td></tr>
+<tr><td>Flow 4 bước</td><td>RTF 0,32 → 0,19, ngữ điệu giữ nguyên; CER dao động ±1,5% giữa các lần sinh</td></tr>
+<tr><td>Chọn bản Vocos bằng tai và <code>cham_hd.py</code></td><td><code>val mel L1</code> chững sớm (mức sàn của phổ dự đoán)</td></tr>
+<tr><td>Chỉ gửi giọng đã rõ quyền lên máy thuê</td><td>Dữ liệu là bản thu giọng thật</td></tr>
+</table></div>
+</div></body></html>

@@ -96,8 +96,15 @@ for ep in range(1, a.epochs + 1):
         best = v; torch.save({"head": head.state_dict(), "mu": MU.cpu(), "sd": SD.cpu(), "dim": a.dim, "bb": str(a.bb), "epoch": ep,
                                       "use_f0": a.f0, "f0_mu": F0MU, "f0_sd": F0SD}, OUT / TEN)
     if ep % 5 == 0 or ep == 1: print(f"vòng {ep:3d} val L1 (mel chuẩn hoá) {v:.4f} (tốt nhất {best:.4f}) {(time.time()-t0)/60:.1f} phút", flush=True)
-if a.f0:                                                               # Vocos đã tinh chỉnh trên GTA cũ -> không ghi đè GTA
-    print(f"XONG (nhánh F0): val tốt nhất {best:.4f} -> {OUT/TEN}"); sys.exit(0)
+if a.f0:                                                               # GTA từ MelHead CÓ nhánh F0 + F0 THẬT -> Vocos khớp phổ lúc đọc
+    ck = torch.load(OUT / TEN, weights_only=False); head.load_state_dict(ck["head"]); head.eval()
+    with torch.no_grad():
+        for d in data:
+            g = (head(d["x"][None].float(), None, d["fr"][None])[0] * SD + MU).cpu().numpy().astype(np.float16)
+            z = dict(np.load(d["f"]))
+            if "gta" in z and "gta_khong_f0" not in z: z["gta_khong_f0"] = z["gta"]          # giữ bản cũ (Vocos đã train trên nó)
+            z["gta"] = g; np.savez(d["f"], **z)
+    print(f"XONG (nhánh F0): val tốt nhất {best:.4f} (vòng {ck['epoch']}) -> {OUT/TEN}; đã ghi GTA (F0 thật) cho {len(data)} câu"); sys.exit(0)
 # GTA: phổ mel dự đoán trên nhịp thật, cho mọi câu -> tinh chỉnh Vocos
 ck = torch.load(OUT / "mel_head.pt", weights_only=False); head.load_state_dict(ck["head"]); head.eval()
 with torch.no_grad():

@@ -168,3 +168,9 @@ Ngọc Huyền (mẫu 30 s, văn bản chuẩn hoá VietSpeak): 19 câu CER 6,3%
 - `mel_head.py` use_f0 (Conv1d(2→dim) cộng sau lớp vào), `train_mel.py --f0` (F0 thật 70%, G2 30% + nhiễu 0,05): val L1 0,1775 → **0,1537**; `mel_head_f0.pt`.
 - Sơn Tinh, Vocos bước 15000: G2 → độ rộng 275 cent, CER 6,5%; **flow (LAI, nhấn sea-g2p) → 315 cent (thật 320, Liquid 316), CER 4,4%, giống 0,886**, 24 kHz, RTF 0,345 (flow tốn ~0,2).
 - Vocos tinh chỉnh (máy thuê RTX 5090, lô 32, 0,224 s/bước): val mel L1 0,5106 (5k) / 0,5101 (10k) chững, nhưng tai/đo vẫn tốt lên: CER 6,3→5,0→5,9%, giống 0,884→0,895→0,900.
+
+## L-032 — Tăng tốc VietSpeak-HD + flow và gộp quy trình (2026-11-30)
+- Đo Sơn Tinh 91 s: flow 20 s, Vocos 6,2 s, phần còn lại ~3 s → nút cổ chai là bộ sinh flow (10 bước, CFG ×2).
+- Flow 10/6/4/2 bước: RTF 0,32/0,23/0,19/0,15; độ rộng cao độ 313/314/317/318 cent; CER dao động ±1,5% giữa các lần sinh (10 bước: 4,4% rồi 6,0%) → mặc định 4 bước.
+- Giải mã Vocos một lần cho cả bài (nối mel, chèn khung lặng log(1e-7)) + tạo Normalizer một lần.
+- `train_giong_hd.sh` (bước 1–5 + nghe thử + đóng gói): Ngọc Huyền 13 phút; GTA ghi từ MelHead F0 + F0 thật (giữ `gta_khong_f0`). val L1 MelHead F0 0,1536.
