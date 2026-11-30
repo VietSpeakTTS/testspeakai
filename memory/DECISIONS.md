@@ -83,3 +83,16 @@ Người dùng nghe Ngọc Huyền: "mỗi giọng có g2 và có độ dài ri�
 - VietSpeak gốc: `train_giong_nhanh.sh` bước 6 tinh chỉnh G2 → `train_gpu.py --g2` nạp G2 riêng TRƯỚC khi train đầu LPCNet (đầu học trên đường F0 của G2) và `--train-dur` cho G1.dur; cả hai nằm TRONG `ckpt_lpcnet_*.pt` → `synth.py`/`ke_chuyen.py` tự dùng đúng giọng.
 - LiquidCodec/v1: `ReaderV1` tự nạp `g2.pt`, `dur.pt` trong thư mục ckpt của giọng; ngữ điệu flow riêng `data/<giọng>/prosody_st` (`prosody_flow.py --stress`, dur 6000 + f0 12000 bước, chạy song song trên GPU).
 - Đầu ra mọi bản chuẩn hoá −16 LUFS như VietSpeak (`chuan_hoa_phat`); LiquidCodec trước đó nhỏ hơn ~7 dB vì dữ liệu train ở −23 dB.
+
+## D-022 — "SaymeAI model" = ZeroTTS 4-bit + bản sửa + bộ chuẩn hoá VietSpeak, đóng gói độc lập (2026-11-30)
+Người dùng đặt tên bản ZeroTTS 4-bit nhanh là **SaymeAI model**, đóng gói ở `D:\phanmem\claude\saymeai` (README + CLAUDE.md) để sau này viết API.
+- Gồm: model 4-bit + 721 giọng, `saymeai.SaymeAI` (say/say_stream/voices), mọi bản sửa L-024/B-015/B-016, chia đoạn 15 s, song song, −16 LUFS.
+- Chuẩn hoá văn bản: **bộ VietSpeak** (`_vsnorm`, MIT) theo yêu cầu người dùng — thay `normalize_vi_text` của ZeroTTS (bộ đó đọc sai SĐT "0912 345 678" → "chín trăm mười hai…", bỏ "đ", không biết TP.HCM/GDP).
+- Kiểm: `tests/smoke_test.py` ĐẠT.
+
+## D-023 — VietSpeak-HD được chọn làm hướng chính của VietSpeak (2026-11-30)
+Người dùng nghe Sơn Tinh và CÔNG NHẬN `research/vietspeak_hd/nghe/sontinh_hdf0_flow.wav` là tốt.
+Cấu hình: chuẩn hoá + âm vị VietSpeak → G1 (độ dài, riêng giọng) → **cao độ từ bộ sinh flow LAI có nhấn** (`prosody_st` riêng giọng) →
+MelHead **có nhánh F0** (`mel_head_f0.pt`, L-031) → phổ mel 100 dải 24 kHz, 100 khung/s → **Vocos tinh chỉnh GTA** (`vocos_hd_*.pt`, GAN).
+Số đo: CER 4,4%, giống 0,886, độ rộng cao độ 315/320 cent, RTF ~0,35 CPU (~19 triệu tham số). Thay thế LPCNet (16 kHz) và bản LiquidCodec.
+Đọc: `synth_hd.py data\<giọng> --head mel_head_f0.pt --flow data\<giọng>\prosody_st --vocos <vocos>.pt`.

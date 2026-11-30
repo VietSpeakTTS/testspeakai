@@ -126,3 +126,45 @@ Model tự hồi quy TỰ quyết định "hết câu" (<eoa>) ở mỗi khung; 
 - Miền bằng x-vector + hồi quy logistic (ViSpeech hr16): chỉ ~60%/miền trên tập kiểm tra (x-vector nhận NGƯỜI, không nhận GIỌNG VÙNG) -> chỉ ghi khi chắc ≥80%, còn lại "chưa rõ" (481/707). Đọc parquet cả file + phân tích GPU cùng lúc -> hết RAM, bị hệ thống dừng; đọc theo batch 64.
 - Tuổi audeering (giọng nước ngoài) đoán cao: trung vị 43, 35% "≥50" -> nới ngưỡng trẻ <40, trung niên 40–55, già ≥55; ghi rõ ƯỚC ĐOÁN.
 - 16/707 giọng có nhãn sẵn trong VieNeu `voices*.json` (giới · miền · phong cách).
+
+## L-026 — So sánh SaymeAI / VietSpeak gốc / VieNeu v3 Turbo / VieNeu v3 Nano (CPU Ryzen 7 2700, giọng Ngọc Huyền) (2026-11-30)
+`research/so_sanh_vieneu/` (bench_vieneu.py, bench_saymeai_vs.py, cham.py; VieNeu từ mã nguồn 2e3532f trong `.venv-vieneu`, ONNX CPU, clone từ mẫu 8 s; SaymeAI mẫu 30 s).
+| Hệ | RTF 19 câu | RTF Sơn Tinh | CER 19 câu | CER Sơn Tinh | Giống | Hz |
+|---|---|---|---|---|---|---|
+| SaymeAI | 0,72 | **0,37** | 6,0% | 4,3% (thiếu 0) | 0,776 | 48k |
+| VietSpeak gốc (g2 riêng) | 0,21 | 0,21 | 8,2% | 5,9% (0) | 0,793 | 16k |
+| VieNeu Turbo fp32 | 0,58 | 0,67 | 8,2% | 5,2% (0) | 0,800 | 48k |
+| VieNeu Turbo int8 (CPU không VNNI) | 0,46 | 0,48 | 7,7% | 4,3% (0) | 0,809 | 48k |
+| VieNeu Nano 16 bước | 0,35 | 0,28 | 5,7% | 4,3% (thiếu 3) | 0,759 | 24k |
+| VieNeu Nano 8 bước | 0,18 | 0,15 | 5,0% | 4,8% (0) | 0,775 | 24k |
+Bẫy: lệnh sửa script bằng python -c không áp dụng (chuỗi không khớp) → file "Sơn Tinh" VieNeu lần đầu đọc nhầm văn bản khác (CER >100%) — luôn grep kiểm sau khi sửa.
+
+## L-027 — "Đạo diễn" SaymeAI: ngắt/vai/tốc độ chắc chắn, NHẤN chỉ nhẹ (2026-11-30)
+`saymeai/dao_dien.py` + `SaymeAI.say_dao_dien()`: `[nghỉ x]`, `<giong ma>`, `<nhanh k>`/`<cham k>` (WSOLA audiotsm), `*chữ*`.
+Đo nhấn (`research/dao_dien/thu_nhan.py`, 2 câu × 2 giọng × 4 lần, mốc thời gian từng chữ của Whisper), so với viết thường:
+HOA +10 ms/+0,5 dB/+88 cent; "chữ!" +51 ms/+1,3 dB/+47 cent; "chữ..." +46 ms/+1,0 dB/+150 cent; ", chữ," +79 ms/−93 cent; lặp chữ +143 cent.
+→ ZeroTTS không có điều khiển nhấn thật; mặc định HOA (không chèn ngắt). Demo: research/dao_dien/son_tinh_{CO,KHONG}_dao_dien.wav.
+
+## L-028 — NHẤN THẬT trên bản LiquidCodec (khung VietSpeak): model làm theo lệnh cao độ/độ dài (2026-11-30)
+`research/dao_dien/liq_nhan.py`: nhân độ dài G1 các âm vị của âm tiết được nhấn, cộng nửa cung vào đường cao độ flow (dốc 7 khung), rồi sinh mã Liquid. Đo trên vùng thời gian ĐÃ BIẾT (Whisper nghe bản Liquid kém nên không dùng mốc của Whisper), 2 câu × 3 lần:
+- "tuyệt trần": +2 nửa cung -> đạt +145 cent; +3 -> +203 cent; dài ×1,3 -> +107 ms (+28%), ×1,5 -> +187 ms.
+- "băn khoăn": +2 -> +150; ×1,3 & +2 -> +250; ×1,5 & +3 -> +348 cent.
+- Độ to gần như không đổi (±1 dB) — chưa có nút âm lượng.
+So SaymeAI/ZeroTTS (L-027): tối đa ~+150 cent, +51 ms bằng mẹo viết chữ. → Khung VietSpeak điều khiển nhấn THẬT và có thể đo/định lượng; lý do chính cho hướng "bản gộp".
+
+## L-029 — VietSpeak-HD (phổ mel 24 kHz + Vocos) bản thử Ngọc Huyền (2026-11-30)
+`research/vietspeak_hd/{chuan_bi,train_mel,mel_head,train_vocos,synth_hd}.py`, gói thuê GPU `dong_goi.sh` + `README_CLOUD.md`.
+- Mel 100 dải, hop 240 @24 kHz = 100 khung/s KHỚP khung VietSpeak (âm thanh từ `wav_to_vietspeak_24k`); Vocos gốc đổi hop 256→240 vẫn dùng được trọng số.
+- MelHead 12 khối dim 256, train theo lô GPU 8 phút, val tốt nhất vòng 27.
+- CHƯA tinh chỉnh Vocos: Sơn Tinh CER **5,4%** (VietSpeak gốc 5,9%), 24 kHz; RTF 0,12–0,19 (mel 0,036 + Vocos 0,082 khi giải mã từng câu lẻ — gộp câu sẽ nhanh hơn).
+- Tinh chỉnh Vocos (GAN MPD+MRD, mel ×45): RTX 2060 batch 8 ~0,9 s/bước; 400 bước val mel L1 0,595 → 0,525. Bẫy: iSTFT "same" + hop 240 ra ngắn hơn vài mẫu → cắt về min độ dài. Windows: DataLoader workers=0.
+
+## L-030 — ZONOS3-Mini (Zyphra, MIT/Apache-2.0) chạy CPU Windows: chậm, chất lượng tiếng Việt khá (2026-11-30)
+Build ggml CPU bằng MSVC 18 + CMake/Ninja kèm VS + cargo (`D:\models\zonos3-src\servers\ggml\build_win.bat`; DLL ở build/bin cần trong PATH; ffmpeg từ imageio-ffmpeg qua ZONOS3_FFMPEG). CLI trên Windows làm MẤT DẤU tiếng Việt (argv mã ANSI) → dùng server HTTP (JSON UTF-8). Checkpoint mặc định chỉ clone từ AUDIO mẫu (không nhận vector giọng) → cần zac-encoder (4 GB) + ssl-teacher (1,5 GB).
+Ngọc Huyền (mẫu 30 s, văn bản chuẩn hoá VietSpeak): 19 câu CER 6,3% nhưng RTF **116** (mỗi request mã hoá lại mẫu 30 s); Sơn Tinh CER 6,5%, giống 0,852, RTF **3,8**; năng lượng >8 kHz 0,04% (âm thanh 44,1 kHz nhưng tối). Không hợp mục tiêu CPU nhanh.
+
+## L-031 — VietSpeak-HD: MelHead LỜ cao độ đầu vào (như B-012) → thêm nhánh F0 train bằng F0 thật; ghép ngữ điệu flow (2026-11-30)
+- Không nhánh F0: thay cao độ G2 bằng flow → âm thanh gần như y hệt (độ rộng cao độ 303 vs 301 cent; CER/giống giống hệt) — MelHead tự suy cao độ từ âm vị/thanh.
+- `mel_head.py` use_f0 (Conv1d(2→dim) cộng sau lớp vào), `train_mel.py --f0` (F0 thật 70%, G2 30% + nhiễu 0,05): val L1 0,1775 → **0,1537**; `mel_head_f0.pt`.
+- Sơn Tinh, Vocos bước 15000: G2 → độ rộng 275 cent, CER 6,5%; **flow (LAI, nhấn sea-g2p) → 315 cent (thật 320, Liquid 316), CER 4,4%, giống 0,886**, 24 kHz, RTF 0,345 (flow tốn ~0,2).
+- Vocos tinh chỉnh (máy thuê RTX 5090, lô 32, 0,224 s/bước): val mel L1 0,5106 (5k) / 0,5101 (10k) chững, nhưng tai/đo vẫn tốt lên: CER 6,3→5,0→5,9%, giống 0,884→0,895→0,900.

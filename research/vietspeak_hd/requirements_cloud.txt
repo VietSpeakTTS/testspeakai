@@ -1,0 +1,4 @@
+# Máy thuê đã có sẵn PyTorch + CUDA (chọn image PyTorch). Chỉ cần thêm:
+vocos==0.1.0
+soundfile
+numpy

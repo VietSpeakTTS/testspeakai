@@ -1,0 +1,10 @@
+Ngày xửa ngày xưa, vào đời Hùng Vương thứ mười tám, nhà vua có một người con gái tên là Mị Nương. [nghỉ 0.6] Nàng xinh đẹp *tuyệt trần*, tính nết hiền hậu.
+Một hôm, có hai chàng trai cùng đến kinh đô xin cầu hôn. [nghỉ 0.5]
+<giong cd_dang_an_khang_b31e>Thưa đức vua, ta là Sơn Tinh, chúa vùng non cao. Ta vẫy tay về phía đông, phía đông nổi cồn bãi!</giong>
+<giong cd_dang_tri_dung_2f49><nhanh 1.1>Còn ta là Thủy Tinh, chúa vùng nước thẳm. Ta gọi gió, gió đến. Ta hô mưa, mưa về!</nhanh></giong>
+[nghỉ 0.8] Vua Hùng *băn khoăn* lắm. [nghỉ 0.5] Người phán:
+<giong cd_bui_xuan_truong_8d71><cham 0.9>Ngày mai, ai đem sính lễ đến trước, ta sẽ gả con gái cho người ấy.</cham></giong>
+[nghỉ 1.0] Hôm sau, trời vừa tờ mờ sáng, Sơn Tinh đã mang đầy đủ lễ vật đến rước Mị Nương về núi. [nghỉ 0.6]
+Thủy Tinh đến sau, không lấy được vợ, *nổi giận đùng đùng*. [nghỉ 0.4]
+<giong cd_dang_tri_dung_2f49><nhanh 1.15>Sơn Tinh! Ngươi hãy đợi đấy!</nhanh></giong>
+[nghỉ 0.8] <cham 0.92>Từ đó, năm nào Thủy Tinh cũng dâng nước đánh Sơn Tinh. [nghỉ 0.5] Nhưng lần nào, Thủy Tinh cũng *thua*, đành rút quân về.</cham>

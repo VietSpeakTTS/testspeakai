@@ -76,3 +76,8 @@ updated: 2026-11-30
 - 2026-11-30: Tốc độ CPU 19 câu Ngọc Huyền (~50 s audio): VietSpeak gốc RTF 0,20 (luồng không ảnh hưởng); ZeroTTS gốc 1,27; ZeroTTS 4-bit 0,54 (lần lượt) / 0,24 (4 câu song song); LiquidCodec 0,35 (sinh mã 0,287 + giải mã 0,061; chưa tối ưu). Script: research/so_sanh_tocdo/.
 - 2026-11-30: Clone **Adam dai** (`adamdai`) vào ZeroTTS từ 2 đoạn câu dài (21,6 s + 21,9 s, ghép cắt 30 s; nguồn http://103.68.251.92/downvoice/caudai/vieneu/adam%20top%20top/, mẫu ở voice_samples/adam_dai). 19 câu: CER 4,5%, giống Adam thật 0,769 (đoạn 1: 4,9%/0,763; đoạn 2: 4,5%/0,764; giongadam cũ 4,4%/0,750). Nghe: research/so_sanh_adam_dai.
 - 2026-11-30: Clone 707 giọng caudai vào ZeroTTS (gốc/4-bit/8-bit, mã `cd_<tên mới>_xxxx`) + JSON + HTML (data/caudai/html/index.html). Miền/tuổi là ước đoán (L-025).
+- 2026-11-30: Đóng gói **SaymeAI model** ở D:\phanmem\claude\saymeai (D-022).
+- 2026-11-30: VietSpeak-HD bản thử (L-029); gói GPU thuê D:\phanmem\claude\vietspeak_hd_cloud_ngochuyen.tar (551 MB).
+- 2026-11-30: Thử ZONOS3-Mini (L-030): CER 6,3–6,5%, RTF 3,8–116 trên CPU → loại.
+- 2026-11-30: Người dùng nghe Sơn Tinh: **sontinh_liquid_ngochuyen.wav (LiquidCodec + G2 riêng + ngữ điệu flow LAI có nhấn)** hay nhất — dù CER 11% (cao hơn HD 5,0%, SaymeAI 4,3%). Giả thuyết: ngữ điệu flow (lên xuống rõ) quan trọng với tai hơn độ rõ chữ.
+- 2026-11-30: VietSpeak-HD + nhánh F0 + ngữ điệu flow: Sơn Tinh CER 4,4%, cao độ 315/320 cent, 24 kHz (L-031). Người dùng thích bản có ngữ điệu flow.
