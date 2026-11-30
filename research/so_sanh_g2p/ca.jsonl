@@ -1,0 +1,1000 @@
+{"loai": "so_nguyen", "tho": "Có 0 người.", "dung": ["có không người"], "id": 0}
+{"loai": "so_nguyen", "tho": "Có 1 người.", "dung": ["có một người"], "id": 1}
+{"loai": "so_nguyen", "tho": "Có 4 người.", "dung": ["có bốn người"], "id": 2}
+{"loai": "so_nguyen", "tho": "Có 5 người.", "dung": ["có năm người"], "id": 3}
+{"loai": "so_nguyen", "tho": "Có 10 người.", "dung": ["có mười người"], "id": 4}
+{"loai": "so_nguyen", "tho": "Có 11 người.", "dung": ["có mười một người"], "id": 5}
+{"loai": "so_nguyen", "tho": "Có 14 người.", "dung": ["có mười bốn người"], "id": 6}
+{"loai": "so_nguyen", "tho": "Có 15 người.", "dung": ["có mười lăm người"], "id": 7}
+{"loai": "so_nguyen", "tho": "Có 20 người.", "dung": ["có hai mươi người"], "id": 8}
+{"loai": "so_nguyen", "tho": "Có 21 người.", "dung": ["có hai mươi mốt người"], "id": 9}
+{"loai": "so_nguyen", "tho": "Có 24 người.", "dung": ["có hai mươi bốn người", "có hai mươi tư người"], "id": 10}
+{"loai": "so_nguyen", "tho": "Có 25 người.", "dung": ["có hai mươi lăm người"], "id": 11}
+{"loai": "so_nguyen", "tho": "Có 101 người.", "dung": ["có một trăm linh một người", "có một trăm lẻ một người"], "id": 12}
+{"loai": "so_nguyen", "tho": "Có 104 người.", "dung": ["có một trăm linh bốn người", "có một trăm lẻ bốn người"], "id": 13}
+{"loai": "so_nguyen", "tho": "Có 105 người.", "dung": ["có một trăm linh năm người", "có một trăm lẻ năm người"], "id": 14}
+{"loai": "so_nguyen", "tho": "Có 110 người.", "dung": ["có một trăm mười người"], "id": 15}
+{"loai": "so_nguyen", "tho": "Có 115 người.", "dung": ["có một trăm mười lăm người"], "id": 16}
+{"loai": "so_nguyen", "tho": "Có 1000 người.", "dung": ["có một nghìn người", "có một ngàn người"], "id": 17}
+{"loai": "so_nguyen", "tho": "Có 1001 người.", "dung": ["có một nghìn không trăm linh một người", "có một nghìn không trăm lẻ một người", "có một nghìn linh một người", "có một nghìn lẻ một người", "có một ngàn không trăm linh một người", "có một ngàn không trăm lẻ một người", "có một ngàn linh một người", "có một ngàn lẻ một người"], "id": 18}
+{"loai": "so_nguyen", "tho": "Có 1005 người.", "dung": ["có một nghìn không trăm linh năm người", "có một nghìn không trăm lẻ năm người", "có một nghìn linh năm người", "có một nghìn lẻ năm người", "có một ngàn không trăm linh năm người", "có một ngàn không trăm lẻ năm người", "có một ngàn linh năm người", "có một ngàn lẻ năm người"], "id": 19}
+{"loai": "so_nguyen", "tho": "Có 1010 người.", "dung": ["có một nghìn không trăm mười người", "có một nghìn mười người", "có một ngàn không trăm mười người", "có một ngàn mười người"], "id": 20}
+{"loai": "so_nguyen", "tho": "Có 1015 người.", "dung": ["có một nghìn không trăm mười lăm người", "có một nghìn mười lăm người", "có một ngàn không trăm mười lăm người", "có một ngàn mười lăm người"], "id": 21}
+{"loai": "so_nguyen", "tho": "Có 1100 người.", "dung": ["có một nghìn một trăm người", "có một ngàn một trăm người"], "id": 22}
+{"loai": "so_nguyen", "tho": "Có 2024 người.", "dung": ["có hai nghìn hai mươi bốn người", "có hai nghìn hai mươi tư người", "có hai nghìn không trăm hai mươi bốn người", "có hai nghìn không trăm hai mươi tư người", "có hai ngàn hai mươi bốn người", "có hai ngàn hai mươi tư người", "có hai ngàn không trăm hai mươi bốn người", "có hai ngàn không trăm hai mươi tư người"], "id": 23}
+{"loai": "so_nguyen", "tho": "Có 10005 người.", "dung": ["có mười nghìn không trăm linh năm người", "có mười nghìn không trăm lẻ năm người", "có mười nghìn linh năm người", "có mười nghìn lẻ năm người", "có mười ngàn không trăm linh năm người", "có mười ngàn không trăm lẻ năm người", "có mười ngàn linh năm người", "có mười ngàn lẻ năm người"], "id": 24}
+{"loai": "so_nguyen", "tho": "Có 100.000 người.", "dung": ["có một trăm nghìn người", "có một trăm ngàn người"], "id": 25}
+{"loai": "so_nguyen", "tho": "Có 100005 người.", "dung": ["có một trăm nghìn không trăm linh năm người", "có một trăm nghìn không trăm lẻ năm người", "có một trăm nghìn linh năm người", "có một trăm nghìn lẻ năm người", "có một trăm ngàn không trăm linh năm người", "có một trăm ngàn không trăm lẻ năm người", "có một trăm ngàn linh năm người", "có một trăm ngàn lẻ năm người"], "id": 26}
+{"loai": "so_nguyen", "tho": "Có 1000000 người.", "dung": ["có một triệu người"], "id": 27}
+{"loai": "so_nguyen", "tho": "Có 1.000.005 người.", "dung": ["có một triệu không trăm linh năm người", "có một triệu không trăm lẻ năm người", "có một triệu linh năm người", "có một triệu lẻ năm người"], "id": 28}
+{"loai": "so_nguyen", "tho": "Có 1001000 người.", "dung": ["có một triệu không trăm linh một nghìn người", "có một triệu không trăm linh một ngàn người", "có một triệu không trăm lẻ một nghìn người", "có một triệu không trăm lẻ một ngàn người", "có một triệu linh một nghìn người", "có một triệu linh một ngàn người", "có một triệu lẻ một nghìn người", "có một triệu lẻ một ngàn người"], "id": 29}
+{"loai": "so_nguyen", "tho": "Có 2.000.000.000 người.", "dung": ["có hai tỉ người", "có hai tỷ người"], "id": 30}
+{"loai": "so_nguyen", "tho": "Có 29 người.", "dung": ["có hai mươi chín người"], "id": 31}
+{"loai": "so_nguyen", "tho": "Có 58 người.", "dung": ["có năm mươi tám người"], "id": 32}
+{"loai": "so_nguyen", "tho": "Có 912.142 người.", "dung": ["có chín trăm mười hai nghìn một trăm bốn mươi hai người", "có chín trăm mười hai ngàn một trăm bốn mươi hai người"], "id": 33}
+{"loai": "so_nguyen", "tho": "Có 990.173.218 người.", "dung": ["có chín trăm chín mươi triệu một trăm bảy mươi ba nghìn hai trăm mười tám người", "có chín trăm chín mươi triệu một trăm bảy mươi ba ngàn hai trăm mười tám người"], "id": 34}
+{"loai": "so_nguyen", "tho": "Có 392449132 người.", "dung": ["có ba trăm chín mươi hai triệu bốn trăm bốn mươi chín nghìn một trăm ba mươi hai người", "có ba trăm chín mươi hai triệu bốn trăm bốn mươi chín ngàn một trăm ba mươi hai người"], "id": 35}
+{"loai": "so_nguyen", "tho": "Có 4454 người.", "dung": ["có bốn nghìn bốn trăm năm mươi bốn người", "có bốn nghìn bốn trăm năm mươi tư người", "có bốn ngàn bốn trăm năm mươi bốn người", "có bốn ngàn bốn trăm năm mươi tư người"], "id": 36}
+{"loai": "so_nguyen", "tho": "Có 429478 người.", "dung": ["có bốn trăm hai mươi chín nghìn bốn trăm bảy mươi tám người", "có bốn trăm hai mươi chín ngàn bốn trăm bảy mươi tám người"], "id": 37}
+{"loai": "so_nguyen", "tho": "Có 542.833.182 người.", "dung": ["có năm trăm bốn mươi hai triệu tám trăm ba mươi ba nghìn một trăm tám mươi hai người", "có năm trăm bốn mươi hai triệu tám trăm ba mươi ba ngàn một trăm tám mươi hai người"], "id": 38}
+{"loai": "so_nguyen", "tho": "Có 6608 người.", "dung": ["có sáu nghìn sáu trăm linh tám người", "có sáu nghìn sáu trăm lẻ tám người", "có sáu ngàn sáu trăm linh tám người", "có sáu ngàn sáu trăm lẻ tám người"], "id": 39}
+{"loai": "so_nguyen", "tho": "Có 932.653 người.", "dung": ["có chín trăm ba mươi hai nghìn sáu trăm năm mươi ba người", "có chín trăm ba mươi hai ngàn sáu trăm năm mươi ba người"], "id": 40}
+{"loai": "so_nguyen", "tho": "Có 3915 người.", "dung": ["có ba nghìn chín trăm mười lăm người", "có ba ngàn chín trăm mười lăm người"], "id": 41}
+{"loai": "so_nguyen", "tho": "Có 68 người.", "dung": ["có sáu mươi tám người"], "id": 42}
+{"loai": "so_nguyen", "tho": "Có 28 người.", "dung": ["có hai mươi tám người"], "id": 43}
+{"loai": "so_nguyen", "tho": "Có 9317 người.", "dung": ["có chín nghìn ba trăm mười bảy người", "có chín ngàn ba trăm mười bảy người"], "id": 44}
+{"loai": "so_nguyen", "tho": "Có 759.493.357 người.", "dung": ["có bảy trăm năm mươi chín triệu bốn trăm chín mươi ba nghìn ba trăm năm mươi bảy người", "có bảy trăm năm mươi chín triệu bốn trăm chín mươi ba ngàn ba trăm năm mươi bảy người"], "id": 45}
+{"loai": "so_nguyen", "tho": "Có 563493652 người.", "dung": ["có năm trăm sáu mươi ba triệu bốn trăm chín mươi ba nghìn sáu trăm năm mươi hai người", "có năm trăm sáu mươi ba triệu bốn trăm chín mươi ba ngàn sáu trăm năm mươi hai người"], "id": 46}
+{"loai": "so_nguyen", "tho": "Có 90 người.", "dung": ["có chín mươi người"], "id": 47}
+{"loai": "so_nguyen", "tho": "Có 22 người.", "dung": ["có hai mươi hai người"], "id": 48}
+{"loai": "so_nguyen", "tho": "Có 84 người.", "dung": ["có tám mươi bốn người", "có tám mươi tư người"], "id": 49}
+{"loai": "so_nguyen", "tho": "Có 103.790 người.", "dung": ["có một trăm linh ba nghìn bảy trăm chín mươi người", "có một trăm linh ba ngàn bảy trăm chín mươi người", "có một trăm lẻ ba nghìn bảy trăm chín mươi người", "có một trăm lẻ ba ngàn bảy trăm chín mươi người"], "id": 50}
+{"loai": "so_nguyen", "tho": "Có 615219458 người.", "dung": ["có sáu trăm mười lăm triệu hai trăm mười chín nghìn bốn trăm năm mươi tám người", "có sáu trăm mười lăm triệu hai trăm mười chín ngàn bốn trăm năm mươi tám người"], "id": 51}
+{"loai": "so_nguyen", "tho": "Có 9879 người.", "dung": ["có chín nghìn tám trăm bảy mươi chín người", "có chín ngàn tám trăm bảy mươi chín người"], "id": 52}
+{"loai": "so_nguyen", "tho": "Có 71154195 người.", "dung": ["có bảy mươi mốt triệu một trăm năm mươi bốn nghìn một trăm chín mươi lăm người", "có bảy mươi mốt triệu một trăm năm mươi bốn ngàn một trăm chín mươi lăm người", "có bảy mươi mốt triệu một trăm năm mươi tư nghìn một trăm chín mươi lăm người", "có bảy mươi mốt triệu một trăm năm mươi tư ngàn một trăm chín mươi lăm người"], "id": 53}
+{"loai": "so_nguyen", "tho": "Có 574.185.449 người.", "dung": ["có năm trăm bảy mươi bốn triệu một trăm tám mươi lăm nghìn bốn trăm bốn mươi chín người", "có năm trăm bảy mươi bốn triệu một trăm tám mươi lăm ngàn bốn trăm bốn mươi chín người", "có năm trăm bảy mươi tư triệu một trăm tám mươi lăm nghìn bốn trăm bốn mươi chín người", "có năm trăm bảy mươi tư triệu một trăm tám mươi lăm ngàn bốn trăm bốn mươi chín người"], "id": 54}
+{"loai": "so_nguyen", "tho": "Có 207837399 người.", "dung": ["có hai trăm linh bảy triệu tám trăm ba mươi bảy nghìn ba trăm chín mươi chín người", "có hai trăm linh bảy triệu tám trăm ba mươi bảy ngàn ba trăm chín mươi chín người", "có hai trăm lẻ bảy triệu tám trăm ba mươi bảy nghìn ba trăm chín mươi chín người", "có hai trăm lẻ bảy triệu tám trăm ba mươi bảy ngàn ba trăm chín mươi chín người"], "id": 55}
+{"loai": "so_nguyen", "tho": "Có 6573 người.", "dung": ["có sáu nghìn năm trăm bảy mươi ba người", "có sáu ngàn năm trăm bảy mươi ba người"], "id": 56}
+{"loai": "so_nguyen", "tho": "Có 872171 người.", "dung": ["có tám trăm bảy mươi hai nghìn một trăm bảy mươi mốt người", "có tám trăm bảy mươi hai ngàn một trăm bảy mươi mốt người"], "id": 57}
+{"loai": "so_nguyen", "tho": "Có 28 người.", "dung": ["có hai mươi tám người"], "id": 58}
+{"loai": "so_nguyen", "tho": "Có 560556 người.", "dung": ["có năm trăm sáu mươi nghìn năm trăm năm mươi sáu người", "có năm trăm sáu mươi ngàn năm trăm năm mươi sáu người"], "id": 59}
+{"loai": "so_nguyen", "tho": "Có 891.709 người.", "dung": ["có tám trăm chín mươi mốt nghìn bảy trăm linh chín người", "có tám trăm chín mươi mốt nghìn bảy trăm lẻ chín người", "có tám trăm chín mươi mốt ngàn bảy trăm linh chín người", "có tám trăm chín mươi mốt ngàn bảy trăm lẻ chín người"], "id": 60}
+{"loai": "so_nguyen", "tho": "Có 10 người.", "dung": ["có mười người"], "id": 61}
+{"loai": "so_nguyen", "tho": "Có 947.128 người.", "dung": ["có chín trăm bốn mươi bảy nghìn một trăm hai mươi tám người", "có chín trăm bốn mươi bảy ngàn một trăm hai mươi tám người"], "id": 62}
+{"loai": "so_nguyen", "tho": "Có 301.525.702 người.", "dung": ["có ba trăm linh một triệu năm trăm hai mươi lăm nghìn bảy trăm linh hai người", "có ba trăm linh một triệu năm trăm hai mươi lăm ngàn bảy trăm linh hai người", "có ba trăm lẻ một triệu năm trăm hai mươi lăm nghìn bảy trăm lẻ hai người", "có ba trăm lẻ một triệu năm trăm hai mươi lăm ngàn bảy trăm lẻ hai người"], "id": 63}
+{"loai": "so_nguyen", "tho": "Có 415.611.136 người.", "dung": ["có bốn trăm mười lăm triệu sáu trăm mười một nghìn một trăm ba mươi sáu người", "có bốn trăm mười lăm triệu sáu trăm mười một ngàn một trăm ba mươi sáu người"], "id": 64}
+{"loai": "so_nguyen", "tho": "Có 90 người.", "dung": ["có chín mươi người"], "id": 65}
+{"loai": "so_nguyen", "tho": "Có 385.055 người.", "dung": ["có ba trăm tám mươi lăm nghìn không trăm năm mươi lăm người", "có ba trăm tám mươi lăm nghìn năm mươi lăm người", "có ba trăm tám mươi lăm ngàn không trăm năm mươi lăm người", "có ba trăm tám mươi lăm ngàn năm mươi lăm người"], "id": 66}
+{"loai": "so_nguyen", "tho": "Có 882.039.416 người.", "dung": ["có tám trăm tám mươi hai triệu ba mươi chín nghìn bốn trăm mười sáu người", "có tám trăm tám mươi hai triệu ba mươi chín ngàn bốn trăm mười sáu người", "có tám trăm tám mươi hai triệu không trăm ba mươi chín nghìn bốn trăm mười sáu người", "có tám trăm tám mươi hai triệu không trăm ba mươi chín ngàn bốn trăm mười sáu người"], "id": 67}
+{"loai": "so_nguyen", "tho": "Có 784458013 người.", "dung": ["có bảy trăm tám mươi bốn triệu bốn trăm năm mươi tám nghìn không trăm mười ba người", "có bảy trăm tám mươi bốn triệu bốn trăm năm mươi tám nghìn mười ba người", "có bảy trăm tám mươi bốn triệu bốn trăm năm mươi tám ngàn không trăm mười ba người", "có bảy trăm tám mươi bốn triệu bốn trăm năm mươi tám ngàn mười ba người", "có bảy trăm tám mươi tư triệu bốn trăm năm mươi tám nghìn không trăm mười ba người", "có bảy trăm tám mươi tư triệu bốn trăm năm mươi tám nghìn mười ba người", "có bảy trăm tám mươi tư triệu bốn trăm năm mươi tám ngàn không trăm mười ba người", "có bảy trăm tám mươi tư triệu bốn trăm năm mươi tám ngàn mười ba người"], "id": 68}
+{"loai": "so_nguyen", "tho": "Có 47 người.", "dung": ["có bốn mươi bảy người"], "id": 69}
+{"loai": "so_nguyen", "tho": "Có 574.235 người.", "dung": ["có năm trăm bảy mươi bốn nghìn hai trăm ba mươi lăm người", "có năm trăm bảy mươi bốn ngàn hai trăm ba mươi lăm người", "có năm trăm bảy mươi tư nghìn hai trăm ba mươi lăm người", "có năm trăm bảy mươi tư ngàn hai trăm ba mươi lăm người"], "id": 70}
+{"loai": "so_nguyen", "tho": "Có 8035 người.", "dung": ["có tám nghìn ba mươi lăm người", "có tám nghìn không trăm ba mươi lăm người", "có tám ngàn ba mươi lăm người", "có tám ngàn không trăm ba mươi lăm người"], "id": 71}
+{"loai": "so_nguyen", "tho": "Có 882.761 người.", "dung": ["có tám trăm tám mươi hai nghìn bảy trăm sáu mươi mốt người", "có tám trăm tám mươi hai ngàn bảy trăm sáu mươi mốt người"], "id": 72}
+{"loai": "so_nguyen", "tho": "Có 46 người.", "dung": ["có bốn mươi sáu người"], "id": 73}
+{"loai": "so_nguyen", "tho": "Có 6106 người.", "dung": ["có sáu nghìn một trăm linh sáu người", "có sáu nghìn một trăm lẻ sáu người", "có sáu ngàn một trăm linh sáu người", "có sáu ngàn một trăm lẻ sáu người"], "id": 74}
+{"loai": "so_nguyen", "tho": "Có 982.725.211 người.", "dung": ["có chín trăm tám mươi hai triệu bảy trăm hai mươi lăm nghìn hai trăm mười một người", "có chín trăm tám mươi hai triệu bảy trăm hai mươi lăm ngàn hai trăm mười một người"], "id": 75}
+{"loai": "so_nguyen", "tho": "Có 233502 người.", "dung": ["có hai trăm ba mươi ba nghìn năm trăm linh hai người", "có hai trăm ba mươi ba nghìn năm trăm lẻ hai người", "có hai trăm ba mươi ba ngàn năm trăm linh hai người", "có hai trăm ba mươi ba ngàn năm trăm lẻ hai người"], "id": 76}
+{"loai": "so_nguyen", "tho": "Có 891596 người.", "dung": ["có tám trăm chín mươi mốt nghìn năm trăm chín mươi sáu người", "có tám trăm chín mươi mốt ngàn năm trăm chín mươi sáu người"], "id": 77}
+{"loai": "so_nguyen", "tho": "Có 94 người.", "dung": ["có chín mươi bốn người", "có chín mươi tư người"], "id": 78}
+{"loai": "so_nguyen", "tho": "Có 70728 người.", "dung": ["có bảy mươi nghìn bảy trăm hai mươi tám người", "có bảy mươi ngàn bảy trăm hai mươi tám người"], "id": 79}
+{"loai": "so_nguyen", "tho": "Có 256.463 người.", "dung": ["có hai trăm năm mươi sáu nghìn bốn trăm sáu mươi ba người", "có hai trăm năm mươi sáu ngàn bốn trăm sáu mươi ba người"], "id": 80}
+{"loai": "so_nguyen", "tho": "Có 82 người.", "dung": ["có tám mươi hai người"], "id": 81}
+{"loai": "so_nguyen", "tho": "Có 4633 người.", "dung": ["có bốn nghìn sáu trăm ba mươi ba người", "có bốn ngàn sáu trăm ba mươi ba người"], "id": 82}
+{"loai": "so_nguyen", "tho": "Có 4467 người.", "dung": ["có bốn nghìn bốn trăm sáu mươi bảy người", "có bốn ngàn bốn trăm sáu mươi bảy người"], "id": 83}
+{"loai": "so_nguyen", "tho": "Có 3567 người.", "dung": ["có ba nghìn năm trăm sáu mươi bảy người", "có ba ngàn năm trăm sáu mươi bảy người"], "id": 84}
+{"loai": "so_nguyen", "tho": "Có 1515 người.", "dung": ["có một nghìn năm trăm mười lăm người", "có một ngàn năm trăm mười lăm người"], "id": 85}
+{"loai": "so_nguyen", "tho": "Có 902906 người.", "dung": ["có chín trăm linh hai nghìn chín trăm linh sáu người", "có chín trăm linh hai ngàn chín trăm linh sáu người", "có chín trăm lẻ hai nghìn chín trăm lẻ sáu người", "có chín trăm lẻ hai ngàn chín trăm lẻ sáu người"], "id": 86}
+{"loai": "so_nguyen", "tho": "Có 715.630.993 người.", "dung": ["có bảy trăm mười lăm triệu sáu trăm ba mươi nghìn chín trăm chín mươi ba người", "có bảy trăm mười lăm triệu sáu trăm ba mươi ngàn chín trăm chín mươi ba người"], "id": 87}
+{"loai": "so_nguyen", "tho": "Có 441.917.044 người.", "dung": ["có bốn trăm bốn mươi mốt triệu chín trăm mười bảy nghìn bốn mươi bốn người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy nghìn bốn mươi tư người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy nghìn không trăm bốn mươi bốn người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy nghìn không trăm bốn mươi tư người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy ngàn bốn mươi bốn người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy ngàn bốn mươi tư người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy ngàn không trăm bốn mươi bốn người", "có bốn trăm bốn mươi mốt triệu chín trăm mười bảy ngàn không trăm bốn mươi tư người"], "id": 88}
+{"loai": "so_nguyen", "tho": "Có 466864219 người.", "dung": ["có bốn trăm sáu mươi sáu triệu tám trăm sáu mươi bốn nghìn hai trăm mười chín người", "có bốn trăm sáu mươi sáu triệu tám trăm sáu mươi bốn ngàn hai trăm mười chín người", "có bốn trăm sáu mươi sáu triệu tám trăm sáu mươi tư nghìn hai trăm mười chín người", "có bốn trăm sáu mươi sáu triệu tám trăm sáu mươi tư ngàn hai trăm mười chín người"], "id": 89}
+{"loai": "so_nguyen", "tho": "Có 81 người.", "dung": ["có tám mươi mốt người"], "id": 90}
+{"loai": "so_nguyen", "tho": "Có 2275 người.", "dung": ["có hai nghìn hai trăm bảy mươi lăm người", "có hai ngàn hai trăm bảy mươi lăm người"], "id": 91}
+{"loai": "so_nguyen", "tho": "Có 6136 người.", "dung": ["có sáu nghìn một trăm ba mươi sáu người", "có sáu ngàn một trăm ba mươi sáu người"], "id": 92}
+{"loai": "so_nguyen", "tho": "Có 355295590 người.", "dung": ["có ba trăm năm mươi lăm triệu hai trăm chín mươi lăm nghìn năm trăm chín mươi người", "có ba trăm năm mươi lăm triệu hai trăm chín mươi lăm ngàn năm trăm chín mươi người"], "id": 93}
+{"loai": "so_nguyen", "tho": "Có 61 người.", "dung": ["có sáu mươi mốt người"], "id": 94}
+{"loai": "so_nguyen", "tho": "Có 746.103 người.", "dung": ["có bảy trăm bốn mươi sáu nghìn một trăm linh ba người", "có bảy trăm bốn mươi sáu nghìn một trăm lẻ ba người", "có bảy trăm bốn mươi sáu ngàn một trăm linh ba người", "có bảy trăm bốn mươi sáu ngàn một trăm lẻ ba người"], "id": 95}
+{"loai": "so_nguyen", "tho": "Có 639.526.699 người.", "dung": ["có sáu trăm ba mươi chín triệu năm trăm hai mươi sáu nghìn sáu trăm chín mươi chín người", "có sáu trăm ba mươi chín triệu năm trăm hai mươi sáu ngàn sáu trăm chín mươi chín người"], "id": 96}
+{"loai": "so_nguyen", "tho": "Có 9448 người.", "dung": ["có chín nghìn bốn trăm bốn mươi tám người", "có chín ngàn bốn trăm bốn mươi tám người"], "id": 97}
+{"loai": "so_nguyen", "tho": "Có 3107 người.", "dung": ["có ba nghìn một trăm linh bảy người", "có ba nghìn một trăm lẻ bảy người", "có ba ngàn một trăm linh bảy người", "có ba ngàn một trăm lẻ bảy người"], "id": 98}
+{"loai": "so_nguyen", "tho": "Có 4711 người.", "dung": ["có bốn nghìn bảy trăm mười một người", "có bốn ngàn bảy trăm mười một người"], "id": 99}
+{"loai": "thap_phan", "tho": "Tăng 200,80%.", "dung": ["tăng hai trăm phẩy tám không phần trăm", "tăng hai trăm phẩy tám mươi phần trăm"], "id": 100}
+{"loai": "thap_phan", "tho": "Tăng 252,88%.", "dung": ["tăng hai trăm năm mươi hai phẩy tám mươi tám phần trăm", "tăng hai trăm năm mươi hai phẩy tám tám phần trăm"], "id": 101}
+{"loai": "thap_phan", "tho": "Tăng 599,94.", "dung": ["tăng năm trăm chín mươi chín phẩy chín bốn", "tăng năm trăm chín mươi chín phẩy chín mươi bốn", "tăng năm trăm chín mươi chín phẩy chín mươi tư"], "id": 102}
+{"loai": "thap_phan", "tho": "Tăng 928,18.", "dung": ["tăng chín trăm hai mươi tám phẩy mười tám", "tăng chín trăm hai mươi tám phẩy một tám"], "id": 103}
+{"loai": "thap_phan", "tho": "Tăng 471,98%.", "dung": ["tăng bốn trăm bảy mươi mốt phẩy chín mươi tám phần trăm", "tăng bốn trăm bảy mươi mốt phẩy chín tám phần trăm"], "id": 104}
+{"loai": "thap_phan", "tho": "Tăng 271,64.", "dung": ["tăng hai trăm bảy mươi mốt phẩy sáu bốn", "tăng hai trăm bảy mươi mốt phẩy sáu mươi bốn", "tăng hai trăm bảy mươi mốt phẩy sáu mươi tư"], "id": 105}
+{"loai": "thap_phan", "tho": "Tăng 125,61%.", "dung": ["tăng một trăm hai mươi lăm phẩy sáu mươi mốt phần trăm", "tăng một trăm hai mươi lăm phẩy sáu một phần trăm"], "id": 106}
+{"loai": "thap_phan", "tho": "Tăng 9,54%.", "dung": ["tăng chín phẩy năm bốn phần trăm", "tăng chín phẩy năm mươi bốn phần trăm", "tăng chín phẩy năm mươi tư phần trăm"], "id": 107}
+{"loai": "thap_phan", "tho": "Tăng 265,31%.", "dung": ["tăng hai trăm sáu mươi lăm phẩy ba mươi mốt phần trăm", "tăng hai trăm sáu mươi lăm phẩy ba một phần trăm"], "id": 108}
+{"loai": "thap_phan", "tho": "Tăng 868,14%.", "dung": ["tăng tám trăm sáu mươi tám phẩy mười bốn phần trăm", "tăng tám trăm sáu mươi tám phẩy một bốn phần trăm"], "id": 109}
+{"loai": "thap_phan", "tho": "Tăng 777,50%.", "dung": ["tăng bảy trăm bảy mươi bảy phẩy năm không phần trăm", "tăng bảy trăm bảy mươi bảy phẩy năm mươi phần trăm"], "id": 110}
+{"loai": "thap_phan", "tho": "Tăng 40,70%.", "dung": ["tăng bốn mươi phẩy bảy không phần trăm", "tăng bốn mươi phẩy bảy mươi phần trăm"], "id": 111}
+{"loai": "thap_phan", "tho": "Tăng 570,83.", "dung": ["tăng năm trăm bảy mươi phẩy tám ba", "tăng năm trăm bảy mươi phẩy tám mươi ba"], "id": 112}
+{"loai": "thap_phan", "tho": "Tăng 634,14.", "dung": ["tăng sáu trăm ba mươi bốn phẩy mười bốn", "tăng sáu trăm ba mươi bốn phẩy một bốn", "tăng sáu trăm ba mươi tư phẩy mười bốn", "tăng sáu trăm ba mươi tư phẩy một bốn"], "id": 113}
+{"loai": "thap_phan", "tho": "Tăng 639,75.", "dung": ["tăng sáu trăm ba mươi chín phẩy bảy mươi lăm", "tăng sáu trăm ba mươi chín phẩy bảy năm"], "id": 114}
+{"loai": "thap_phan", "tho": "Tăng 655,96.", "dung": ["tăng sáu trăm năm mươi lăm phẩy chín mươi sáu", "tăng sáu trăm năm mươi lăm phẩy chín sáu"], "id": 115}
+{"loai": "thap_phan", "tho": "Tăng 665,06.", "dung": ["tăng sáu trăm sáu mươi lăm phẩy không sáu"], "id": 116}
+{"loai": "thap_phan", "tho": "Tăng 317,36.", "dung": ["tăng ba trăm mười bảy phẩy ba mươi sáu", "tăng ba trăm mười bảy phẩy ba sáu"], "id": 117}
+{"loai": "thap_phan", "tho": "Tăng 925,76.", "dung": ["tăng chín trăm hai mươi lăm phẩy bảy mươi sáu", "tăng chín trăm hai mươi lăm phẩy bảy sáu"], "id": 118}
+{"loai": "thap_phan", "tho": "Tăng 876,35%.", "dung": ["tăng tám trăm bảy mươi sáu phẩy ba mươi lăm phần trăm", "tăng tám trăm bảy mươi sáu phẩy ba năm phần trăm"], "id": 119}
+{"loai": "thap_phan", "tho": "Tăng 401,95%.", "dung": ["tăng bốn trăm linh một phẩy chín mươi lăm phần trăm", "tăng bốn trăm linh một phẩy chín năm phần trăm", "tăng bốn trăm lẻ một phẩy chín mươi lăm phần trăm", "tăng bốn trăm lẻ một phẩy chín năm phần trăm"], "id": 120}
+{"loai": "thap_phan", "tho": "Tăng 941,17%.", "dung": ["tăng chín trăm bốn mươi mốt phẩy mười bảy phần trăm", "tăng chín trăm bốn mươi mốt phẩy một bảy phần trăm"], "id": 121}
+{"loai": "thap_phan", "tho": "Tăng 452,5%.", "dung": ["tăng bốn trăm năm mươi hai phẩy năm phần trăm"], "id": 122}
+{"loai": "thap_phan", "tho": "Tăng 130,32%.", "dung": ["tăng một trăm ba mươi phẩy ba hai phần trăm", "tăng một trăm ba mươi phẩy ba mươi hai phần trăm"], "id": 123}
+{"loai": "thap_phan", "tho": "Tăng 790,37%.", "dung": ["tăng bảy trăm chín mươi phẩy ba bảy phần trăm", "tăng bảy trăm chín mươi phẩy ba mươi bảy phần trăm"], "id": 124}
+{"loai": "thap_phan", "tho": "Tăng 9,61%.", "dung": ["tăng chín phẩy sáu mươi mốt phần trăm", "tăng chín phẩy sáu một phần trăm"], "id": 125}
+{"loai": "thap_phan", "tho": "Tăng 537,49%.", "dung": ["tăng năm trăm ba mươi bảy phẩy bốn chín phần trăm", "tăng năm trăm ba mươi bảy phẩy bốn mươi chín phần trăm"], "id": 126}
+{"loai": "thap_phan", "tho": "Tăng 750,97.", "dung": ["tăng bảy trăm năm mươi phẩy chín bảy", "tăng bảy trăm năm mươi phẩy chín mươi bảy"], "id": 127}
+{"loai": "thap_phan", "tho": "Tăng 125,28%.", "dung": ["tăng một trăm hai mươi lăm phẩy hai mươi tám phần trăm", "tăng một trăm hai mươi lăm phẩy hai tám phần trăm"], "id": 128}
+{"loai": "thap_phan", "tho": "Tăng 102,61.", "dung": ["tăng một trăm linh hai phẩy sáu mươi mốt", "tăng một trăm linh hai phẩy sáu một", "tăng một trăm lẻ hai phẩy sáu mươi mốt", "tăng một trăm lẻ hai phẩy sáu một"], "id": 129}
+{"loai": "thap_phan", "tho": "Tăng 526,48.", "dung": ["tăng năm trăm hai mươi sáu phẩy bốn mươi tám", "tăng năm trăm hai mươi sáu phẩy bốn tám"], "id": 130}
+{"loai": "thap_phan", "tho": "Tăng 736,32%.", "dung": ["tăng bảy trăm ba mươi sáu phẩy ba hai phần trăm", "tăng bảy trăm ba mươi sáu phẩy ba mươi hai phần trăm"], "id": 131}
+{"loai": "thap_phan", "tho": "Tăng 575,2.", "dung": ["tăng năm trăm bảy mươi lăm phẩy hai"], "id": 132}
+{"loai": "thap_phan", "tho": "Tăng 345,23%.", "dung": ["tăng ba trăm bốn mươi lăm phẩy hai ba phần trăm", "tăng ba trăm bốn mươi lăm phẩy hai mươi ba phần trăm"], "id": 133}
+{"loai": "thap_phan", "tho": "Tăng 122,59.", "dung": ["tăng một trăm hai mươi hai phẩy năm chín", "tăng một trăm hai mươi hai phẩy năm mươi chín"], "id": 134}
+{"loai": "thap_phan", "tho": "Tăng 120,28.", "dung": ["tăng một trăm hai mươi phẩy hai mươi tám", "tăng một trăm hai mươi phẩy hai tám"], "id": 135}
+{"loai": "thap_phan", "tho": "Tăng 124,14%.", "dung": ["tăng một trăm hai mươi bốn phẩy mười bốn phần trăm", "tăng một trăm hai mươi bốn phẩy một bốn phần trăm", "tăng một trăm hai mươi tư phẩy mười bốn phần trăm", "tăng một trăm hai mươi tư phẩy một bốn phần trăm"], "id": 136}
+{"loai": "thap_phan", "tho": "Tăng 668,66.", "dung": ["tăng sáu trăm sáu mươi tám phẩy sáu mươi sáu", "tăng sáu trăm sáu mươi tám phẩy sáu sáu"], "id": 137}
+{"loai": "thap_phan", "tho": "Tăng 175,49.", "dung": ["tăng một trăm bảy mươi lăm phẩy bốn chín", "tăng một trăm bảy mươi lăm phẩy bốn mươi chín"], "id": 138}
+{"loai": "thap_phan", "tho": "Tăng 873,63%.", "dung": ["tăng tám trăm bảy mươi ba phẩy sáu ba phần trăm", "tăng tám trăm bảy mươi ba phẩy sáu mươi ba phần trăm"], "id": 139}
+{"loai": "thap_phan", "tho": "Tăng 666,63.", "dung": ["tăng sáu trăm sáu mươi sáu phẩy sáu ba", "tăng sáu trăm sáu mươi sáu phẩy sáu mươi ba"], "id": 140}
+{"loai": "thap_phan", "tho": "Tăng 686,50%.", "dung": ["tăng sáu trăm tám mươi sáu phẩy năm không phần trăm", "tăng sáu trăm tám mươi sáu phẩy năm mươi phần trăm"], "id": 141}
+{"loai": "thap_phan", "tho": "Tăng 249,35%.", "dung": ["tăng hai trăm bốn mươi chín phẩy ba mươi lăm phần trăm", "tăng hai trăm bốn mươi chín phẩy ba năm phần trăm"], "id": 142}
+{"loai": "thap_phan", "tho": "Tăng 519,1.", "dung": ["tăng năm trăm mười chín phẩy một"], "id": 143}
+{"loai": "thap_phan", "tho": "Tăng 424,39.", "dung": ["tăng bốn trăm hai mươi bốn phẩy ba chín", "tăng bốn trăm hai mươi bốn phẩy ba mươi chín", "tăng bốn trăm hai mươi tư phẩy ba chín", "tăng bốn trăm hai mươi tư phẩy ba mươi chín"], "id": 144}
+{"loai": "thap_phan", "tho": "Tăng 454,36.", "dung": ["tăng bốn trăm năm mươi bốn phẩy ba mươi sáu", "tăng bốn trăm năm mươi bốn phẩy ba sáu", "tăng bốn trăm năm mươi tư phẩy ba mươi sáu", "tăng bốn trăm năm mươi tư phẩy ba sáu"], "id": 145}
+{"loai": "thap_phan", "tho": "Tăng 540,43%.", "dung": ["tăng năm trăm bốn mươi phẩy bốn ba phần trăm", "tăng năm trăm bốn mươi phẩy bốn mươi ba phần trăm"], "id": 146}
+{"loai": "thap_phan", "tho": "Tăng 245,88%.", "dung": ["tăng hai trăm bốn mươi lăm phẩy tám mươi tám phần trăm", "tăng hai trăm bốn mươi lăm phẩy tám tám phần trăm"], "id": 147}
+{"loai": "thap_phan", "tho": "Tăng 677,61.", "dung": ["tăng sáu trăm bảy mươi bảy phẩy sáu mươi mốt", "tăng sáu trăm bảy mươi bảy phẩy sáu một"], "id": 148}
+{"loai": "thap_phan", "tho": "Tăng 981,86.", "dung": ["tăng chín trăm tám mươi mốt phẩy tám mươi sáu", "tăng chín trăm tám mươi mốt phẩy tám sáu"], "id": 149}
+{"loai": "thap_phan", "tho": "Tăng 618,81%.", "dung": ["tăng sáu trăm mười tám phẩy tám mươi mốt phần trăm", "tăng sáu trăm mười tám phẩy tám một phần trăm"], "id": 150}
+{"loai": "thap_phan", "tho": "Tăng 645,84.", "dung": ["tăng sáu trăm bốn mươi lăm phẩy tám bốn", "tăng sáu trăm bốn mươi lăm phẩy tám mươi bốn", "tăng sáu trăm bốn mươi lăm phẩy tám mươi tư"], "id": 151}
+{"loai": "thap_phan", "tho": "Tăng 936,48%.", "dung": ["tăng chín trăm ba mươi sáu phẩy bốn mươi tám phần trăm", "tăng chín trăm ba mươi sáu phẩy bốn tám phần trăm"], "id": 152}
+{"loai": "thap_phan", "tho": "Tăng 79,29%.", "dung": ["tăng bảy mươi chín phẩy hai chín phần trăm", "tăng bảy mươi chín phẩy hai mươi chín phần trăm"], "id": 153}
+{"loai": "thap_phan", "tho": "Tăng 723,22.", "dung": ["tăng bảy trăm hai mươi ba phẩy hai hai", "tăng bảy trăm hai mươi ba phẩy hai mươi hai"], "id": 154}
+{"loai": "thap_phan", "tho": "Tăng 25,61.", "dung": ["tăng hai mươi lăm phẩy sáu mươi mốt", "tăng hai mươi lăm phẩy sáu một"], "id": 155}
+{"loai": "thap_phan", "tho": "Tăng 320,70.", "dung": ["tăng ba trăm hai mươi phẩy bảy không", "tăng ba trăm hai mươi phẩy bảy mươi"], "id": 156}
+{"loai": "thap_phan", "tho": "Tăng 606,13%.", "dung": ["tăng sáu trăm linh sáu phẩy mười ba phần trăm", "tăng sáu trăm linh sáu phẩy một ba phần trăm", "tăng sáu trăm lẻ sáu phẩy mười ba phần trăm", "tăng sáu trăm lẻ sáu phẩy một ba phần trăm"], "id": 157}
+{"loai": "thap_phan", "tho": "Tăng 251,2.", "dung": ["tăng hai trăm năm mươi mốt phẩy hai"], "id": 158}
+{"loai": "thap_phan", "tho": "Tăng 167,82.", "dung": ["tăng một trăm sáu mươi bảy phẩy tám hai", "tăng một trăm sáu mươi bảy phẩy tám mươi hai"], "id": 159}
+{"loai": "thap_phan", "tho": "Tăng 815,14.", "dung": ["tăng tám trăm mười lăm phẩy mười bốn", "tăng tám trăm mười lăm phẩy một bốn"], "id": 160}
+{"loai": "thap_phan", "tho": "Tăng 647,82%.", "dung": ["tăng sáu trăm bốn mươi bảy phẩy tám hai phần trăm", "tăng sáu trăm bốn mươi bảy phẩy tám mươi hai phần trăm"], "id": 161}
+{"loai": "thap_phan", "tho": "Tăng 736,69%.", "dung": ["tăng bảy trăm ba mươi sáu phẩy sáu chín phần trăm", "tăng bảy trăm ba mươi sáu phẩy sáu mươi chín phần trăm"], "id": 162}
+{"loai": "thap_phan", "tho": "Tăng 456,47%.", "dung": ["tăng bốn trăm năm mươi sáu phẩy bốn bảy phần trăm", "tăng bốn trăm năm mươi sáu phẩy bốn mươi bảy phần trăm"], "id": 163}
+{"loai": "thap_phan", "tho": "Tăng 560,5%.", "dung": ["tăng năm trăm sáu mươi phẩy năm phần trăm"], "id": 164}
+{"loai": "thap_phan", "tho": "Tăng 0,21.", "dung": ["tăng không phẩy hai mươi mốt", "tăng không phẩy hai một"], "id": 165}
+{"loai": "thap_phan", "tho": "Tăng 192,22%.", "dung": ["tăng một trăm chín mươi hai phẩy hai hai phần trăm", "tăng một trăm chín mươi hai phẩy hai mươi hai phần trăm"], "id": 166}
+{"loai": "thap_phan", "tho": "Tăng 63,12.", "dung": ["tăng sáu mươi ba phẩy mười hai", "tăng sáu mươi ba phẩy một hai"], "id": 167}
+{"loai": "thap_phan", "tho": "Tăng 521,13.", "dung": ["tăng năm trăm hai mươi mốt phẩy mười ba", "tăng năm trăm hai mươi mốt phẩy một ba"], "id": 168}
+{"loai": "thap_phan", "tho": "Tăng 661,52.", "dung": ["tăng sáu trăm sáu mươi mốt phẩy năm hai", "tăng sáu trăm sáu mươi mốt phẩy năm mươi hai"], "id": 169}
+{"loai": "thap_phan", "tho": "Tăng 510,97%.", "dung": ["tăng năm trăm mười phẩy chín bảy phần trăm", "tăng năm trăm mười phẩy chín mươi bảy phần trăm"], "id": 170}
+{"loai": "thap_phan", "tho": "Tăng 432,7.", "dung": ["tăng bốn trăm ba mươi hai phẩy bảy"], "id": 171}
+{"loai": "thap_phan", "tho": "Tăng 787,73%.", "dung": ["tăng bảy trăm tám mươi bảy phẩy bảy ba phần trăm", "tăng bảy trăm tám mươi bảy phẩy bảy mươi ba phần trăm"], "id": 172}
+{"loai": "thap_phan", "tho": "Tăng 344,24%.", "dung": ["tăng ba trăm bốn mươi bốn phẩy hai bốn phần trăm", "tăng ba trăm bốn mươi bốn phẩy hai mươi bốn phần trăm", "tăng ba trăm bốn mươi tư phẩy hai bốn phần trăm", "tăng ba trăm bốn mươi tư phẩy hai mươi tư phần trăm"], "id": 173}
+{"loai": "thap_phan", "tho": "Tăng 430,57.", "dung": ["tăng bốn trăm ba mươi phẩy năm bảy", "tăng bốn trăm ba mươi phẩy năm mươi bảy"], "id": 174}
+{"loai": "thap_phan", "tho": "Tăng 967,17.", "dung": ["tăng chín trăm sáu mươi bảy phẩy mười bảy", "tăng chín trăm sáu mươi bảy phẩy một bảy"], "id": 175}
+{"loai": "thap_phan", "tho": "Tăng 875,18%.", "dung": ["tăng tám trăm bảy mươi lăm phẩy mười tám phần trăm", "tăng tám trăm bảy mươi lăm phẩy một tám phần trăm"], "id": 176}
+{"loai": "thap_phan", "tho": "Tăng 426,98%.", "dung": ["tăng bốn trăm hai mươi sáu phẩy chín mươi tám phần trăm", "tăng bốn trăm hai mươi sáu phẩy chín tám phần trăm"], "id": 177}
+{"loai": "thap_phan", "tho": "Tăng 481,5.", "dung": ["tăng bốn trăm tám mươi mốt phẩy năm"], "id": 178}
+{"loai": "thap_phan", "tho": "Tăng 715,36%.", "dung": ["tăng bảy trăm mười lăm phẩy ba mươi sáu phần trăm", "tăng bảy trăm mười lăm phẩy ba sáu phần trăm"], "id": 179}
+{"loai": "thap_phan", "tho": "Tăng 153,6.", "dung": ["tăng một trăm năm mươi ba phẩy sáu"], "id": 180}
+{"loai": "thap_phan", "tho": "Tăng 484,22%.", "dung": ["tăng bốn trăm tám mươi bốn phẩy hai hai phần trăm", "tăng bốn trăm tám mươi bốn phẩy hai mươi hai phần trăm", "tăng bốn trăm tám mươi tư phẩy hai hai phần trăm", "tăng bốn trăm tám mươi tư phẩy hai mươi hai phần trăm"], "id": 181}
+{"loai": "thap_phan", "tho": "Tăng 141,86%.", "dung": ["tăng một trăm bốn mươi mốt phẩy tám mươi sáu phần trăm", "tăng một trăm bốn mươi mốt phẩy tám sáu phần trăm"], "id": 182}
+{"loai": "thap_phan", "tho": "Tăng 424,8%.", "dung": ["tăng bốn trăm hai mươi bốn phẩy tám phần trăm", "tăng bốn trăm hai mươi tư phẩy tám phần trăm"], "id": 183}
+{"loai": "thap_phan", "tho": "Tăng 296,14.", "dung": ["tăng hai trăm chín mươi sáu phẩy mười bốn", "tăng hai trăm chín mươi sáu phẩy một bốn"], "id": 184}
+{"loai": "thap_phan", "tho": "Tăng 440,71.", "dung": ["tăng bốn trăm bốn mươi phẩy bảy mươi mốt", "tăng bốn trăm bốn mươi phẩy bảy một"], "id": 185}
+{"loai": "thap_phan", "tho": "Tăng 160,30.", "dung": ["tăng một trăm sáu mươi phẩy ba không", "tăng một trăm sáu mươi phẩy ba mươi"], "id": 186}
+{"loai": "thap_phan", "tho": "Tăng 883,49%.", "dung": ["tăng tám trăm tám mươi ba phẩy bốn chín phần trăm", "tăng tám trăm tám mươi ba phẩy bốn mươi chín phần trăm"], "id": 187}
+{"loai": "thap_phan", "tho": "Tăng 409,24.", "dung": ["tăng bốn trăm linh chín phẩy hai bốn", "tăng bốn trăm linh chín phẩy hai mươi bốn", "tăng bốn trăm linh chín phẩy hai mươi tư", "tăng bốn trăm lẻ chín phẩy hai bốn", "tăng bốn trăm lẻ chín phẩy hai mươi bốn", "tăng bốn trăm lẻ chín phẩy hai mươi tư"], "id": 188}
+{"loai": "thap_phan", "tho": "Tăng 29,2%.", "dung": ["tăng hai mươi chín phẩy hai phần trăm"], "id": 189}
+{"loai": "thap_phan", "tho": "Tăng 504,49%.", "dung": ["tăng năm trăm linh bốn phẩy bốn chín phần trăm", "tăng năm trăm linh bốn phẩy bốn mươi chín phần trăm", "tăng năm trăm lẻ bốn phẩy bốn chín phần trăm", "tăng năm trăm lẻ bốn phẩy bốn mươi chín phần trăm"], "id": 190}
+{"loai": "thap_phan", "tho": "Tăng 209,83%.", "dung": ["tăng hai trăm linh chín phẩy tám ba phần trăm", "tăng hai trăm linh chín phẩy tám mươi ba phần trăm", "tăng hai trăm lẻ chín phẩy tám ba phần trăm", "tăng hai trăm lẻ chín phẩy tám mươi ba phần trăm"], "id": 191}
+{"loai": "thap_phan", "tho": "Tăng 736,31.", "dung": ["tăng bảy trăm ba mươi sáu phẩy ba mươi mốt", "tăng bảy trăm ba mươi sáu phẩy ba một"], "id": 192}
+{"loai": "thap_phan", "tho": "Tăng 3,54.", "dung": ["tăng ba phẩy năm bốn", "tăng ba phẩy năm mươi bốn", "tăng ba phẩy năm mươi tư"], "id": 193}
+{"loai": "thap_phan", "tho": "Tăng 537,78%.", "dung": ["tăng năm trăm ba mươi bảy phẩy bảy mươi tám phần trăm", "tăng năm trăm ba mươi bảy phẩy bảy tám phần trăm"], "id": 194}
+{"loai": "thap_phan", "tho": "Tăng 298,71.", "dung": ["tăng hai trăm chín mươi tám phẩy bảy mươi mốt", "tăng hai trăm chín mươi tám phẩy bảy một"], "id": 195}
+{"loai": "thap_phan", "tho": "Tăng 376,39%.", "dung": ["tăng ba trăm bảy mươi sáu phẩy ba chín phần trăm", "tăng ba trăm bảy mươi sáu phẩy ba mươi chín phần trăm"], "id": 196}
+{"loai": "thap_phan", "tho": "Tăng 241,60.", "dung": ["tăng hai trăm bốn mươi mốt phẩy sáu không", "tăng hai trăm bốn mươi mốt phẩy sáu mươi"], "id": 197}
+{"loai": "thap_phan", "tho": "Tăng 998,06%.", "dung": ["tăng chín trăm chín mươi tám phẩy không sáu phần trăm"], "id": 198}
+{"loai": "thap_phan", "tho": "Tăng 972,40%.", "dung": ["tăng chín trăm bảy mươi hai phẩy bốn không phần trăm", "tăng chín trăm bảy mươi hai phẩy bốn mươi phần trăm"], "id": 199}
+{"loai": "tien", "tho": "Giá 3.623.000 VNĐ.", "dung": ["giá ba triệu sáu trăm hai mươi ba nghìn đồng", "giá ba triệu sáu trăm hai mươi ba ngàn đồng"], "id": 200}
+{"loai": "tien", "tho": "Giá 179 USD.", "dung": ["giá một trăm bảy mươi chín đô la", "giá một trăm bảy mươi chín đô la mỹ"], "id": 201}
+{"loai": "tien", "tho": "Giá 218.000đ.", "dung": ["giá hai trăm mười tám nghìn đồng", "giá hai trăm mười tám ngàn đồng"], "id": 202}
+{"loai": "tien", "tho": "Giá 1.250.000 VNĐ.", "dung": ["giá một triệu hai trăm năm mươi nghìn đồng", "giá một triệu hai trăm năm mươi ngàn đồng"], "id": 203}
+{"loai": "tien", "tho": "Giá 432 USD.", "dung": ["giá bốn trăm ba mươi hai đô la", "giá bốn trăm ba mươi hai đô la mỹ"], "id": 204}
+{"loai": "tien", "tho": "Giá 461k.", "dung": ["giá bốn trăm sáu mươi mốt nghìn"], "id": 205}
+{"loai": "tien", "tho": "Giá 77,3 triệu đồng.", "dung": ["giá bảy mươi bảy phẩy ba triệu đồng"], "id": 206}
+{"loai": "tien", "tho": "Giá 3.306.000 VNĐ.", "dung": ["giá ba triệu ba trăm linh sáu nghìn đồng", "giá ba triệu ba trăm linh sáu ngàn đồng", "giá ba triệu ba trăm lẻ sáu nghìn đồng", "giá ba triệu ba trăm lẻ sáu ngàn đồng"], "id": 207}
+{"loai": "tien", "tho": "Giá 67,8 triệu đồng.", "dung": ["giá sáu mươi bảy phẩy tám triệu đồng"], "id": 208}
+{"loai": "tien", "tho": "Giá 2.312.000đ.", "dung": ["giá hai triệu ba trăm mười hai nghìn đồng", "giá hai triệu ba trăm mười hai ngàn đồng"], "id": 209}
+{"loai": "tien", "tho": "Giá 89,1 triệu đồng.", "dung": ["giá tám mươi chín phẩy một triệu đồng"], "id": 210}
+{"loai": "tien", "tho": "Giá 62,4 triệu đồng.", "dung": ["giá sáu mươi hai phẩy bốn triệu đồng"], "id": 211}
+{"loai": "tien", "tho": "Giá 4.453.000 VNĐ.", "dung": ["giá bốn triệu bốn trăm năm mươi ba nghìn đồng", "giá bốn triệu bốn trăm năm mươi ba ngàn đồng"], "id": 212}
+{"loai": "tien", "tho": "Giá 828k.", "dung": ["giá tám trăm hai mươi tám nghìn"], "id": 213}
+{"loai": "tien", "tho": "Giá 3.890.000đ.", "dung": ["giá ba triệu tám trăm chín mươi nghìn đồng", "giá ba triệu tám trăm chín mươi ngàn đồng"], "id": 214}
+{"loai": "tien", "tho": "Giá 10,1 triệu đồng.", "dung": ["giá mười phẩy một triệu đồng"], "id": 215}
+{"loai": "tien", "tho": "Giá 509k.", "dung": ["giá năm trăm linh chín nghìn", "giá năm trăm lẻ chín nghìn"], "id": 216}
+{"loai": "tien", "tho": "Giá 64,5 triệu đồng.", "dung": ["giá sáu mươi bốn phẩy năm triệu đồng", "giá sáu mươi tư phẩy năm triệu đồng"], "id": 217}
+{"loai": "tien", "tho": "Giá 994k.", "dung": ["giá chín trăm chín mươi bốn nghìn", "giá chín trăm chín mươi tư nghìn"], "id": 218}
+{"loai": "tien", "tho": "Giá 45,7 triệu đồng.", "dung": ["giá bốn mươi lăm phẩy bảy triệu đồng"], "id": 219}
+{"loai": "tien", "tho": "Giá 67 USD.", "dung": ["giá sáu mươi bảy đô la", "giá sáu mươi bảy đô la mỹ"], "id": 220}
+{"loai": "tien", "tho": "Giá 903 USD.", "dung": ["giá chín trăm linh ba đô la", "giá chín trăm linh ba đô la mỹ", "giá chín trăm lẻ ba đô la", "giá chín trăm lẻ ba đô la mỹ"], "id": 221}
+{"loai": "tien", "tho": "Giá 1.724.000đ.", "dung": ["giá một triệu bảy trăm hai mươi bốn nghìn đồng", "giá một triệu bảy trăm hai mươi bốn ngàn đồng", "giá một triệu bảy trăm hai mươi tư nghìn đồng", "giá một triệu bảy trăm hai mươi tư ngàn đồng"], "id": 222}
+{"loai": "tien", "tho": "Giá 1.011.000đ.", "dung": ["giá một triệu không trăm mười một nghìn đồng", "giá một triệu không trăm mười một ngàn đồng", "giá một triệu mười một nghìn đồng", "giá một triệu mười một ngàn đồng"], "id": 223}
+{"loai": "tien", "tho": "Giá 4.662.000đ.", "dung": ["giá bốn triệu sáu trăm sáu mươi hai nghìn đồng", "giá bốn triệu sáu trăm sáu mươi hai ngàn đồng"], "id": 224}
+{"loai": "tien", "tho": "Giá 551k.", "dung": ["giá năm trăm năm mươi mốt nghìn"], "id": 225}
+{"loai": "tien", "tho": "Giá 50,3 triệu đồng.", "dung": ["giá năm mươi phẩy ba triệu đồng"], "id": 226}
+{"loai": "tien", "tho": "Giá 512k.", "dung": ["giá năm trăm mười hai nghìn"], "id": 227}
+{"loai": "tien", "tho": "Giá 404k.", "dung": ["giá bốn trăm linh bốn nghìn", "giá bốn trăm lẻ bốn nghìn"], "id": 228}
+{"loai": "tien", "tho": "Giá 1.808.000đ.", "dung": ["giá một triệu tám trăm linh tám nghìn đồng", "giá một triệu tám trăm linh tám ngàn đồng", "giá một triệu tám trăm lẻ tám nghìn đồng", "giá một triệu tám trăm lẻ tám ngàn đồng"], "id": 229}
+{"loai": "tien", "tho": "Giá 4.453.000đ.", "dung": ["giá bốn triệu bốn trăm năm mươi ba nghìn đồng", "giá bốn triệu bốn trăm năm mươi ba ngàn đồng"], "id": 230}
+{"loai": "tien", "tho": "Giá 69,3 triệu đồng.", "dung": ["giá sáu mươi chín phẩy ba triệu đồng"], "id": 231}
+{"loai": "tien", "tho": "Giá 3.248.000đ.", "dung": ["giá ba triệu hai trăm bốn mươi tám nghìn đồng", "giá ba triệu hai trăm bốn mươi tám ngàn đồng"], "id": 232}
+{"loai": "tien", "tho": "Giá 30.000 VNĐ.", "dung": ["giá ba mươi nghìn đồng", "giá ba mươi ngàn đồng"], "id": 233}
+{"loai": "tien", "tho": "Giá 284 USD.", "dung": ["giá hai trăm tám mươi bốn đô la", "giá hai trăm tám mươi bốn đô la mỹ", "giá hai trăm tám mươi tư đô la", "giá hai trăm tám mươi tư đô la mỹ"], "id": 234}
+{"loai": "tien", "tho": "Giá 3.307.000 VNĐ.", "dung": ["giá ba triệu ba trăm linh bảy nghìn đồng", "giá ba triệu ba trăm linh bảy ngàn đồng", "giá ba triệu ba trăm lẻ bảy nghìn đồng", "giá ba triệu ba trăm lẻ bảy ngàn đồng"], "id": 235}
+{"loai": "tien", "tho": "Giá 52k.", "dung": ["giá năm mươi hai nghìn"], "id": 236}
+{"loai": "tien", "tho": "Giá 1.528.000 VNĐ.", "dung": ["giá một triệu năm trăm hai mươi tám nghìn đồng", "giá một triệu năm trăm hai mươi tám ngàn đồng"], "id": 237}
+{"loai": "tien", "tho": "Giá 1.182.000 VNĐ.", "dung": ["giá một triệu một trăm tám mươi hai nghìn đồng", "giá một triệu một trăm tám mươi hai ngàn đồng"], "id": 238}
+{"loai": "tien", "tho": "Giá 380.000 VNĐ.", "dung": ["giá ba trăm tám mươi nghìn đồng", "giá ba trăm tám mươi ngàn đồng"], "id": 239}
+{"loai": "tien", "tho": "Giá 80,3 triệu đồng.", "dung": ["giá tám mươi phẩy ba triệu đồng"], "id": 240}
+{"loai": "tien", "tho": "Giá 27,8 triệu đồng.", "dung": ["giá hai mươi bảy phẩy tám triệu đồng"], "id": 241}
+{"loai": "tien", "tho": "Giá 152.000đ.", "dung": ["giá một trăm năm mươi hai nghìn đồng", "giá một trăm năm mươi hai ngàn đồng"], "id": 242}
+{"loai": "tien", "tho": "Giá 81,3 triệu đồng.", "dung": ["giá tám mươi mốt phẩy ba triệu đồng"], "id": 243}
+{"loai": "tien", "tho": "Giá $650.", "dung": ["giá sáu trăm năm mươi đô la", "giá sáu trăm năm mươi đô la mỹ"], "id": 244}
+{"loai": "tien", "tho": "Giá 1.854.000 VNĐ.", "dung": ["giá một triệu tám trăm năm mươi bốn nghìn đồng", "giá một triệu tám trăm năm mươi bốn ngàn đồng", "giá một triệu tám trăm năm mươi tư nghìn đồng", "giá một triệu tám trăm năm mươi tư ngàn đồng"], "id": 245}
+{"loai": "tien", "tho": "Giá 39,1 triệu đồng.", "dung": ["giá ba mươi chín phẩy một triệu đồng"], "id": 246}
+{"loai": "tien", "tho": "Giá 3.237.000 VNĐ.", "dung": ["giá ba triệu hai trăm ba mươi bảy nghìn đồng", "giá ba triệu hai trăm ba mươi bảy ngàn đồng"], "id": 247}
+{"loai": "tien", "tho": "Giá 2.272.000 VNĐ.", "dung": ["giá hai triệu hai trăm bảy mươi hai nghìn đồng", "giá hai triệu hai trăm bảy mươi hai ngàn đồng"], "id": 248}
+{"loai": "tien", "tho": "Giá 2.109.000đ.", "dung": ["giá hai triệu một trăm linh chín nghìn đồng", "giá hai triệu một trăm linh chín ngàn đồng", "giá hai triệu một trăm lẻ chín nghìn đồng", "giá hai triệu một trăm lẻ chín ngàn đồng"], "id": 249}
+{"loai": "tien", "tho": "Giá 66k.", "dung": ["giá sáu mươi sáu nghìn"], "id": 250}
+{"loai": "tien", "tho": "Giá 4.594.000đ.", "dung": ["giá bốn triệu năm trăm chín mươi bốn nghìn đồng", "giá bốn triệu năm trăm chín mươi bốn ngàn đồng", "giá bốn triệu năm trăm chín mươi tư nghìn đồng", "giá bốn triệu năm trăm chín mươi tư ngàn đồng"], "id": 251}
+{"loai": "tien", "tho": "Giá 4.771.000đ.", "dung": ["giá bốn triệu bảy trăm bảy mươi mốt nghìn đồng", "giá bốn triệu bảy trăm bảy mươi mốt ngàn đồng"], "id": 252}
+{"loai": "tien", "tho": "Giá 4.623.000 VNĐ.", "dung": ["giá bốn triệu sáu trăm hai mươi ba nghìn đồng", "giá bốn triệu sáu trăm hai mươi ba ngàn đồng"], "id": 253}
+{"loai": "tien", "tho": "Giá 1.448.000đ.", "dung": ["giá một triệu bốn trăm bốn mươi tám nghìn đồng", "giá một triệu bốn trăm bốn mươi tám ngàn đồng"], "id": 254}
+{"loai": "tien", "tho": "Giá 861 USD.", "dung": ["giá tám trăm sáu mươi mốt đô la", "giá tám trăm sáu mươi mốt đô la mỹ"], "id": 255}
+{"loai": "tien", "tho": "Giá 4.484.000 VNĐ.", "dung": ["giá bốn triệu bốn trăm tám mươi bốn nghìn đồng", "giá bốn triệu bốn trăm tám mươi bốn ngàn đồng", "giá bốn triệu bốn trăm tám mươi tư nghìn đồng", "giá bốn triệu bốn trăm tám mươi tư ngàn đồng"], "id": 256}
+{"loai": "tien", "tho": "Giá 51k.", "dung": ["giá năm mươi mốt nghìn"], "id": 257}
+{"loai": "tien", "tho": "Giá 605 USD.", "dung": ["giá sáu trăm linh năm đô la", "giá sáu trăm linh năm đô la mỹ", "giá sáu trăm lẻ năm đô la", "giá sáu trăm lẻ năm đô la mỹ"], "id": 258}
+{"loai": "tien", "tho": "Giá $289.", "dung": ["giá hai trăm tám mươi chín đô la", "giá hai trăm tám mươi chín đô la mỹ"], "id": 259}
+{"loai": "tien", "tho": "Giá 2.605.000đ.", "dung": ["giá hai triệu sáu trăm linh năm nghìn đồng", "giá hai triệu sáu trăm linh năm ngàn đồng", "giá hai triệu sáu trăm lẻ năm nghìn đồng", "giá hai triệu sáu trăm lẻ năm ngàn đồng"], "id": 260}
+{"loai": "tien", "tho": "Giá $137.", "dung": ["giá một trăm ba mươi bảy đô la", "giá một trăm ba mươi bảy đô la mỹ"], "id": 261}
+{"loai": "tien", "tho": "Giá 392.000 VNĐ.", "dung": ["giá ba trăm chín mươi hai nghìn đồng", "giá ba trăm chín mươi hai ngàn đồng"], "id": 262}
+{"loai": "tien", "tho": "Giá $927.", "dung": ["giá chín trăm hai mươi bảy đô la", "giá chín trăm hai mươi bảy đô la mỹ"], "id": 263}
+{"loai": "tien", "tho": "Giá 820k.", "dung": ["giá tám trăm hai mươi nghìn"], "id": 264}
+{"loai": "tien", "tho": "Giá 2.183.000 VNĐ.", "dung": ["giá hai triệu một trăm tám mươi ba nghìn đồng", "giá hai triệu một trăm tám mươi ba ngàn đồng"], "id": 265}
+{"loai": "tien", "tho": "Giá 980k.", "dung": ["giá chín trăm tám mươi nghìn"], "id": 266}
+{"loai": "tien", "tho": "Giá 1.403.000 VNĐ.", "dung": ["giá một triệu bốn trăm linh ba nghìn đồng", "giá một triệu bốn trăm linh ba ngàn đồng", "giá một triệu bốn trăm lẻ ba nghìn đồng", "giá một triệu bốn trăm lẻ ba ngàn đồng"], "id": 267}
+{"loai": "tien", "tho": "Giá $754.", "dung": ["giá bảy trăm năm mươi bốn đô la", "giá bảy trăm năm mươi bốn đô la mỹ", "giá bảy trăm năm mươi tư đô la", "giá bảy trăm năm mươi tư đô la mỹ"], "id": 268}
+{"loai": "tien", "tho": "Giá 13,9 triệu đồng.", "dung": ["giá mười ba phẩy chín triệu đồng"], "id": 269}
+{"loai": "tien", "tho": "Giá 2.231.000 VNĐ.", "dung": ["giá hai triệu hai trăm ba mươi mốt nghìn đồng", "giá hai triệu hai trăm ba mươi mốt ngàn đồng"], "id": 270}
+{"loai": "tien", "tho": "Giá 223k.", "dung": ["giá hai trăm hai mươi ba nghìn"], "id": 271}
+{"loai": "tien", "tho": "Giá 3.395.000 VNĐ.", "dung": ["giá ba triệu ba trăm chín mươi lăm nghìn đồng", "giá ba triệu ba trăm chín mươi lăm ngàn đồng"], "id": 272}
+{"loai": "tien", "tho": "Giá 10,4 triệu đồng.", "dung": ["giá mười phẩy bốn triệu đồng"], "id": 273}
+{"loai": "tien", "tho": "Giá 2.629.000 VNĐ.", "dung": ["giá hai triệu sáu trăm hai mươi chín nghìn đồng", "giá hai triệu sáu trăm hai mươi chín ngàn đồng"], "id": 274}
+{"loai": "tien", "tho": "Giá 672k.", "dung": ["giá sáu trăm bảy mươi hai nghìn"], "id": 275}
+{"loai": "tien", "tho": "Giá 28,2 triệu đồng.", "dung": ["giá hai mươi tám phẩy hai triệu đồng"], "id": 276}
+{"loai": "tien", "tho": "Giá 1.597.000 VNĐ.", "dung": ["giá một triệu năm trăm chín mươi bảy nghìn đồng", "giá một triệu năm trăm chín mươi bảy ngàn đồng"], "id": 277}
+{"loai": "tien", "tho": "Giá 2.982.000 VNĐ.", "dung": ["giá hai triệu chín trăm tám mươi hai nghìn đồng", "giá hai triệu chín trăm tám mươi hai ngàn đồng"], "id": 278}
+{"loai": "tien", "tho": "Giá $356.", "dung": ["giá ba trăm năm mươi sáu đô la", "giá ba trăm năm mươi sáu đô la mỹ"], "id": 279}
+{"loai": "tien", "tho": "Giá 943k.", "dung": ["giá chín trăm bốn mươi ba nghìn"], "id": 280}
+{"loai": "tien", "tho": "Giá 49,4 triệu đồng.", "dung": ["giá bốn mươi chín phẩy bốn triệu đồng"], "id": 281}
+{"loai": "tien", "tho": "Giá $58.", "dung": ["giá năm mươi tám đô la", "giá năm mươi tám đô la mỹ"], "id": 282}
+{"loai": "tien", "tho": "Giá 2.104.000 VNĐ.", "dung": ["giá hai triệu một trăm linh bốn nghìn đồng", "giá hai triệu một trăm linh bốn ngàn đồng", "giá hai triệu một trăm lẻ bốn nghìn đồng", "giá hai triệu một trăm lẻ bốn ngàn đồng"], "id": 283}
+{"loai": "tien", "tho": "Giá 308k.", "dung": ["giá ba trăm linh tám nghìn", "giá ba trăm lẻ tám nghìn"], "id": 284}
+{"loai": "tien", "tho": "Giá 218 USD.", "dung": ["giá hai trăm mười tám đô la", "giá hai trăm mười tám đô la mỹ"], "id": 285}
+{"loai": "tien", "tho": "Giá $232.", "dung": ["giá hai trăm ba mươi hai đô la", "giá hai trăm ba mươi hai đô la mỹ"], "id": 286}
+{"loai": "tien", "tho": "Giá 3.246.000 VNĐ.", "dung": ["giá ba triệu hai trăm bốn mươi sáu nghìn đồng", "giá ba triệu hai trăm bốn mươi sáu ngàn đồng"], "id": 287}
+{"loai": "tien", "tho": "Giá 1.997.000đ.", "dung": ["giá một triệu chín trăm chín mươi bảy nghìn đồng", "giá một triệu chín trăm chín mươi bảy ngàn đồng"], "id": 288}
+{"loai": "tien", "tho": "Giá $103.", "dung": ["giá một trăm linh ba đô la", "giá một trăm linh ba đô la mỹ", "giá một trăm lẻ ba đô la", "giá một trăm lẻ ba đô la mỹ"], "id": 289}
+{"loai": "tien", "tho": "Giá $373.", "dung": ["giá ba trăm bảy mươi ba đô la", "giá ba trăm bảy mươi ba đô la mỹ"], "id": 290}
+{"loai": "tien", "tho": "Giá 8,6 triệu đồng.", "dung": ["giá tám phẩy sáu triệu đồng"], "id": 291}
+{"loai": "tien", "tho": "Giá 4.765.000đ.", "dung": ["giá bốn triệu bảy trăm sáu mươi lăm nghìn đồng", "giá bốn triệu bảy trăm sáu mươi lăm ngàn đồng"], "id": 292}
+{"loai": "tien", "tho": "Giá 240.000đ.", "dung": ["giá hai trăm bốn mươi nghìn đồng", "giá hai trăm bốn mươi ngàn đồng"], "id": 293}
+{"loai": "tien", "tho": "Giá 3.420.000đ.", "dung": ["giá ba triệu bốn trăm hai mươi nghìn đồng", "giá ba triệu bốn trăm hai mươi ngàn đồng"], "id": 294}
+{"loai": "tien", "tho": "Giá 1.059.000 VNĐ.", "dung": ["giá một triệu không trăm năm mươi chín nghìn đồng", "giá một triệu không trăm năm mươi chín ngàn đồng", "giá một triệu năm mươi chín nghìn đồng", "giá một triệu năm mươi chín ngàn đồng"], "id": 295}
+{"loai": "tien", "tho": "Giá 27,7 triệu đồng.", "dung": ["giá hai mươi bảy phẩy bảy triệu đồng"], "id": 296}
+{"loai": "tien", "tho": "Giá 266k.", "dung": ["giá hai trăm sáu mươi sáu nghìn"], "id": 297}
+{"loai": "tien", "tho": "Giá 438.000đ.", "dung": ["giá bốn trăm ba mươi tám nghìn đồng", "giá bốn trăm ba mươi tám ngàn đồng"], "id": 298}
+{"loai": "tien", "tho": "Giá 204k.", "dung": ["giá hai trăm linh bốn nghìn", "giá hai trăm lẻ bốn nghìn"], "id": 299}
+{"loai": "ngay", "tho": "Họp tháng 8/1991.", "dung": ["họp tháng tám năm một nghìn chín trăm chín mươi mốt", "họp tháng tám năm một ngàn chín trăm chín mươi mốt"], "id": 300}
+{"loai": "ngay", "tho": "Họp ngày 22/1/1962.", "dung": ["họp ngày hai mươi hai tháng một năm một nghìn chín trăm sáu mươi hai", "họp ngày hai mươi hai tháng một năm một ngàn chín trăm sáu mươi hai"], "id": 301}
+{"loai": "ngay", "tho": "Họp ngày 12/12/1999.", "dung": ["họp ngày mười hai tháng mười hai năm một nghìn chín trăm chín mươi chín", "họp ngày mười hai tháng mười hai năm một ngàn chín trăm chín mươi chín"], "id": 302}
+{"loai": "ngay", "tho": "Họp ngày 20/01/1959.", "dung": ["họp ngày hai mươi tháng một năm một nghìn chín trăm năm mươi chín", "họp ngày hai mươi tháng một năm một ngàn chín trăm năm mươi chín"], "id": 303}
+{"loai": "ngay", "tho": "Họp tháng 3/1913.", "dung": ["họp tháng ba năm một nghìn chín trăm mười ba", "họp tháng ba năm một ngàn chín trăm mười ba"], "id": 304}
+{"loai": "ngay", "tho": "Họp ngày 14/02/2029.", "dung": ["họp ngày mười bốn tháng hai năm hai nghìn hai mươi chín", "họp ngày mười bốn tháng hai năm hai nghìn không trăm hai mươi chín", "họp ngày mười bốn tháng hai năm hai ngàn hai mươi chín", "họp ngày mười bốn tháng hai năm hai ngàn không trăm hai mươi chín"], "id": 305}
+{"loai": "ngay", "tho": "Họp tháng 1/1915.", "dung": ["họp tháng một năm một nghìn chín trăm mười lăm", "họp tháng một năm một ngàn chín trăm mười lăm"], "id": 306}
+{"loai": "ngay", "tho": "Họp tháng 4/1996.", "dung": ["họp tháng bốn năm một nghìn chín trăm chín mươi sáu", "họp tháng bốn năm một ngàn chín trăm chín mươi sáu", "họp tháng tư năm một nghìn chín trăm chín mươi sáu", "họp tháng tư năm một ngàn chín trăm chín mươi sáu"], "id": 307}
+{"loai": "ngay", "tho": "Họp ngày 2/12.", "dung": ["họp ngày hai tháng mười hai"], "id": 308}
+{"loai": "ngay", "tho": "Họp tháng 9/1939.", "dung": ["họp tháng chín năm một nghìn chín trăm ba mươi chín", "họp tháng chín năm một ngàn chín trăm ba mươi chín"], "id": 309}
+{"loai": "ngay", "tho": "Họp tháng 8/1901.", "dung": ["họp tháng tám năm một nghìn chín trăm linh một", "họp tháng tám năm một nghìn chín trăm lẻ một", "họp tháng tám năm một ngàn chín trăm linh một", "họp tháng tám năm một ngàn chín trăm lẻ một"], "id": 310}
+{"loai": "ngay", "tho": "Họp ngày 27/11/2011.", "dung": ["họp ngày hai mươi bảy tháng mười một năm hai nghìn không trăm mười một", "họp ngày hai mươi bảy tháng mười một năm hai nghìn mười một", "họp ngày hai mươi bảy tháng mười một năm hai ngàn không trăm mười một", "họp ngày hai mươi bảy tháng mười một năm hai ngàn mười một"], "id": 311}
+{"loai": "ngay", "tho": "Họp ngày 1/2/1977.", "dung": ["họp ngày một tháng hai năm một nghìn chín trăm bảy mươi bảy", "họp ngày một tháng hai năm một ngàn chín trăm bảy mươi bảy"], "id": 312}
+{"loai": "ngay", "tho": "Họp ngày 19/06/1993.", "dung": ["họp ngày mười chín tháng sáu năm một nghìn chín trăm chín mươi ba", "họp ngày mười chín tháng sáu năm một ngàn chín trăm chín mươi ba"], "id": 313}
+{"loai": "ngay", "tho": "Họp ngày 7/11.", "dung": ["họp ngày bảy tháng mười một"], "id": 314}
+{"loai": "ngay", "tho": "Họp ngày 16/10/1985.", "dung": ["họp ngày mười sáu tháng mười năm một nghìn chín trăm tám mươi lăm", "họp ngày mười sáu tháng mười năm một ngàn chín trăm tám mươi lăm"], "id": 315}
+{"loai": "ngay", "tho": "Họp tháng 7/1922.", "dung": ["họp tháng bảy năm một nghìn chín trăm hai mươi hai", "họp tháng bảy năm một ngàn chín trăm hai mươi hai"], "id": 316}
+{"loai": "ngay", "tho": "Họp ngày 12/09/1952.", "dung": ["họp ngày mười hai tháng chín năm một nghìn chín trăm năm mươi hai", "họp ngày mười hai tháng chín năm một ngàn chín trăm năm mươi hai"], "id": 317}
+{"loai": "ngay", "tho": "Họp ngày 6/3.", "dung": ["họp ngày sáu tháng ba"], "id": 318}
+{"loai": "ngay", "tho": "Họp tháng 2/1983.", "dung": ["họp tháng hai năm một nghìn chín trăm tám mươi ba", "họp tháng hai năm một ngàn chín trăm tám mươi ba"], "id": 319}
+{"loai": "ngay", "tho": "Họp ngày 11/03/1961.", "dung": ["họp ngày mười một tháng ba năm một nghìn chín trăm sáu mươi mốt", "họp ngày mười một tháng ba năm một ngàn chín trăm sáu mươi mốt"], "id": 320}
+{"loai": "ngay", "tho": "Họp tháng 12/1983.", "dung": ["họp tháng mười hai năm một nghìn chín trăm tám mươi ba", "họp tháng mười hai năm một ngàn chín trăm tám mươi ba"], "id": 321}
+{"loai": "ngay", "tho": "Họp tháng 1/2006.", "dung": ["họp tháng một năm hai nghìn không trăm linh sáu", "họp tháng một năm hai nghìn không trăm lẻ sáu", "họp tháng một năm hai nghìn linh sáu", "họp tháng một năm hai nghìn lẻ sáu", "họp tháng một năm hai ngàn không trăm linh sáu", "họp tháng một năm hai ngàn không trăm lẻ sáu", "họp tháng một năm hai ngàn linh sáu", "họp tháng một năm hai ngàn lẻ sáu"], "id": 322}
+{"loai": "ngay", "tho": "Họp ngày 3/1.", "dung": ["họp ngày ba tháng một"], "id": 323}
+{"loai": "ngay", "tho": "Họp tháng 1/1986.", "dung": ["họp tháng một năm một nghìn chín trăm tám mươi sáu", "họp tháng một năm một ngàn chín trăm tám mươi sáu"], "id": 324}
+{"loai": "ngay", "tho": "Họp ngày 26/2/1931.", "dung": ["họp ngày hai mươi sáu tháng hai năm một nghìn chín trăm ba mươi mốt", "họp ngày hai mươi sáu tháng hai năm một ngàn chín trăm ba mươi mốt"], "id": 325}
+{"loai": "ngay", "tho": "Họp tháng 3/1942.", "dung": ["họp tháng ba năm một nghìn chín trăm bốn mươi hai", "họp tháng ba năm một ngàn chín trăm bốn mươi hai"], "id": 326}
+{"loai": "ngay", "tho": "Họp ngày 8/11/1934.", "dung": ["họp ngày tám tháng mười một năm một nghìn chín trăm ba mươi bốn", "họp ngày tám tháng mười một năm một nghìn chín trăm ba mươi tư", "họp ngày tám tháng mười một năm một ngàn chín trăm ba mươi bốn", "họp ngày tám tháng mười một năm một ngàn chín trăm ba mươi tư"], "id": 327}
+{"loai": "ngay", "tho": "Họp tháng 9/1996.", "dung": ["họp tháng chín năm một nghìn chín trăm chín mươi sáu", "họp tháng chín năm một ngàn chín trăm chín mươi sáu"], "id": 328}
+{"loai": "ngay", "tho": "Họp ngày 21/12/2007.", "dung": ["họp ngày hai mươi mốt tháng mười hai năm hai nghìn không trăm linh bảy", "họp ngày hai mươi mốt tháng mười hai năm hai nghìn không trăm lẻ bảy", "họp ngày hai mươi mốt tháng mười hai năm hai nghìn linh bảy", "họp ngày hai mươi mốt tháng mười hai năm hai nghìn lẻ bảy", "họp ngày hai mươi mốt tháng mười hai năm hai ngàn không trăm linh bảy", "họp ngày hai mươi mốt tháng mười hai năm hai ngàn không trăm lẻ bảy", "họp ngày hai mươi mốt tháng mười hai năm hai ngàn linh bảy", "họp ngày hai mươi mốt tháng mười hai năm hai ngàn lẻ bảy"], "id": 329}
+{"loai": "ngay", "tho": "Họp ngày 18/01/1982.", "dung": ["họp ngày mười tám tháng một năm một nghìn chín trăm tám mươi hai", "họp ngày mười tám tháng một năm một ngàn chín trăm tám mươi hai"], "id": 330}
+{"loai": "ngay", "tho": "Họp ngày 27/3.", "dung": ["họp ngày hai mươi bảy tháng ba"], "id": 331}
+{"loai": "ngay", "tho": "Họp ngày 5/8/1902.", "dung": ["họp ngày năm tháng tám năm một nghìn chín trăm linh hai", "họp ngày năm tháng tám năm một nghìn chín trăm lẻ hai", "họp ngày năm tháng tám năm một ngàn chín trăm linh hai", "họp ngày năm tháng tám năm một ngàn chín trăm lẻ hai"], "id": 332}
+{"loai": "ngay", "tho": "Họp ngày 21/3.", "dung": ["họp ngày hai mươi mốt tháng ba"], "id": 333}
+{"loai": "ngay", "tho": "Họp ngày 03/02/1948.", "dung": ["họp ngày ba tháng hai năm một nghìn chín trăm bốn mươi tám", "họp ngày ba tháng hai năm một ngàn chín trăm bốn mươi tám"], "id": 334}
+{"loai": "ngay", "tho": "Họp ngày 08/02/2008.", "dung": ["họp ngày tám tháng hai năm hai nghìn không trăm linh tám", "họp ngày tám tháng hai năm hai nghìn không trăm lẻ tám", "họp ngày tám tháng hai năm hai nghìn linh tám", "họp ngày tám tháng hai năm hai nghìn lẻ tám", "họp ngày tám tháng hai năm hai ngàn không trăm linh tám", "họp ngày tám tháng hai năm hai ngàn không trăm lẻ tám", "họp ngày tám tháng hai năm hai ngàn linh tám", "họp ngày tám tháng hai năm hai ngàn lẻ tám"], "id": 335}
+{"loai": "ngay", "tho": "Họp ngày 27/8/2010.", "dung": ["họp ngày hai mươi bảy tháng tám năm hai nghìn không trăm mười", "họp ngày hai mươi bảy tháng tám năm hai nghìn mười", "họp ngày hai mươi bảy tháng tám năm hai ngàn không trăm mười", "họp ngày hai mươi bảy tháng tám năm hai ngàn mười"], "id": 336}
+{"loai": "ngay", "tho": "Họp ngày 25/11/1990.", "dung": ["họp ngày hai mươi lăm tháng mười một năm một nghìn chín trăm chín mươi", "họp ngày hai mươi lăm tháng mười một năm một ngàn chín trăm chín mươi"], "id": 337}
+{"loai": "ngay", "tho": "Họp ngày 3/7/1940.", "dung": ["họp ngày ba tháng bảy năm một nghìn chín trăm bốn mươi", "họp ngày ba tháng bảy năm một ngàn chín trăm bốn mươi"], "id": 338}
+{"loai": "ngay", "tho": "Họp ngày 24/5/1955.", "dung": ["họp ngày hai mươi bốn tháng năm năm một nghìn chín trăm năm mươi lăm", "họp ngày hai mươi bốn tháng năm năm một ngàn chín trăm năm mươi lăm", "họp ngày hai mươi tư tháng năm năm một nghìn chín trăm năm mươi lăm", "họp ngày hai mươi tư tháng năm năm một ngàn chín trăm năm mươi lăm"], "id": 339}
+{"loai": "ngay", "tho": "Họp tháng 5/1925.", "dung": ["họp tháng năm năm một nghìn chín trăm hai mươi lăm", "họp tháng năm năm một ngàn chín trăm hai mươi lăm"], "id": 340}
+{"loai": "ngay", "tho": "Họp tháng 2/1981.", "dung": ["họp tháng hai năm một nghìn chín trăm tám mươi mốt", "họp tháng hai năm một ngàn chín trăm tám mươi mốt"], "id": 341}
+{"loai": "ngay", "tho": "Họp ngày 4/1/2003.", "dung": ["họp ngày bốn tháng một năm hai nghìn không trăm linh ba", "họp ngày bốn tháng một năm hai nghìn không trăm lẻ ba", "họp ngày bốn tháng một năm hai nghìn linh ba", "họp ngày bốn tháng một năm hai nghìn lẻ ba", "họp ngày bốn tháng một năm hai ngàn không trăm linh ba", "họp ngày bốn tháng một năm hai ngàn không trăm lẻ ba", "họp ngày bốn tháng một năm hai ngàn linh ba", "họp ngày bốn tháng một năm hai ngàn lẻ ba"], "id": 342}
+{"loai": "ngay", "tho": "Họp tháng 6/1918.", "dung": ["họp tháng sáu năm một nghìn chín trăm mười tám", "họp tháng sáu năm một ngàn chín trăm mười tám"], "id": 343}
+{"loai": "ngay", "tho": "Họp ngày 9/12/1990.", "dung": ["họp ngày chín tháng mười hai năm một nghìn chín trăm chín mươi", "họp ngày chín tháng mười hai năm một ngàn chín trăm chín mươi"], "id": 344}
+{"loai": "ngay", "tho": "Họp ngày 7/4/1927.", "dung": ["họp ngày bảy tháng bốn năm một nghìn chín trăm hai mươi bảy", "họp ngày bảy tháng bốn năm một ngàn chín trăm hai mươi bảy", "họp ngày bảy tháng tư năm một nghìn chín trăm hai mươi bảy", "họp ngày bảy tháng tư năm một ngàn chín trăm hai mươi bảy"], "id": 345}
+{"loai": "ngay", "tho": "Họp tháng 10/1917.", "dung": ["họp tháng mười năm một nghìn chín trăm mười bảy", "họp tháng mười năm một ngàn chín trăm mười bảy"], "id": 346}
+{"loai": "ngay", "tho": "Họp tháng 11/1940.", "dung": ["họp tháng mười một năm một nghìn chín trăm bốn mươi", "họp tháng mười một năm một ngàn chín trăm bốn mươi"], "id": 347}
+{"loai": "ngay", "tho": "Họp ngày 15/1/1927.", "dung": ["họp ngày mười lăm tháng một năm một nghìn chín trăm hai mươi bảy", "họp ngày mười lăm tháng một năm một ngàn chín trăm hai mươi bảy"], "id": 348}
+{"loai": "ngay", "tho": "Họp tháng 10/1975.", "dung": ["họp tháng mười năm một nghìn chín trăm bảy mươi lăm", "họp tháng mười năm một ngàn chín trăm bảy mươi lăm"], "id": 349}
+{"loai": "ngay", "tho": "Họp ngày 21/1/1908.", "dung": ["họp ngày hai mươi mốt tháng một năm một nghìn chín trăm linh tám", "họp ngày hai mươi mốt tháng một năm một nghìn chín trăm lẻ tám", "họp ngày hai mươi mốt tháng một năm một ngàn chín trăm linh tám", "họp ngày hai mươi mốt tháng một năm một ngàn chín trăm lẻ tám"], "id": 350}
+{"loai": "ngay", "tho": "Họp ngày 15/10/1934.", "dung": ["họp ngày mười lăm tháng mười năm một nghìn chín trăm ba mươi bốn", "họp ngày mười lăm tháng mười năm một nghìn chín trăm ba mươi tư", "họp ngày mười lăm tháng mười năm một ngàn chín trăm ba mươi bốn", "họp ngày mười lăm tháng mười năm một ngàn chín trăm ba mươi tư"], "id": 351}
+{"loai": "ngay", "tho": "Họp ngày 8/10/1973.", "dung": ["họp ngày tám tháng mười năm một nghìn chín trăm bảy mươi ba", "họp ngày tám tháng mười năm một ngàn chín trăm bảy mươi ba"], "id": 352}
+{"loai": "ngay", "tho": "Họp ngày 13/01/1949.", "dung": ["họp ngày mười ba tháng một năm một nghìn chín trăm bốn mươi chín", "họp ngày mười ba tháng một năm một ngàn chín trăm bốn mươi chín"], "id": 353}
+{"loai": "ngay", "tho": "Họp ngày 04/09/1947.", "dung": ["họp ngày bốn tháng chín năm một nghìn chín trăm bốn mươi bảy", "họp ngày bốn tháng chín năm một ngàn chín trăm bốn mươi bảy"], "id": 354}
+{"loai": "ngay", "tho": "Họp ngày 26/4.", "dung": ["họp ngày hai mươi sáu tháng bốn", "họp ngày hai mươi sáu tháng tư"], "id": 355}
+{"loai": "ngay", "tho": "Họp ngày 18/10/2009.", "dung": ["họp ngày mười tám tháng mười năm hai nghìn không trăm linh chín", "họp ngày mười tám tháng mười năm hai nghìn không trăm lẻ chín", "họp ngày mười tám tháng mười năm hai nghìn linh chín", "họp ngày mười tám tháng mười năm hai nghìn lẻ chín", "họp ngày mười tám tháng mười năm hai ngàn không trăm linh chín", "họp ngày mười tám tháng mười năm hai ngàn không trăm lẻ chín", "họp ngày mười tám tháng mười năm hai ngàn linh chín", "họp ngày mười tám tháng mười năm hai ngàn lẻ chín"], "id": 356}
+{"loai": "ngay", "tho": "Họp ngày 18/6.", "dung": ["họp ngày mười tám tháng sáu"], "id": 357}
+{"loai": "ngay", "tho": "Họp ngày 26/02/1918.", "dung": ["họp ngày hai mươi sáu tháng hai năm một nghìn chín trăm mười tám", "họp ngày hai mươi sáu tháng hai năm một ngàn chín trăm mười tám"], "id": 358}
+{"loai": "ngay", "tho": "Họp ngày 2/1/1997.", "dung": ["họp ngày hai tháng một năm một nghìn chín trăm chín mươi bảy", "họp ngày hai tháng một năm một ngàn chín trăm chín mươi bảy"], "id": 359}
+{"loai": "ngay", "tho": "Họp ngày 20/04/1973.", "dung": ["họp ngày hai mươi tháng bốn năm một nghìn chín trăm bảy mươi ba", "họp ngày hai mươi tháng bốn năm một ngàn chín trăm bảy mươi ba", "họp ngày hai mươi tháng tư năm một nghìn chín trăm bảy mươi ba", "họp ngày hai mươi tháng tư năm một ngàn chín trăm bảy mươi ba"], "id": 360}
+{"loai": "ngay", "tho": "Họp ngày 2/7.", "dung": ["họp ngày hai tháng bảy"], "id": 361}
+{"loai": "ngay", "tho": "Họp tháng 11/1934.", "dung": ["họp tháng mười một năm một nghìn chín trăm ba mươi bốn", "họp tháng mười một năm một nghìn chín trăm ba mươi tư", "họp tháng mười một năm một ngàn chín trăm ba mươi bốn", "họp tháng mười một năm một ngàn chín trăm ba mươi tư"], "id": 362}
+{"loai": "ngay", "tho": "Họp ngày 18/1.", "dung": ["họp ngày mười tám tháng một"], "id": 363}
+{"loai": "ngay", "tho": "Họp tháng 7/2014.", "dung": ["họp tháng bảy năm hai nghìn không trăm mười bốn", "họp tháng bảy năm hai nghìn mười bốn", "họp tháng bảy năm hai ngàn không trăm mười bốn", "họp tháng bảy năm hai ngàn mười bốn"], "id": 364}
+{"loai": "ngay", "tho": "Họp ngày 9/2/1933.", "dung": ["họp ngày chín tháng hai năm một nghìn chín trăm ba mươi ba", "họp ngày chín tháng hai năm một ngàn chín trăm ba mươi ba"], "id": 365}
+{"loai": "ngay", "tho": "Họp ngày 25/03/2025.", "dung": ["họp ngày hai mươi lăm tháng ba năm hai nghìn hai mươi lăm", "họp ngày hai mươi lăm tháng ba năm hai nghìn không trăm hai mươi lăm", "họp ngày hai mươi lăm tháng ba năm hai ngàn hai mươi lăm", "họp ngày hai mươi lăm tháng ba năm hai ngàn không trăm hai mươi lăm"], "id": 366}
+{"loai": "ngay", "tho": "Họp ngày 23/11/1916.", "dung": ["họp ngày hai mươi ba tháng mười một năm một nghìn chín trăm mười sáu", "họp ngày hai mươi ba tháng mười một năm một ngàn chín trăm mười sáu"], "id": 367}
+{"loai": "ngay", "tho": "Họp ngày 23/2.", "dung": ["họp ngày hai mươi ba tháng hai"], "id": 368}
+{"loai": "ngay", "tho": "Họp ngày 8/5/1976.", "dung": ["họp ngày tám tháng năm năm một nghìn chín trăm bảy mươi sáu", "họp ngày tám tháng năm năm một ngàn chín trăm bảy mươi sáu"], "id": 369}
+{"loai": "ngay", "tho": "Họp ngày 20/6/1938.", "dung": ["họp ngày hai mươi tháng sáu năm một nghìn chín trăm ba mươi tám", "họp ngày hai mươi tháng sáu năm một ngàn chín trăm ba mươi tám"], "id": 370}
+{"loai": "ngay", "tho": "Họp ngày 02/06/1911.", "dung": ["họp ngày hai tháng sáu năm một nghìn chín trăm mười một", "họp ngày hai tháng sáu năm một ngàn chín trăm mười một"], "id": 371}
+{"loai": "ngay", "tho": "Họp ngày 10/11.", "dung": ["họp ngày mười tháng mười một"], "id": 372}
+{"loai": "ngay", "tho": "Họp ngày 20/5.", "dung": ["họp ngày hai mươi tháng năm"], "id": 373}
+{"loai": "ngay", "tho": "Họp ngày 14/02/1905.", "dung": ["họp ngày mười bốn tháng hai năm một nghìn chín trăm linh năm", "họp ngày mười bốn tháng hai năm một nghìn chín trăm lẻ năm", "họp ngày mười bốn tháng hai năm một ngàn chín trăm linh năm", "họp ngày mười bốn tháng hai năm một ngàn chín trăm lẻ năm"], "id": 374}
+{"loai": "ngay", "tho": "Họp ngày 3/10.", "dung": ["họp ngày ba tháng mười"], "id": 375}
+{"loai": "ngay", "tho": "Họp ngày 06/09/1965.", "dung": ["họp ngày sáu tháng chín năm một nghìn chín trăm sáu mươi lăm", "họp ngày sáu tháng chín năm một ngàn chín trăm sáu mươi lăm"], "id": 376}
+{"loai": "ngay", "tho": "Họp tháng 6/1955.", "dung": ["họp tháng sáu năm một nghìn chín trăm năm mươi lăm", "họp tháng sáu năm một ngàn chín trăm năm mươi lăm"], "id": 377}
+{"loai": "ngay", "tho": "Họp ngày 01/05/1964.", "dung": ["họp ngày một tháng năm năm một nghìn chín trăm sáu mươi bốn", "họp ngày một tháng năm năm một nghìn chín trăm sáu mươi tư", "họp ngày một tháng năm năm một ngàn chín trăm sáu mươi bốn", "họp ngày một tháng năm năm một ngàn chín trăm sáu mươi tư"], "id": 378}
+{"loai": "ngay", "tho": "Họp ngày 21/4/1971.", "dung": ["họp ngày hai mươi mốt tháng bốn năm một nghìn chín trăm bảy mươi mốt", "họp ngày hai mươi mốt tháng bốn năm một ngàn chín trăm bảy mươi mốt", "họp ngày hai mươi mốt tháng tư năm một nghìn chín trăm bảy mươi mốt", "họp ngày hai mươi mốt tháng tư năm một ngàn chín trăm bảy mươi mốt"], "id": 379}
+{"loai": "ngay", "tho": "Họp ngày 12/3.", "dung": ["họp ngày mười hai tháng ba"], "id": 380}
+{"loai": "ngay", "tho": "Họp ngày 1/10.", "dung": ["họp ngày một tháng mười"], "id": 381}
+{"loai": "ngay", "tho": "Họp tháng 2/1995.", "dung": ["họp tháng hai năm một nghìn chín trăm chín mươi lăm", "họp tháng hai năm một ngàn chín trăm chín mươi lăm"], "id": 382}
+{"loai": "ngay", "tho": "Họp tháng 12/1995.", "dung": ["họp tháng mười hai năm một nghìn chín trăm chín mươi lăm", "họp tháng mười hai năm một ngàn chín trăm chín mươi lăm"], "id": 383}
+{"loai": "ngay", "tho": "Họp ngày 21/8.", "dung": ["họp ngày hai mươi mốt tháng tám"], "id": 384}
+{"loai": "ngay", "tho": "Họp ngày 21/04/1921.", "dung": ["họp ngày hai mươi mốt tháng bốn năm một nghìn chín trăm hai mươi mốt", "họp ngày hai mươi mốt tháng bốn năm một ngàn chín trăm hai mươi mốt", "họp ngày hai mươi mốt tháng tư năm một nghìn chín trăm hai mươi mốt", "họp ngày hai mươi mốt tháng tư năm một ngàn chín trăm hai mươi mốt"], "id": 385}
+{"loai": "ngay", "tho": "Họp ngày 13/03/1973.", "dung": ["họp ngày mười ba tháng ba năm một nghìn chín trăm bảy mươi ba", "họp ngày mười ba tháng ba năm một ngàn chín trăm bảy mươi ba"], "id": 386}
+{"loai": "ngay", "tho": "Họp ngày 18/01/2000.", "dung": ["họp ngày mười tám tháng một năm hai nghìn", "họp ngày mười tám tháng một năm hai ngàn"], "id": 387}
+{"loai": "ngay", "tho": "Họp tháng 2/2029.", "dung": ["họp tháng hai năm hai nghìn hai mươi chín", "họp tháng hai năm hai nghìn không trăm hai mươi chín", "họp tháng hai năm hai ngàn hai mươi chín", "họp tháng hai năm hai ngàn không trăm hai mươi chín"], "id": 388}
+{"loai": "ngay", "tho": "Họp ngày 10/09/1934.", "dung": ["họp ngày mười tháng chín năm một nghìn chín trăm ba mươi bốn", "họp ngày mười tháng chín năm một nghìn chín trăm ba mươi tư", "họp ngày mười tháng chín năm một ngàn chín trăm ba mươi bốn", "họp ngày mười tháng chín năm một ngàn chín trăm ba mươi tư"], "id": 389}
+{"loai": "ngay", "tho": "Họp tháng 2/2000.", "dung": ["họp tháng hai năm hai nghìn", "họp tháng hai năm hai ngàn"], "id": 390}
+{"loai": "ngay", "tho": "Họp ngày 27/2/1966.", "dung": ["họp ngày hai mươi bảy tháng hai năm một nghìn chín trăm sáu mươi sáu", "họp ngày hai mươi bảy tháng hai năm một ngàn chín trăm sáu mươi sáu"], "id": 391}
+{"loai": "ngay", "tho": "Họp tháng 8/2017.", "dung": ["họp tháng tám năm hai nghìn không trăm mười bảy", "họp tháng tám năm hai nghìn mười bảy", "họp tháng tám năm hai ngàn không trăm mười bảy", "họp tháng tám năm hai ngàn mười bảy"], "id": 392}
+{"loai": "ngay", "tho": "Họp ngày 7/10/1976.", "dung": ["họp ngày bảy tháng mười năm một nghìn chín trăm bảy mươi sáu", "họp ngày bảy tháng mười năm một ngàn chín trăm bảy mươi sáu"], "id": 393}
+{"loai": "ngay", "tho": "Họp ngày 12/11/1965.", "dung": ["họp ngày mười hai tháng mười một năm một nghìn chín trăm sáu mươi lăm", "họp ngày mười hai tháng mười một năm một ngàn chín trăm sáu mươi lăm"], "id": 394}
+{"loai": "ngay", "tho": "Họp ngày 13/9.", "dung": ["họp ngày mười ba tháng chín"], "id": 395}
+{"loai": "ngay", "tho": "Họp tháng 8/1938.", "dung": ["họp tháng tám năm một nghìn chín trăm ba mươi tám", "họp tháng tám năm một ngàn chín trăm ba mươi tám"], "id": 396}
+{"loai": "ngay", "tho": "Họp tháng 6/2011.", "dung": ["họp tháng sáu năm hai nghìn không trăm mười một", "họp tháng sáu năm hai nghìn mười một", "họp tháng sáu năm hai ngàn không trăm mười một", "họp tháng sáu năm hai ngàn mười một"], "id": 397}
+{"loai": "ngay", "tho": "Họp tháng 1/1966.", "dung": ["họp tháng một năm một nghìn chín trăm sáu mươi sáu", "họp tháng một năm một ngàn chín trăm sáu mươi sáu"], "id": 398}
+{"loai": "ngay", "tho": "Họp ngày 14/2/1991.", "dung": ["họp ngày mười bốn tháng hai năm một nghìn chín trăm chín mươi mốt", "họp ngày mười bốn tháng hai năm một ngàn chín trăm chín mươi mốt"], "id": 399}
+{"loai": "gio", "tho": "Lúc 22 giờ 27 phút sáng.", "dung": ["lúc hai mươi hai giờ hai mươi bảy phút sáng", "lúc hai mươi hai giờ hai mươi bảy sáng"], "id": 400}
+{"loai": "gio", "tho": "Lúc 17 giờ 30 phút sáng.", "dung": ["lúc mười bảy giờ ba mươi phút sáng", "lúc mười bảy giờ ba mươi sáng"], "id": 401}
+{"loai": "gio", "tho": "Lúc 13h30 sáng.", "dung": ["lúc mười ba giờ ba mươi phút sáng", "lúc mười ba giờ ba mươi sáng"], "id": 402}
+{"loai": "gio", "tho": "Lúc 22 giờ 10 phút sáng.", "dung": ["lúc hai mươi hai giờ mười phút sáng", "lúc hai mươi hai giờ mười sáng"], "id": 403}
+{"loai": "gio", "tho": "Lúc 0:10 sáng.", "dung": ["lúc không giờ mười phút sáng", "lúc không giờ mười sáng"], "id": 404}
+{"loai": "gio", "tho": "Lúc 7 giờ 45 phút sáng.", "dung": ["lúc bảy giờ bốn mươi lăm phút sáng", "lúc bảy giờ bốn mươi lăm sáng"], "id": 405}
+{"loai": "gio", "tho": "Lúc 13 giờ sáng.", "dung": ["lúc mười ba giờ sáng"], "id": 406}
+{"loai": "gio", "tho": "Lúc 8 giờ 15 phút sáng.", "dung": ["lúc tám giờ mười lăm phút sáng", "lúc tám giờ mười lăm sáng"], "id": 407}
+{"loai": "gio", "tho": "Lúc 7h30 sáng.", "dung": ["lúc bảy giờ ba mươi phút sáng", "lúc bảy giờ ba mươi sáng"], "id": 408}
+{"loai": "gio", "tho": "Lúc 17h15 sáng.", "dung": ["lúc mười bảy giờ mười lăm phút sáng", "lúc mười bảy giờ mười lăm sáng"], "id": 409}
+{"loai": "gio", "tho": "Lúc 2 giờ 5 phút sáng.", "dung": ["lúc hai giờ năm phút sáng", "lúc hai giờ năm sáng"], "id": 410}
+{"loai": "gio", "tho": "Lúc 2:45 sáng.", "dung": ["lúc hai giờ bốn mươi lăm phút sáng", "lúc hai giờ bốn mươi lăm sáng"], "id": 411}
+{"loai": "gio", "tho": "Lúc 15:53 sáng.", "dung": ["lúc mười lăm giờ năm mươi ba phút sáng", "lúc mười lăm giờ năm mươi ba sáng"], "id": 412}
+{"loai": "gio", "tho": "Lúc 5h15 sáng.", "dung": ["lúc năm giờ mười lăm phút sáng", "lúc năm giờ mười lăm sáng"], "id": 413}
+{"loai": "gio", "tho": "Lúc 15 giờ 15 phút sáng.", "dung": ["lúc mười lăm giờ mười lăm phút sáng", "lúc mười lăm giờ mười lăm sáng"], "id": 414}
+{"loai": "gio", "tho": "Lúc 15:05 sáng.", "dung": ["lúc mười lăm giờ năm phút sáng", "lúc mười lăm giờ năm sáng"], "id": 415}
+{"loai": "gio", "tho": "Lúc 23 giờ 30 phút sáng.", "dung": ["lúc hai mươi ba giờ ba mươi phút sáng", "lúc hai mươi ba giờ ba mươi sáng"], "id": 416}
+{"loai": "gio", "tho": "Lúc 10 giờ sáng.", "dung": ["lúc mười giờ sáng"], "id": 417}
+{"loai": "gio", "tho": "Lúc 5 giờ 15 phút sáng.", "dung": ["lúc năm giờ mười lăm phút sáng", "lúc năm giờ mười lăm sáng"], "id": 418}
+{"loai": "gio", "tho": "Lúc 4 giờ 5 phút sáng.", "dung": ["lúc bốn giờ năm phút sáng", "lúc bốn giờ năm sáng"], "id": 419}
+{"loai": "gio", "tho": "Lúc 11h15 sáng.", "dung": ["lúc mười một giờ mười lăm phút sáng", "lúc mười một giờ mười lăm sáng"], "id": 420}
+{"loai": "gio", "tho": "Lúc 4h30 sáng.", "dung": ["lúc bốn giờ ba mươi phút sáng", "lúc bốn giờ ba mươi sáng"], "id": 421}
+{"loai": "gio", "tho": "Lúc 10:15 sáng.", "dung": ["lúc mười giờ mười lăm phút sáng", "lúc mười giờ mười lăm sáng"], "id": 422}
+{"loai": "gio", "tho": "Lúc 0h sáng.", "dung": ["lúc không giờ sáng"], "id": 423}
+{"loai": "gio", "tho": "Lúc 17:45 sáng.", "dung": ["lúc mười bảy giờ bốn mươi lăm phút sáng", "lúc mười bảy giờ bốn mươi lăm sáng"], "id": 424}
+{"loai": "gio", "tho": "Lúc 23 giờ 10 phút sáng.", "dung": ["lúc hai mươi ba giờ mười phút sáng", "lúc hai mươi ba giờ mười sáng"], "id": 425}
+{"loai": "gio", "tho": "Lúc 12h10 sáng.", "dung": ["lúc mười hai giờ mười phút sáng", "lúc mười hai giờ mười sáng"], "id": 426}
+{"loai": "gio", "tho": "Lúc 13:05 sáng.", "dung": ["lúc mười ba giờ năm phút sáng", "lúc mười ba giờ năm sáng"], "id": 427}
+{"loai": "gio", "tho": "Lúc 6:45 sáng.", "dung": ["lúc sáu giờ bốn mươi lăm phút sáng", "lúc sáu giờ bốn mươi lăm sáng"], "id": 428}
+{"loai": "gio", "tho": "Lúc 3h05 sáng.", "dung": ["lúc ba giờ năm phút sáng", "lúc ba giờ năm sáng"], "id": 429}
+{"loai": "gio", "tho": "Lúc 17 giờ 10 phút sáng.", "dung": ["lúc mười bảy giờ mười phút sáng", "lúc mười bảy giờ mười sáng"], "id": 430}
+{"loai": "gio", "tho": "Lúc 18h30 sáng.", "dung": ["lúc mười tám giờ ba mươi phút sáng", "lúc mười tám giờ ba mươi sáng"], "id": 431}
+{"loai": "gio", "tho": "Lúc 23 giờ 45 phút sáng.", "dung": ["lúc hai mươi ba giờ bốn mươi lăm phút sáng", "lúc hai mươi ba giờ bốn mươi lăm sáng"], "id": 432}
+{"loai": "gio", "tho": "Lúc 12h28 sáng.", "dung": ["lúc mười hai giờ hai mươi tám phút sáng", "lúc mười hai giờ hai mươi tám sáng"], "id": 433}
+{"loai": "gio", "tho": "Lúc 4 giờ 10 phút sáng.", "dung": ["lúc bốn giờ mười phút sáng", "lúc bốn giờ mười sáng"], "id": 434}
+{"loai": "gio", "tho": "Lúc 15h sáng.", "dung": ["lúc mười lăm giờ sáng"], "id": 435}
+{"loai": "gio", "tho": "Lúc 13:15 sáng.", "dung": ["lúc mười ba giờ mười lăm phút sáng", "lúc mười ba giờ mười lăm sáng"], "id": 436}
+{"loai": "gio", "tho": "Lúc 14 giờ 5 phút sáng.", "dung": ["lúc mười bốn giờ năm phút sáng", "lúc mười bốn giờ năm sáng"], "id": 437}
+{"loai": "gio", "tho": "Lúc 11 giờ 15 phút sáng.", "dung": ["lúc mười một giờ mười lăm phút sáng", "lúc mười một giờ mười lăm sáng"], "id": 438}
+{"loai": "gio", "tho": "Lúc 11h55 sáng.", "dung": ["lúc mười một giờ năm mươi lăm phút sáng", "lúc mười một giờ năm mươi lăm sáng"], "id": 439}
+{"loai": "gio", "tho": "Lúc 7 giờ 30 phút sáng.", "dung": ["lúc bảy giờ ba mươi phút sáng", "lúc bảy giờ ba mươi sáng"], "id": 440}
+{"loai": "gio", "tho": "Lúc 8:30 sáng.", "dung": ["lúc tám giờ ba mươi phút sáng", "lúc tám giờ ba mươi sáng"], "id": 441}
+{"loai": "gio", "tho": "Lúc 3h45 sáng.", "dung": ["lúc ba giờ bốn mươi lăm phút sáng", "lúc ba giờ bốn mươi lăm sáng"], "id": 442}
+{"loai": "gio", "tho": "Lúc 15 giờ 15 phút sáng.", "dung": ["lúc mười lăm giờ mười lăm phút sáng", "lúc mười lăm giờ mười lăm sáng"], "id": 443}
+{"loai": "gio", "tho": "Lúc 22 giờ 10 phút sáng.", "dung": ["lúc hai mươi hai giờ mười phút sáng", "lúc hai mươi hai giờ mười sáng"], "id": 444}
+{"loai": "gio", "tho": "Lúc 10h05 sáng.", "dung": ["lúc mười giờ năm phút sáng", "lúc mười giờ năm sáng"], "id": 445}
+{"loai": "gio", "tho": "Lúc 5h10 sáng.", "dung": ["lúc năm giờ mười phút sáng", "lúc năm giờ mười sáng"], "id": 446}
+{"loai": "gio", "tho": "Lúc 9h10 sáng.", "dung": ["lúc chín giờ mười phút sáng", "lúc chín giờ mười sáng"], "id": 447}
+{"loai": "gio", "tho": "Lúc 6:05 sáng.", "dung": ["lúc sáu giờ năm phút sáng", "lúc sáu giờ năm sáng"], "id": 448}
+{"loai": "gio", "tho": "Lúc 1h33 sáng.", "dung": ["lúc một giờ ba mươi ba phút sáng", "lúc một giờ ba mươi ba sáng"], "id": 449}
+{"loai": "gio", "tho": "Lúc 21h05 sáng.", "dung": ["lúc hai mươi mốt giờ năm phút sáng", "lúc hai mươi mốt giờ năm sáng"], "id": 450}
+{"loai": "gio", "tho": "Lúc 15h18 sáng.", "dung": ["lúc mười lăm giờ mười tám phút sáng", "lúc mười lăm giờ mười tám sáng"], "id": 451}
+{"loai": "gio", "tho": "Lúc 14 giờ 30 phút sáng.", "dung": ["lúc mười bốn giờ ba mươi phút sáng", "lúc mười bốn giờ ba mươi sáng"], "id": 452}
+{"loai": "gio", "tho": "Lúc 0h20 sáng.", "dung": ["lúc không giờ hai mươi phút sáng", "lúc không giờ hai mươi sáng"], "id": 453}
+{"loai": "gio", "tho": "Lúc 4h05 sáng.", "dung": ["lúc bốn giờ năm phút sáng", "lúc bốn giờ năm sáng"], "id": 454}
+{"loai": "gio", "tho": "Lúc 3:30 sáng.", "dung": ["lúc ba giờ ba mươi phút sáng", "lúc ba giờ ba mươi sáng"], "id": 455}
+{"loai": "gio", "tho": "Lúc 2:04 sáng.", "dung": ["lúc hai giờ bốn phút sáng", "lúc hai giờ bốn sáng"], "id": 456}
+{"loai": "gio", "tho": "Lúc 6h45 sáng.", "dung": ["lúc sáu giờ bốn mươi lăm phút sáng", "lúc sáu giờ bốn mươi lăm sáng"], "id": 457}
+{"loai": "gio", "tho": "Lúc 15h45 sáng.", "dung": ["lúc mười lăm giờ bốn mươi lăm phút sáng", "lúc mười lăm giờ bốn mươi lăm sáng"], "id": 458}
+{"loai": "gio", "tho": "Lúc 21:30 sáng.", "dung": ["lúc hai mươi mốt giờ ba mươi phút sáng", "lúc hai mươi mốt giờ ba mươi sáng"], "id": 459}
+{"loai": "gio", "tho": "Lúc 20:10 sáng.", "dung": ["lúc hai mươi giờ mười phút sáng", "lúc hai mươi giờ mười sáng"], "id": 460}
+{"loai": "gio", "tho": "Lúc 19 giờ 5 phút sáng.", "dung": ["lúc mười chín giờ năm phút sáng", "lúc mười chín giờ năm sáng"], "id": 461}
+{"loai": "gio", "tho": "Lúc 16h05 sáng.", "dung": ["lúc mười sáu giờ năm phút sáng", "lúc mười sáu giờ năm sáng"], "id": 462}
+{"loai": "gio", "tho": "Lúc 9:30 sáng.", "dung": ["lúc chín giờ ba mươi phút sáng", "lúc chín giờ ba mươi sáng"], "id": 463}
+{"loai": "gio", "tho": "Lúc 22 giờ 45 phút sáng.", "dung": ["lúc hai mươi hai giờ bốn mươi lăm phút sáng", "lúc hai mươi hai giờ bốn mươi lăm sáng"], "id": 464}
+{"loai": "gio", "tho": "Lúc 4:15 sáng.", "dung": ["lúc bốn giờ mười lăm phút sáng", "lúc bốn giờ mười lăm sáng"], "id": 465}
+{"loai": "gio", "tho": "Lúc 4h10 sáng.", "dung": ["lúc bốn giờ mười phút sáng", "lúc bốn giờ mười sáng"], "id": 466}
+{"loai": "gio", "tho": "Lúc 23:10 sáng.", "dung": ["lúc hai mươi ba giờ mười phút sáng", "lúc hai mươi ba giờ mười sáng"], "id": 467}
+{"loai": "gio", "tho": "Lúc 4h sáng.", "dung": ["lúc bốn giờ sáng"], "id": 468}
+{"loai": "gio", "tho": "Lúc 1 giờ 15 phút sáng.", "dung": ["lúc một giờ mười lăm phút sáng", "lúc một giờ mười lăm sáng"], "id": 469}
+{"loai": "gio", "tho": "Lúc 12h45 sáng.", "dung": ["lúc mười hai giờ bốn mươi lăm phút sáng", "lúc mười hai giờ bốn mươi lăm sáng"], "id": 470}
+{"loai": "gio", "tho": "Lúc 5h15 sáng.", "dung": ["lúc năm giờ mười lăm phút sáng", "lúc năm giờ mười lăm sáng"], "id": 471}
+{"loai": "gio", "tho": "Lúc 14 giờ 45 phút sáng.", "dung": ["lúc mười bốn giờ bốn mươi lăm phút sáng", "lúc mười bốn giờ bốn mươi lăm sáng"], "id": 472}
+{"loai": "gio", "tho": "Lúc 14:45 sáng.", "dung": ["lúc mười bốn giờ bốn mươi lăm phút sáng", "lúc mười bốn giờ bốn mươi lăm sáng"], "id": 473}
+{"loai": "gio", "tho": "Lúc 1 giờ sáng.", "dung": ["lúc một giờ sáng"], "id": 474}
+{"loai": "gio", "tho": "Lúc 15:00 sáng.", "dung": ["lúc mười lăm giờ sáng"], "id": 475}
+{"loai": "gio", "tho": "Lúc 21h30 sáng.", "dung": ["lúc hai mươi mốt giờ ba mươi phút sáng", "lúc hai mươi mốt giờ ba mươi sáng"], "id": 476}
+{"loai": "gio", "tho": "Lúc 3:10 sáng.", "dung": ["lúc ba giờ mười phút sáng", "lúc ba giờ mười sáng"], "id": 477}
+{"loai": "gio", "tho": "Lúc 14 giờ 5 phút sáng.", "dung": ["lúc mười bốn giờ năm phút sáng", "lúc mười bốn giờ năm sáng"], "id": 478}
+{"loai": "gio", "tho": "Lúc 6h sáng.", "dung": ["lúc sáu giờ sáng"], "id": 479}
+{"loai": "gio", "tho": "Lúc 20 giờ 5 phút sáng.", "dung": ["lúc hai mươi giờ năm phút sáng", "lúc hai mươi giờ năm sáng"], "id": 480}
+{"loai": "gio", "tho": "Lúc 6h15 sáng.", "dung": ["lúc sáu giờ mười lăm phút sáng", "lúc sáu giờ mười lăm sáng"], "id": 481}
+{"loai": "gio", "tho": "Lúc 11 giờ 5 phút sáng.", "dung": ["lúc mười một giờ năm phút sáng", "lúc mười một giờ năm sáng"], "id": 482}
+{"loai": "gio", "tho": "Lúc 21:00 sáng.", "dung": ["lúc hai mươi mốt giờ sáng"], "id": 483}
+{"loai": "gio", "tho": "Lúc 4h10 sáng.", "dung": ["lúc bốn giờ mười phút sáng", "lúc bốn giờ mười sáng"], "id": 484}
+{"loai": "gio", "tho": "Lúc 10h45 sáng.", "dung": ["lúc mười giờ bốn mươi lăm phút sáng", "lúc mười giờ bốn mươi lăm sáng"], "id": 485}
+{"loai": "gio", "tho": "Lúc 16:30 sáng.", "dung": ["lúc mười sáu giờ ba mươi phút sáng", "lúc mười sáu giờ ba mươi sáng"], "id": 486}
+{"loai": "gio", "tho": "Lúc 16:05 sáng.", "dung": ["lúc mười sáu giờ năm phút sáng", "lúc mười sáu giờ năm sáng"], "id": 487}
+{"loai": "gio", "tho": "Lúc 16h20 sáng.", "dung": ["lúc mười sáu giờ hai mươi phút sáng", "lúc mười sáu giờ hai mươi sáng"], "id": 488}
+{"loai": "gio", "tho": "Lúc 2 giờ 15 phút sáng.", "dung": ["lúc hai giờ mười lăm phút sáng", "lúc hai giờ mười lăm sáng"], "id": 489}
+{"loai": "gio", "tho": "Lúc 19h45 sáng.", "dung": ["lúc mười chín giờ bốn mươi lăm phút sáng", "lúc mười chín giờ bốn mươi lăm sáng"], "id": 490}
+{"loai": "gio", "tho": "Lúc 2 giờ 30 phút sáng.", "dung": ["lúc hai giờ ba mươi phút sáng", "lúc hai giờ ba mươi sáng"], "id": 491}
+{"loai": "gio", "tho": "Lúc 8h45 sáng.", "dung": ["lúc tám giờ bốn mươi lăm phút sáng", "lúc tám giờ bốn mươi lăm sáng"], "id": 492}
+{"loai": "gio", "tho": "Lúc 23 giờ 15 phút sáng.", "dung": ["lúc hai mươi ba giờ mười lăm phút sáng", "lúc hai mươi ba giờ mười lăm sáng"], "id": 493}
+{"loai": "gio", "tho": "Lúc 21h30 sáng.", "dung": ["lúc hai mươi mốt giờ ba mươi phút sáng", "lúc hai mươi mốt giờ ba mươi sáng"], "id": 494}
+{"loai": "gio", "tho": "Lúc 4h36 sáng.", "dung": ["lúc bốn giờ ba mươi sáu phút sáng", "lúc bốn giờ ba mươi sáu sáng"], "id": 495}
+{"loai": "gio", "tho": "Lúc 21 giờ 15 phút sáng.", "dung": ["lúc hai mươi mốt giờ mười lăm phút sáng", "lúc hai mươi mốt giờ mười lăm sáng"], "id": 496}
+{"loai": "gio", "tho": "Lúc 13h10 sáng.", "dung": ["lúc mười ba giờ mười phút sáng", "lúc mười ba giờ mười sáng"], "id": 497}
+{"loai": "gio", "tho": "Lúc 0:15 sáng.", "dung": ["lúc không giờ mười lăm phút sáng", "lúc không giờ mười lăm sáng"], "id": 498}
+{"loai": "gio", "tho": "Lúc 3:45 sáng.", "dung": ["lúc ba giờ bốn mươi lăm phút sáng", "lúc ba giờ bốn mươi lăm sáng"], "id": 499}
+{"loai": "dien_thoai", "tho": "Gọi 0833 872 041.", "dung": ["gọi không tám ba ba tám bảy hai không bốn một"], "id": 500}
+{"loai": "dien_thoai", "tho": "Gọi 0588852783.", "dung": ["gọi không năm tám tám tám năm hai bảy tám ba"], "id": 501}
+{"loai": "dien_thoai", "tho": "Gọi 0782 118 678.", "dung": ["gọi không bảy tám hai một một tám sáu bảy tám"], "id": 502}
+{"loai": "dien_thoai", "tho": "Gọi 0726273437.", "dung": ["gọi không bảy hai sáu hai bảy ba bốn ba bảy"], "id": 503}
+{"loai": "dien_thoai", "tho": "Gọi 0780 117 656.", "dung": ["gọi không bảy tám không một một bảy sáu năm sáu"], "id": 504}
+{"loai": "dien_thoai", "tho": "Gọi 0525632525.", "dung": ["gọi không năm hai năm sáu ba hai năm hai năm"], "id": 505}
+{"loai": "dien_thoai", "tho": "Gọi 0321971071.", "dung": ["gọi không ba hai một chín bảy một không bảy một"], "id": 506}
+{"loai": "dien_thoai", "tho": "Gọi 0348.393.367.", "dung": ["gọi không ba bốn tám ba chín ba ba sáu bảy"], "id": 507}
+{"loai": "dien_thoai", "tho": "Gọi 0545.757.819.", "dung": ["gọi không năm bốn năm bảy năm bảy tám một chín"], "id": 508}
+{"loai": "dien_thoai", "tho": "Gọi 0360.762.912.", "dung": ["gọi không ba sáu không bảy sáu hai chín một hai"], "id": 509}
+{"loai": "dien_thoai", "tho": "Gọi 0958 755 625.", "dung": ["gọi không chín năm tám bảy năm năm sáu hai năm"], "id": 510}
+{"loai": "dien_thoai", "tho": "Gọi 0583 110 064.", "dung": ["gọi không năm tám ba một một không không sáu bốn"], "id": 511}
+{"loai": "dien_thoai", "tho": "Gọi 0536.879.833.", "dung": ["gọi không năm ba sáu tám bảy chín tám ba ba"], "id": 512}
+{"loai": "dien_thoai", "tho": "Gọi 0971703717.", "dung": ["gọi không chín bảy một bảy không ba bảy một bảy"], "id": 513}
+{"loai": "dien_thoai", "tho": "Gọi 0551993168.", "dung": ["gọi không năm năm một chín chín ba một sáu tám"], "id": 514}
+{"loai": "dien_thoai", "tho": "Gọi 0708 163 677.", "dung": ["gọi không bảy không tám một sáu ba sáu bảy bảy"], "id": 515}
+{"loai": "dien_thoai", "tho": "Gọi 0319 032 560.", "dung": ["gọi không ba một chín không ba hai năm sáu không"], "id": 516}
+{"loai": "dien_thoai", "tho": "Gọi 0709 583 807.", "dung": ["gọi không bảy không chín năm tám ba tám không bảy"], "id": 517}
+{"loai": "dien_thoai", "tho": "Gọi 0916.893.688.", "dung": ["gọi không chín một sáu tám chín ba sáu tám tám"], "id": 518}
+{"loai": "dien_thoai", "tho": "Gọi 0391 714 256.", "dung": ["gọi không ba chín một bảy một bốn hai năm sáu"], "id": 519}
+{"loai": "dien_thoai", "tho": "Gọi 0557487541.", "dung": ["gọi không năm năm bảy bốn tám bảy năm bốn một"], "id": 520}
+{"loai": "dien_thoai", "tho": "Gọi 0379557362.", "dung": ["gọi không ba bảy chín năm năm bảy ba sáu hai"], "id": 521}
+{"loai": "dien_thoai", "tho": "Gọi 0782.776.499.", "dung": ["gọi không bảy tám hai bảy bảy sáu bốn chín chín"], "id": 522}
+{"loai": "dien_thoai", "tho": "Gọi 0332 454 418.", "dung": ["gọi không ba ba hai bốn năm bốn bốn một tám"], "id": 523}
+{"loai": "dien_thoai", "tho": "Gọi 0814303266.", "dung": ["gọi không tám một bốn ba không ba hai sáu sáu"], "id": 524}
+{"loai": "dien_thoai", "tho": "Gọi 0508.129.679.", "dung": ["gọi không năm không tám một hai chín sáu bảy chín"], "id": 525}
+{"loai": "dien_thoai", "tho": "Gọi 0788.566.273.", "dung": ["gọi không bảy tám tám năm sáu sáu hai bảy ba"], "id": 526}
+{"loai": "dien_thoai", "tho": "Gọi 0316 170 493.", "dung": ["gọi không ba một sáu một bảy không bốn chín ba"], "id": 527}
+{"loai": "dien_thoai", "tho": "Gọi 0522.538.896.", "dung": ["gọi không năm hai hai năm ba tám tám chín sáu"], "id": 528}
+{"loai": "dien_thoai", "tho": "Gọi 0378 759 362.", "dung": ["gọi không ba bảy tám bảy năm chín ba sáu hai"], "id": 529}
+{"loai": "dien_thoai", "tho": "Gọi 0772.691.715.", "dung": ["gọi không bảy bảy hai sáu chín một bảy một năm"], "id": 530}
+{"loai": "dien_thoai", "tho": "Gọi 0876 774 429.", "dung": ["gọi không tám bảy sáu bảy bảy bốn bốn hai chín"], "id": 531}
+{"loai": "dien_thoai", "tho": "Gọi 0739024460.", "dung": ["gọi không bảy ba chín không hai bốn bốn sáu không"], "id": 532}
+{"loai": "dien_thoai", "tho": "Gọi 0743443074.", "dung": ["gọi không bảy bốn ba bốn bốn ba không bảy bốn"], "id": 533}
+{"loai": "dien_thoai", "tho": "Gọi 0540.354.383.", "dung": ["gọi không năm bốn không ba năm bốn ba tám ba"], "id": 534}
+{"loai": "dien_thoai", "tho": "Gọi 0886814437.", "dung": ["gọi không tám tám sáu tám một bốn bốn ba bảy"], "id": 535}
+{"loai": "dien_thoai", "tho": "Gọi 0874.587.334.", "dung": ["gọi không tám bảy bốn năm tám bảy ba ba bốn"], "id": 536}
+{"loai": "dien_thoai", "tho": "Gọi 0359822872.", "dung": ["gọi không ba năm chín tám hai hai tám bảy hai"], "id": 537}
+{"loai": "dien_thoai", "tho": "Gọi 0331.207.771.", "dung": ["gọi không ba ba một hai không bảy bảy bảy một"], "id": 538}
+{"loai": "dien_thoai", "tho": "Gọi 0301767172.", "dung": ["gọi không ba không một bảy sáu bảy một bảy hai"], "id": 539}
+{"loai": "dien_thoai", "tho": "Gọi 0923.941.216.", "dung": ["gọi không chín hai ba chín bốn một hai một sáu"], "id": 540}
+{"loai": "dien_thoai", "tho": "Gọi 0760.908.067.", "dung": ["gọi không bảy sáu không chín không tám không sáu bảy"], "id": 541}
+{"loai": "dien_thoai", "tho": "Gọi 0308.069.976.", "dung": ["gọi không ba không tám không sáu chín chín bảy sáu"], "id": 542}
+{"loai": "dien_thoai", "tho": "Gọi 0832 828 703.", "dung": ["gọi không tám ba hai tám hai tám bảy không ba"], "id": 543}
+{"loai": "dien_thoai", "tho": "Gọi 0500978615.", "dung": ["gọi không năm không không chín bảy tám sáu một năm"], "id": 544}
+{"loai": "dien_thoai", "tho": "Gọi 0507.575.791.", "dung": ["gọi không năm không bảy năm bảy năm bảy chín một"], "id": 545}
+{"loai": "dien_thoai", "tho": "Gọi 0828295860.", "dung": ["gọi không tám hai tám hai chín năm tám sáu không"], "id": 546}
+{"loai": "dien_thoai", "tho": "Gọi 0969 660 571.", "dung": ["gọi không chín sáu chín sáu sáu không năm bảy một"], "id": 547}
+{"loai": "dien_thoai", "tho": "Gọi 0977872758.", "dung": ["gọi không chín bảy bảy tám bảy hai bảy năm tám"], "id": 548}
+{"loai": "dien_thoai", "tho": "Gọi 0353954694.", "dung": ["gọi không ba năm ba chín năm bốn sáu chín bốn"], "id": 549}
+{"loai": "dien_thoai", "tho": "Gọi 0957.221.611.", "dung": ["gọi không chín năm bảy hai hai một sáu một một"], "id": 550}
+{"loai": "dien_thoai", "tho": "Gọi 0832781634.", "dung": ["gọi không tám ba hai bảy tám một sáu ba bốn"], "id": 551}
+{"loai": "dien_thoai", "tho": "Gọi 0897.769.650.", "dung": ["gọi không tám chín bảy bảy sáu chín sáu năm không"], "id": 552}
+{"loai": "dien_thoai", "tho": "Gọi 0752011136.", "dung": ["gọi không bảy năm hai không một một một ba sáu"], "id": 553}
+{"loai": "dien_thoai", "tho": "Gọi 0563.654.726.", "dung": ["gọi không năm sáu ba sáu năm bốn bảy hai sáu"], "id": 554}
+{"loai": "dien_thoai", "tho": "Gọi 0801.341.301.", "dung": ["gọi không tám không một ba bốn một ba không một"], "id": 555}
+{"loai": "dien_thoai", "tho": "Gọi 0942234212.", "dung": ["gọi không chín bốn hai hai ba bốn hai một hai"], "id": 556}
+{"loai": "dien_thoai", "tho": "Gọi 0506764572.", "dung": ["gọi không năm không sáu bảy sáu bốn năm bảy hai"], "id": 557}
+{"loai": "dien_thoai", "tho": "Gọi 0966250294.", "dung": ["gọi không chín sáu sáu hai năm không hai chín bốn"], "id": 558}
+{"loai": "dien_thoai", "tho": "Gọi 0742.618.403.", "dung": ["gọi không bảy bốn hai sáu một tám bốn không ba"], "id": 559}
+{"loai": "dien_thoai", "tho": "Gọi 0946639370.", "dung": ["gọi không chín bốn sáu sáu ba chín ba bảy không"], "id": 560}
+{"loai": "dien_thoai", "tho": "Gọi 0925403392.", "dung": ["gọi không chín hai năm bốn không ba ba chín hai"], "id": 561}
+{"loai": "dien_thoai", "tho": "Gọi 0864.236.334.", "dung": ["gọi không tám sáu bốn hai ba sáu ba ba bốn"], "id": 562}
+{"loai": "dien_thoai", "tho": "Gọi 0939 089 923.", "dung": ["gọi không chín ba chín không tám chín chín hai ba"], "id": 563}
+{"loai": "dien_thoai", "tho": "Gọi 0972.911.539.", "dung": ["gọi không chín bảy hai chín một một năm ba chín"], "id": 564}
+{"loai": "dien_thoai", "tho": "Gọi 0838.849.923.", "dung": ["gọi không tám ba tám tám bốn chín chín hai ba"], "id": 565}
+{"loai": "dien_thoai", "tho": "Gọi 0594.722.514.", "dung": ["gọi không năm chín bốn bảy hai hai năm một bốn"], "id": 566}
+{"loai": "dien_thoai", "tho": "Gọi 0896 393 838.", "dung": ["gọi không tám chín sáu ba chín ba tám ba tám"], "id": 567}
+{"loai": "dien_thoai", "tho": "Gọi 0755 516 933.", "dung": ["gọi không bảy năm năm năm một sáu chín ba ba"], "id": 568}
+{"loai": "dien_thoai", "tho": "Gọi 0978427155.", "dung": ["gọi không chín bảy tám bốn hai bảy một năm năm"], "id": 569}
+{"loai": "dien_thoai", "tho": "Gọi 0913.355.391.", "dung": ["gọi không chín một ba ba năm năm ba chín một"], "id": 570}
+{"loai": "dien_thoai", "tho": "Gọi 0354 692 421.", "dung": ["gọi không ba năm bốn sáu chín hai bốn hai một"], "id": 571}
+{"loai": "dien_thoai", "tho": "Gọi 0783 561 770.", "dung": ["gọi không bảy tám ba năm sáu một bảy bảy không"], "id": 572}
+{"loai": "dien_thoai", "tho": "Gọi 0839064802.", "dung": ["gọi không tám ba chín không sáu bốn tám không hai"], "id": 573}
+{"loai": "dien_thoai", "tho": "Gọi 0530 888 284.", "dung": ["gọi không năm ba không tám tám tám hai tám bốn"], "id": 574}
+{"loai": "dien_thoai", "tho": "Gọi 0769 925 694.", "dung": ["gọi không bảy sáu chín chín hai năm sáu chín bốn"], "id": 575}
+{"loai": "dien_thoai", "tho": "Gọi 0850.175.845.", "dung": ["gọi không tám năm không một bảy năm tám bốn năm"], "id": 576}
+{"loai": "dien_thoai", "tho": "Gọi 0890 182 455.", "dung": ["gọi không tám chín không một tám hai bốn năm năm"], "id": 577}
+{"loai": "dien_thoai", "tho": "Gọi 0924.660.450.", "dung": ["gọi không chín hai bốn sáu sáu không bốn năm không"], "id": 578}
+{"loai": "dien_thoai", "tho": "Gọi 0919008777.", "dung": ["gọi không chín một chín không không tám bảy bảy bảy"], "id": 579}
+{"loai": "dien_thoai", "tho": "Gọi 0976 938 487.", "dung": ["gọi không chín bảy sáu chín ba tám bốn tám bảy"], "id": 580}
+{"loai": "dien_thoai", "tho": "Gọi 0323070271.", "dung": ["gọi không ba hai ba không bảy không hai bảy một"], "id": 581}
+{"loai": "dien_thoai", "tho": "Gọi 0527302878.", "dung": ["gọi không năm hai bảy ba không hai tám bảy tám"], "id": 582}
+{"loai": "dien_thoai", "tho": "Gọi 0823.447.863.", "dung": ["gọi không tám hai ba bốn bốn bảy tám sáu ba"], "id": 583}
+{"loai": "dien_thoai", "tho": "Gọi 0809.087.381.", "dung": ["gọi không tám không chín không tám bảy ba tám một"], "id": 584}
+{"loai": "dien_thoai", "tho": "Gọi 0717 771 334.", "dung": ["gọi không bảy một bảy bảy bảy một ba ba bốn"], "id": 585}
+{"loai": "dien_thoai", "tho": "Gọi 0327 416 160.", "dung": ["gọi không ba hai bảy bốn một sáu một sáu không"], "id": 586}
+{"loai": "dien_thoai", "tho": "Gọi 0969719295.", "dung": ["gọi không chín sáu chín bảy một chín hai chín năm"], "id": 587}
+{"loai": "dien_thoai", "tho": "Gọi 0884595152.", "dung": ["gọi không tám tám bốn năm chín năm một năm hai"], "id": 588}
+{"loai": "dien_thoai", "tho": "Gọi 0759429235.", "dung": ["gọi không bảy năm chín bốn hai chín hai ba năm"], "id": 589}
+{"loai": "dien_thoai", "tho": "Gọi 0351.794.288.", "dung": ["gọi không ba năm một bảy chín bốn hai tám tám"], "id": 590}
+{"loai": "dien_thoai", "tho": "Gọi 0790530478.", "dung": ["gọi không bảy chín không năm ba không bốn bảy tám"], "id": 591}
+{"loai": "dien_thoai", "tho": "Gọi 0834.565.764.", "dung": ["gọi không tám ba bốn năm sáu năm bảy sáu bốn"], "id": 592}
+{"loai": "dien_thoai", "tho": "Gọi 0529.183.621.", "dung": ["gọi không năm hai chín một tám ba sáu hai một"], "id": 593}
+{"loai": "dien_thoai", "tho": "Gọi 0754701604.", "dung": ["gọi không bảy năm bốn bảy không một sáu không bốn"], "id": 594}
+{"loai": "dien_thoai", "tho": "Gọi 0710707605.", "dung": ["gọi không bảy một không bảy không bảy sáu không năm"], "id": 595}
+{"loai": "dien_thoai", "tho": "Gọi 0968167680.", "dung": ["gọi không chín sáu tám một sáu bảy sáu tám không"], "id": 596}
+{"loai": "dien_thoai", "tho": "Gọi 0588 392 327.", "dung": ["gọi không năm tám tám ba chín hai ba hai bảy"], "id": 597}
+{"loai": "dien_thoai", "tho": "Gọi 0775487344.", "dung": ["gọi không bảy bảy năm bốn tám bảy ba bốn bốn"], "id": 598}
+{"loai": "dien_thoai", "tho": "Gọi 0329100912.", "dung": ["gọi không ba hai chín một không không chín một hai"], "id": 599}
+{"loai": "don_vi", "tho": "Dài 31km.", "dung": ["dài ba mươi mốt ki lô mét"], "id": 600}
+{"loai": "don_vi", "tho": "Dài 1410 kg.", "dung": ["dài một nghìn bốn trăm mười ki lô gam", "dài một ngàn bốn trăm mười ki lô gam"], "id": 601}
+{"loai": "don_vi", "tho": "Dài 1631cm.", "dung": ["dài một nghìn sáu trăm ba mươi mốt xen ti mét", "dài một nghìn sáu trăm ba mươi mốt xăng ti mét", "dài một ngàn sáu trăm ba mươi mốt xen ti mét", "dài một ngàn sáu trăm ba mươi mốt xăng ti mét"], "id": 602}
+{"loai": "don_vi", "tho": "Dài 85mm.", "dung": ["dài tám mươi lăm mi li mét"], "id": 603}
+{"loai": "don_vi", "tho": "Dài 853m².", "dung": ["dài tám trăm năm mươi ba mét vuông"], "id": 604}
+{"loai": "don_vi", "tho": "Dài 8m2.", "dung": ["dài tám mét vuông"], "id": 605}
+{"loai": "don_vi", "tho": "Dài 29°C.", "dung": ["dài hai mươi chín độ xê"], "id": 606}
+{"loai": "don_vi", "tho": "Dài 87km/h.", "dung": ["dài tám mươi bảy ki lô mét trên giờ"], "id": 607}
+{"loai": "don_vi", "tho": "Dài 65 ml.", "dung": ["dài sáu mươi lăm mi li lít"], "id": 608}
+{"loai": "don_vi", "tho": "Dài 1652ha.", "dung": ["dài một nghìn sáu trăm năm mươi hai héc ta", "dài một ngàn sáu trăm năm mươi hai héc ta"], "id": 609}
+{"loai": "don_vi", "tho": "Dài 1505 tấn.", "dung": ["dài một nghìn năm trăm linh năm tấn", "dài một nghìn năm trăm lẻ năm tấn", "dài một ngàn năm trăm linh năm tấn", "dài một ngàn năm trăm lẻ năm tấn"], "id": 610}
+{"loai": "don_vi", "tho": "Dài 364 g.", "dung": ["dài ba trăm sáu mươi bốn gam", "dài ba trăm sáu mươi tư gam"], "id": 611}
+{"loai": "don_vi", "tho": "Dài 1712l.", "dung": ["dài một nghìn bảy trăm mười hai lít", "dài một ngàn bảy trăm mười hai lít"], "id": 612}
+{"loai": "don_vi", "tho": "Dài 17 km.", "dung": ["dài mười bảy ki lô mét"], "id": 613}
+{"loai": "don_vi", "tho": "Dài 55 kg.", "dung": ["dài năm mươi lăm ki lô gam"], "id": 614}
+{"loai": "don_vi", "tho": "Dài 528cm.", "dung": ["dài năm trăm hai mươi tám xen ti mét", "dài năm trăm hai mươi tám xăng ti mét"], "id": 615}
+{"loai": "don_vi", "tho": "Dài 47 mm.", "dung": ["dài bốn mươi bảy mi li mét"], "id": 616}
+{"loai": "don_vi", "tho": "Dài 72m².", "dung": ["dài bảy mươi hai mét vuông"], "id": 617}
+{"loai": "don_vi", "tho": "Dài 242 m2.", "dung": ["dài hai trăm bốn mươi hai mét vuông"], "id": 618}
+{"loai": "don_vi", "tho": "Dài 88 °C.", "dung": ["dài tám mươi tám độ xê"], "id": 619}
+{"loai": "don_vi", "tho": "Dài 944km/h.", "dung": ["dài chín trăm bốn mươi bốn ki lô mét trên giờ", "dài chín trăm bốn mươi tư ki lô mét trên giờ"], "id": 620}
+{"loai": "don_vi", "tho": "Dài 1638ml.", "dung": ["dài một nghìn sáu trăm ba mươi tám mi li lít", "dài một ngàn sáu trăm ba mươi tám mi li lít"], "id": 621}
+{"loai": "don_vi", "tho": "Dài 1585 ha.", "dung": ["dài một nghìn năm trăm tám mươi lăm héc ta", "dài một ngàn năm trăm tám mươi lăm héc ta"], "id": 622}
+{"loai": "don_vi", "tho": "Dài 491 tấn.", "dung": ["dài bốn trăm chín mươi mốt tấn"], "id": 623}
+{"loai": "don_vi", "tho": "Dài 78 g.", "dung": ["dài bảy mươi tám gam"], "id": 624}
+{"loai": "don_vi", "tho": "Dài 770 l.", "dung": ["dài bảy trăm bảy mươi lít"], "id": 625}
+{"loai": "don_vi", "tho": "Dài 256 km.", "dung": ["dài hai trăm năm mươi sáu ki lô mét"], "id": 626}
+{"loai": "don_vi", "tho": "Dài 354 kg.", "dung": ["dài ba trăm năm mươi bốn ki lô gam", "dài ba trăm năm mươi tư ki lô gam"], "id": 627}
+{"loai": "don_vi", "tho": "Dài 91 cm.", "dung": ["dài chín mươi mốt xen ti mét", "dài chín mươi mốt xăng ti mét"], "id": 628}
+{"loai": "don_vi", "tho": "Dài 84 mm.", "dung": ["dài tám mươi bốn mi li mét", "dài tám mươi tư mi li mét"], "id": 629}
+{"loai": "don_vi", "tho": "Dài 49m².", "dung": ["dài bốn mươi chín mét vuông"], "id": 630}
+{"loai": "don_vi", "tho": "Dài 647 m2.", "dung": ["dài sáu trăm bốn mươi bảy mét vuông"], "id": 631}
+{"loai": "don_vi", "tho": "Dài 80 °C.", "dung": ["dài tám mươi độ xê"], "id": 632}
+{"loai": "don_vi", "tho": "Dài 1394 km/h.", "dung": ["dài một nghìn ba trăm chín mươi bốn ki lô mét trên giờ", "dài một nghìn ba trăm chín mươi tư ki lô mét trên giờ", "dài một ngàn ba trăm chín mươi bốn ki lô mét trên giờ", "dài một ngàn ba trăm chín mươi tư ki lô mét trên giờ"], "id": 633}
+{"loai": "don_vi", "tho": "Dài 11ml.", "dung": ["dài mười một mi li lít"], "id": 634}
+{"loai": "don_vi", "tho": "Dài 1464ha.", "dung": ["dài một nghìn bốn trăm sáu mươi bốn héc ta", "dài một nghìn bốn trăm sáu mươi tư héc ta", "dài một ngàn bốn trăm sáu mươi bốn héc ta", "dài một ngàn bốn trăm sáu mươi tư héc ta"], "id": 635}
+{"loai": "don_vi", "tho": "Dài 1256 tấn.", "dung": ["dài một nghìn hai trăm năm mươi sáu tấn", "dài một ngàn hai trăm năm mươi sáu tấn"], "id": 636}
+{"loai": "don_vi", "tho": "Dài 39g.", "dung": ["dài ba mươi chín gam"], "id": 637}
+{"loai": "don_vi", "tho": "Dài 40 l.", "dung": ["dài bốn mươi lít"], "id": 638}
+{"loai": "don_vi", "tho": "Dài 51km.", "dung": ["dài năm mươi mốt ki lô mét"], "id": 639}
+{"loai": "don_vi", "tho": "Dài 1473kg.", "dung": ["dài một nghìn bốn trăm bảy mươi ba ki lô gam", "dài một ngàn bốn trăm bảy mươi ba ki lô gam"], "id": 640}
+{"loai": "don_vi", "tho": "Dài 22 cm.", "dung": ["dài hai mươi hai xen ti mét", "dài hai mươi hai xăng ti mét"], "id": 641}
+{"loai": "don_vi", "tho": "Dài 1681 mm.", "dung": ["dài một nghìn sáu trăm tám mươi mốt mi li mét", "dài một ngàn sáu trăm tám mươi mốt mi li mét"], "id": 642}
+{"loai": "don_vi", "tho": "Dài 54m².", "dung": ["dài năm mươi bốn mét vuông", "dài năm mươi tư mét vuông"], "id": 643}
+{"loai": "don_vi", "tho": "Dài 174 m2.", "dung": ["dài một trăm bảy mươi bốn mét vuông", "dài một trăm bảy mươi tư mét vuông"], "id": 644}
+{"loai": "don_vi", "tho": "Dài 82°C.", "dung": ["dài tám mươi hai độ xê"], "id": 645}
+{"loai": "don_vi", "tho": "Dài 28km/h.", "dung": ["dài hai mươi tám ki lô mét trên giờ"], "id": 646}
+{"loai": "don_vi", "tho": "Dài 941 ml.", "dung": ["dài chín trăm bốn mươi mốt mi li lít"], "id": 647}
+{"loai": "don_vi", "tho": "Dài 92 ha.", "dung": ["dài chín mươi hai héc ta"], "id": 648}
+{"loai": "don_vi", "tho": "Dài 1437 tấn.", "dung": ["dài một nghìn bốn trăm ba mươi bảy tấn", "dài một ngàn bốn trăm ba mươi bảy tấn"], "id": 649}
+{"loai": "don_vi", "tho": "Dài 55g.", "dung": ["dài năm mươi lăm gam"], "id": 650}
+{"loai": "don_vi", "tho": "Dài 98l.", "dung": ["dài chín mươi tám lít"], "id": 651}
+{"loai": "don_vi", "tho": "Dài 871 km.", "dung": ["dài tám trăm bảy mươi mốt ki lô mét"], "id": 652}
+{"loai": "don_vi", "tho": "Dài 1034kg.", "dung": ["dài một nghìn ba mươi bốn ki lô gam", "dài một nghìn ba mươi tư ki lô gam", "dài một nghìn không trăm ba mươi bốn ki lô gam", "dài một nghìn không trăm ba mươi tư ki lô gam", "dài một ngàn ba mươi bốn ki lô gam", "dài một ngàn ba mươi tư ki lô gam", "dài một ngàn không trăm ba mươi bốn ki lô gam", "dài một ngàn không trăm ba mươi tư ki lô gam"], "id": 653}
+{"loai": "don_vi", "tho": "Dài 1036 cm.", "dung": ["dài một nghìn ba mươi sáu xen ti mét", "dài một nghìn ba mươi sáu xăng ti mét", "dài một nghìn không trăm ba mươi sáu xen ti mét", "dài một nghìn không trăm ba mươi sáu xăng ti mét", "dài một ngàn ba mươi sáu xen ti mét", "dài một ngàn ba mươi sáu xăng ti mét", "dài một ngàn không trăm ba mươi sáu xen ti mét", "dài một ngàn không trăm ba mươi sáu xăng ti mét"], "id": 654}
+{"loai": "don_vi", "tho": "Dài 1095 mm.", "dung": ["dài một nghìn chín mươi lăm mi li mét", "dài một nghìn không trăm chín mươi lăm mi li mét", "dài một ngàn chín mươi lăm mi li mét", "dài một ngàn không trăm chín mươi lăm mi li mét"], "id": 655}
+{"loai": "don_vi", "tho": "Dài 46m².", "dung": ["dài bốn mươi sáu mét vuông"], "id": 656}
+{"loai": "don_vi", "tho": "Dài 83m2.", "dung": ["dài tám mươi ba mét vuông"], "id": 657}
+{"loai": "don_vi", "tho": "Dài 100 °C.", "dung": ["dài một trăm độ xê"], "id": 658}
+{"loai": "don_vi", "tho": "Dài 284 km/h.", "dung": ["dài hai trăm tám mươi bốn ki lô mét trên giờ", "dài hai trăm tám mươi tư ki lô mét trên giờ"], "id": 659}
+{"loai": "don_vi", "tho": "Dài 1626ml.", "dung": ["dài một nghìn sáu trăm hai mươi sáu mi li lít", "dài một ngàn sáu trăm hai mươi sáu mi li lít"], "id": 660}
+{"loai": "don_vi", "tho": "Dài 41ha.", "dung": ["dài bốn mươi mốt héc ta"], "id": 661}
+{"loai": "don_vi", "tho": "Dài 836 tấn.", "dung": ["dài tám trăm ba mươi sáu tấn"], "id": 662}
+{"loai": "don_vi", "tho": "Dài 89g.", "dung": ["dài tám mươi chín gam"], "id": 663}
+{"loai": "don_vi", "tho": "Dài 98l.", "dung": ["dài chín mươi tám lít"], "id": 664}
+{"loai": "don_vi", "tho": "Dài 537 km.", "dung": ["dài năm trăm ba mươi bảy ki lô mét"], "id": 665}
+{"loai": "don_vi", "tho": "Dài 78 kg.", "dung": ["dài bảy mươi tám ki lô gam"], "id": 666}
+{"loai": "don_vi", "tho": "Dài 68cm.", "dung": ["dài sáu mươi tám xen ti mét", "dài sáu mươi tám xăng ti mét"], "id": 667}
+{"loai": "don_vi", "tho": "Dài 1483 mm.", "dung": ["dài một nghìn bốn trăm tám mươi ba mi li mét", "dài một ngàn bốn trăm tám mươi ba mi li mét"], "id": 668}
+{"loai": "don_vi", "tho": "Dài 96 m².", "dung": ["dài chín mươi sáu mét vuông"], "id": 669}
+{"loai": "don_vi", "tho": "Dài 1510 m2.", "dung": ["dài một nghìn năm trăm mười mét vuông", "dài một ngàn năm trăm mười mét vuông"], "id": 670}
+{"loai": "don_vi", "tho": "Dài 114°C.", "dung": ["dài một trăm mười bốn độ xê"], "id": 671}
+{"loai": "don_vi", "tho": "Dài 84km/h.", "dung": ["dài tám mươi bốn ki lô mét trên giờ", "dài tám mươi tư ki lô mét trên giờ"], "id": 672}
+{"loai": "don_vi", "tho": "Dài 876ml.", "dung": ["dài tám trăm bảy mươi sáu mi li lít"], "id": 673}
+{"loai": "don_vi", "tho": "Dài 3 ha.", "dung": ["dài ba héc ta"], "id": 674}
+{"loai": "don_vi", "tho": "Dài 73 tấn.", "dung": ["dài bảy mươi ba tấn"], "id": 675}
+{"loai": "don_vi", "tho": "Dài 32g.", "dung": ["dài ba mươi hai gam"], "id": 676}
+{"loai": "don_vi", "tho": "Dài 22 l.", "dung": ["dài hai mươi hai lít"], "id": 677}
+{"loai": "don_vi", "tho": "Dài 897km.", "dung": ["dài tám trăm chín mươi bảy ki lô mét"], "id": 678}
+{"loai": "don_vi", "tho": "Dài 57 kg.", "dung": ["dài năm mươi bảy ki lô gam"], "id": 679}
+{"loai": "don_vi", "tho": "Dài 36cm.", "dung": ["dài ba mươi sáu xen ti mét", "dài ba mươi sáu xăng ti mét"], "id": 680}
+{"loai": "don_vi", "tho": "Dài 56 mm.", "dung": ["dài năm mươi sáu mi li mét"], "id": 681}
+{"loai": "don_vi", "tho": "Dài 29m².", "dung": ["dài hai mươi chín mét vuông"], "id": 682}
+{"loai": "don_vi", "tho": "Dài 797m2.", "dung": ["dài bảy trăm chín mươi bảy mét vuông"], "id": 683}
+{"loai": "don_vi", "tho": "Dài 460°C.", "dung": ["dài bốn trăm sáu mươi độ xê"], "id": 684}
+{"loai": "don_vi", "tho": "Dài 85 km/h.", "dung": ["dài tám mươi lăm ki lô mét trên giờ"], "id": 685}
+{"loai": "don_vi", "tho": "Dài 79 ml.", "dung": ["dài bảy mươi chín mi li lít"], "id": 686}
+{"loai": "don_vi", "tho": "Dài 1663 ha.", "dung": ["dài một nghìn sáu trăm sáu mươi ba héc ta", "dài một ngàn sáu trăm sáu mươi ba héc ta"], "id": 687}
+{"loai": "don_vi", "tho": "Dài 68 tấn.", "dung": ["dài sáu mươi tám tấn"], "id": 688}
+{"loai": "don_vi", "tho": "Dài 72g.", "dung": ["dài bảy mươi hai gam"], "id": 689}
+{"loai": "don_vi", "tho": "Dài 16 l.", "dung": ["dài mười sáu lít"], "id": 690}
+{"loai": "don_vi", "tho": "Dài 76 km.", "dung": ["dài bảy mươi sáu ki lô mét"], "id": 691}
+{"loai": "don_vi", "tho": "Dài 85kg.", "dung": ["dài tám mươi lăm ki lô gam"], "id": 692}
+{"loai": "don_vi", "tho": "Dài 1307 cm.", "dung": ["dài một nghìn ba trăm linh bảy xen ti mét", "dài một nghìn ba trăm linh bảy xăng ti mét", "dài một nghìn ba trăm lẻ bảy xen ti mét", "dài một nghìn ba trăm lẻ bảy xăng ti mét", "dài một ngàn ba trăm linh bảy xen ti mét", "dài một ngàn ba trăm linh bảy xăng ti mét", "dài một ngàn ba trăm lẻ bảy xen ti mét", "dài một ngàn ba trăm lẻ bảy xăng ti mét"], "id": 693}
+{"loai": "don_vi", "tho": "Dài 967 mm.", "dung": ["dài chín trăm sáu mươi bảy mi li mét"], "id": 694}
+{"loai": "don_vi", "tho": "Dài 1688m².", "dung": ["dài một nghìn sáu trăm tám mươi tám mét vuông", "dài một ngàn sáu trăm tám mươi tám mét vuông"], "id": 695}
+{"loai": "don_vi", "tho": "Dài 45m2.", "dung": ["dài bốn mươi lăm mét vuông"], "id": 696}
+{"loai": "don_vi", "tho": "Dài 1957°C.", "dung": ["dài một nghìn chín trăm năm mươi bảy độ xê", "dài một ngàn chín trăm năm mươi bảy độ xê"], "id": 697}
+{"loai": "don_vi", "tho": "Dài 1455km/h.", "dung": ["dài một nghìn bốn trăm năm mươi lăm ki lô mét trên giờ", "dài một ngàn bốn trăm năm mươi lăm ki lô mét trên giờ"], "id": 698}
+{"loai": "don_vi", "tho": "Dài 45 ml.", "dung": ["dài bốn mươi lăm mi li lít"], "id": 699}
+{"loai": "viet_tat", "tho": "Gặp TP.HCM hôm nay.", "dung": ["gặp thành phố hồ chí minh hôm nay"], "id": 700}
+{"loai": "viet_tat", "tho": "Gặp TP. Hà Nội hôm nay.", "dung": ["gặp thành phố hà nội hôm nay"], "id": 701}
+{"loai": "viet_tat", "tho": "Gặp UBND hôm nay.", "dung": ["gặp uỷ ban nhân dân hôm nay", "gặp ủy ban nhân dân hôm nay"], "id": 702}
+{"loai": "viet_tat", "tho": "Gặp VTV hôm nay.", "dung": ["gặp vê tê vê hôm nay"], "id": 703}
+{"loai": "viet_tat", "tho": "Gặp THPT hôm nay.", "dung": ["gặp trung học phổ thông hôm nay"], "id": 704}
+{"loai": "viet_tat", "tho": "Gặp CLB hôm nay.", "dung": ["gặp câu lạc bộ hôm nay"], "id": 705}
+{"loai": "viet_tat", "tho": "Gặp GS.TS hôm nay.", "dung": ["gặp giáo sư tiến sĩ hôm nay"], "id": 706}
+{"loai": "viet_tat", "tho": "Gặp PGS hôm nay.", "dung": ["gặp phó giáo sư hôm nay"], "id": 707}
+{"loai": "viet_tat", "tho": "Gặp ThS hôm nay.", "dung": ["gặp thạc sĩ hôm nay"], "id": 708}
+{"loai": "viet_tat", "tho": "Gặp BS hôm nay.", "dung": ["gặp bác sĩ hôm nay"], "id": 709}
+{"loai": "viet_tat", "tho": "Gặp HĐND hôm nay.", "dung": ["gặp hội đồng nhân dân hôm nay"], "id": 710}
+{"loai": "viet_tat", "tho": "Gặp ĐH hôm nay.", "dung": ["gặp đại học hôm nay"], "id": 711}
+{"loai": "viet_tat", "tho": "Gặp Q.1 hôm nay.", "dung": ["gặp quận một hôm nay"], "id": 712}
+{"loai": "viet_tat", "tho": "Gặp P.5 hôm nay.", "dung": ["gặp phường năm hôm nay"], "id": 713}
+{"loai": "viet_tat", "tho": "Gặp SĐT hôm nay.", "dung": ["gặp số điện thoại hôm nay"], "id": 714}
+{"loai": "viet_tat", "tho": "Gặp v.v. hôm nay.", "dung": ["gặp vân vân hôm nay"], "id": 715}
+{"loai": "viet_tat", "tho": "Gặp CSGT hôm nay.", "dung": ["gặp cảnh sát giao thông hôm nay"], "id": 716}
+{"loai": "viet_tat", "tho": "Gặp BHXH hôm nay.", "dung": ["gặp bảo hiểm xã hội hôm nay"], "id": 717}
+{"loai": "viet_tat", "tho": "Gặp TW hôm nay.", "dung": ["gặp trung ương hôm nay"], "id": 718}
+{"loai": "viet_tat", "tho": "Gặp WHO hôm nay.", "dung": ["gặp vê kép hát o hôm nay", "gặp vê kép hát ô hôm nay", "gặp đắp liu hát ô hôm nay"], "id": 719}
+{"loai": "viet_tat", "tho": "Tin từ TP.HCM.", "dung": ["tin từ thành phố hồ chí minh"], "id": 720}
+{"loai": "viet_tat", "tho": "Tin từ TP. Hà Nội.", "dung": ["tin từ thành phố hà nội"], "id": 721}
+{"loai": "viet_tat", "tho": "Tin từ UBND.", "dung": ["tin từ uỷ ban nhân dân", "tin từ ủy ban nhân dân"], "id": 722}
+{"loai": "viet_tat", "tho": "Tin từ VTV.", "dung": ["tin từ vê tê vê"], "id": 723}
+{"loai": "viet_tat", "tho": "Tin từ THPT.", "dung": ["tin từ trung học phổ thông"], "id": 724}
+{"loai": "viet_tat", "tho": "Tin từ CLB.", "dung": ["tin từ câu lạc bộ"], "id": 725}
+{"loai": "viet_tat", "tho": "Tin từ GS.TS.", "dung": ["tin từ giáo sư tiến sĩ"], "id": 726}
+{"loai": "viet_tat", "tho": "Tin từ PGS.", "dung": ["tin từ phó giáo sư"], "id": 727}
+{"loai": "viet_tat", "tho": "Tin từ ThS.", "dung": ["tin từ thạc sĩ"], "id": 728}
+{"loai": "viet_tat", "tho": "Tin từ BS.", "dung": ["tin từ bác sĩ"], "id": 729}
+{"loai": "viet_tat", "tho": "Tin từ HĐND.", "dung": ["tin từ hội đồng nhân dân"], "id": 730}
+{"loai": "viet_tat", "tho": "Tin từ ĐH.", "dung": ["tin từ đại học"], "id": 731}
+{"loai": "viet_tat", "tho": "Tin từ Q.1.", "dung": ["tin từ quận một"], "id": 732}
+{"loai": "viet_tat", "tho": "Tin từ P.5.", "dung": ["tin từ phường năm"], "id": 733}
+{"loai": "viet_tat", "tho": "Tin từ SĐT.", "dung": ["tin từ số điện thoại"], "id": 734}
+{"loai": "viet_tat", "tho": "Tin từ v.v..", "dung": ["tin từ vân vân"], "id": 735}
+{"loai": "viet_tat", "tho": "Tin từ CSGT.", "dung": ["tin từ cảnh sát giao thông"], "id": 736}
+{"loai": "viet_tat", "tho": "Tin từ BHXH.", "dung": ["tin từ bảo hiểm xã hội"], "id": 737}
+{"loai": "viet_tat", "tho": "Tin từ TW.", "dung": ["tin từ trung ương"], "id": 738}
+{"loai": "viet_tat", "tho": "Tin từ WHO.", "dung": ["tin từ vê kép hát o", "tin từ vê kép hát ô", "tin từ đắp liu hát ô"], "id": 739}
+{"loai": "viet_tat", "tho": "Đến TP.HCM ngay.", "dung": ["đến thành phố hồ chí minh ngay"], "id": 740}
+{"loai": "viet_tat", "tho": "Đến TP. Hà Nội ngay.", "dung": ["đến thành phố hà nội ngay"], "id": 741}
+{"loai": "viet_tat", "tho": "Đến UBND ngay.", "dung": ["đến uỷ ban nhân dân ngay", "đến ủy ban nhân dân ngay"], "id": 742}
+{"loai": "viet_tat", "tho": "Đến VTV ngay.", "dung": ["đến vê tê vê ngay"], "id": 743}
+{"loai": "viet_tat", "tho": "Đến THPT ngay.", "dung": ["đến trung học phổ thông ngay"], "id": 744}
+{"loai": "viet_tat", "tho": "Đến CLB ngay.", "dung": ["đến câu lạc bộ ngay"], "id": 745}
+{"loai": "viet_tat", "tho": "Đến GS.TS ngay.", "dung": ["đến giáo sư tiến sĩ ngay"], "id": 746}
+{"loai": "viet_tat", "tho": "Đến PGS ngay.", "dung": ["đến phó giáo sư ngay"], "id": 747}
+{"loai": "viet_tat", "tho": "Đến ThS ngay.", "dung": ["đến thạc sĩ ngay"], "id": 748}
+{"loai": "viet_tat", "tho": "Đến BS ngay.", "dung": ["đến bác sĩ ngay"], "id": 749}
+{"loai": "viet_tat", "tho": "Đến HĐND ngay.", "dung": ["đến hội đồng nhân dân ngay"], "id": 750}
+{"loai": "viet_tat", "tho": "Đến ĐH ngay.", "dung": ["đến đại học ngay"], "id": 751}
+{"loai": "viet_tat", "tho": "Đến Q.1 ngay.", "dung": ["đến quận một ngay"], "id": 752}
+{"loai": "viet_tat", "tho": "Đến P.5 ngay.", "dung": ["đến phường năm ngay"], "id": 753}
+{"loai": "viet_tat", "tho": "Đến SĐT ngay.", "dung": ["đến số điện thoại ngay"], "id": 754}
+{"loai": "viet_tat", "tho": "Đến v.v. ngay.", "dung": ["đến vân vân ngay"], "id": 755}
+{"loai": "viet_tat", "tho": "Đến CSGT ngay.", "dung": ["đến cảnh sát giao thông ngay"], "id": 756}
+{"loai": "viet_tat", "tho": "Đến BHXH ngay.", "dung": ["đến bảo hiểm xã hội ngay"], "id": 757}
+{"loai": "viet_tat", "tho": "Đến TW ngay.", "dung": ["đến trung ương ngay"], "id": 758}
+{"loai": "viet_tat", "tho": "Đến WHO ngay.", "dung": ["đến vê kép hát o ngay", "đến vê kép hát ô ngay", "đến đắp liu hát ô ngay"], "id": 759}
+{"loai": "viet_tat", "tho": "Gặp TP.HCM hôm nay.", "dung": ["gặp thành phố hồ chí minh hôm nay"], "id": 760}
+{"loai": "viet_tat", "tho": "Gặp TP. Hà Nội hôm nay.", "dung": ["gặp thành phố hà nội hôm nay"], "id": 761}
+{"loai": "viet_tat", "tho": "Gặp UBND hôm nay.", "dung": ["gặp uỷ ban nhân dân hôm nay", "gặp ủy ban nhân dân hôm nay"], "id": 762}
+{"loai": "viet_tat", "tho": "Gặp VTV hôm nay.", "dung": ["gặp vê tê vê hôm nay"], "id": 763}
+{"loai": "viet_tat", "tho": "Gặp THPT hôm nay.", "dung": ["gặp trung học phổ thông hôm nay"], "id": 764}
+{"loai": "viet_tat", "tho": "Gặp CLB hôm nay.", "dung": ["gặp câu lạc bộ hôm nay"], "id": 765}
+{"loai": "viet_tat", "tho": "Gặp GS.TS hôm nay.", "dung": ["gặp giáo sư tiến sĩ hôm nay"], "id": 766}
+{"loai": "viet_tat", "tho": "Gặp PGS hôm nay.", "dung": ["gặp phó giáo sư hôm nay"], "id": 767}
+{"loai": "viet_tat", "tho": "Gặp ThS hôm nay.", "dung": ["gặp thạc sĩ hôm nay"], "id": 768}
+{"loai": "viet_tat", "tho": "Gặp BS hôm nay.", "dung": ["gặp bác sĩ hôm nay"], "id": 769}
+{"loai": "viet_tat", "tho": "Gặp HĐND hôm nay.", "dung": ["gặp hội đồng nhân dân hôm nay"], "id": 770}
+{"loai": "viet_tat", "tho": "Gặp ĐH hôm nay.", "dung": ["gặp đại học hôm nay"], "id": 771}
+{"loai": "viet_tat", "tho": "Gặp Q.1 hôm nay.", "dung": ["gặp quận một hôm nay"], "id": 772}
+{"loai": "viet_tat", "tho": "Gặp P.5 hôm nay.", "dung": ["gặp phường năm hôm nay"], "id": 773}
+{"loai": "viet_tat", "tho": "Gặp SĐT hôm nay.", "dung": ["gặp số điện thoại hôm nay"], "id": 774}
+{"loai": "viet_tat", "tho": "Gặp v.v. hôm nay.", "dung": ["gặp vân vân hôm nay"], "id": 775}
+{"loai": "viet_tat", "tho": "Gặp CSGT hôm nay.", "dung": ["gặp cảnh sát giao thông hôm nay"], "id": 776}
+{"loai": "viet_tat", "tho": "Gặp BHXH hôm nay.", "dung": ["gặp bảo hiểm xã hội hôm nay"], "id": 777}
+{"loai": "viet_tat", "tho": "Gặp TW hôm nay.", "dung": ["gặp trung ương hôm nay"], "id": 778}
+{"loai": "viet_tat", "tho": "Gặp WHO hôm nay.", "dung": ["gặp vê kép hát o hôm nay", "gặp vê kép hát ô hôm nay", "gặp đắp liu hát ô hôm nay"], "id": 779}
+{"loai": "viet_tat", "tho": "Tin từ TP.HCM.", "dung": ["tin từ thành phố hồ chí minh"], "id": 780}
+{"loai": "viet_tat", "tho": "Tin từ TP. Hà Nội.", "dung": ["tin từ thành phố hà nội"], "id": 781}
+{"loai": "viet_tat", "tho": "Tin từ UBND.", "dung": ["tin từ uỷ ban nhân dân", "tin từ ủy ban nhân dân"], "id": 782}
+{"loai": "viet_tat", "tho": "Tin từ VTV.", "dung": ["tin từ vê tê vê"], "id": 783}
+{"loai": "viet_tat", "tho": "Tin từ THPT.", "dung": ["tin từ trung học phổ thông"], "id": 784}
+{"loai": "viet_tat", "tho": "Tin từ CLB.", "dung": ["tin từ câu lạc bộ"], "id": 785}
+{"loai": "viet_tat", "tho": "Tin từ GS.TS.", "dung": ["tin từ giáo sư tiến sĩ"], "id": 786}
+{"loai": "viet_tat", "tho": "Tin từ PGS.", "dung": ["tin từ phó giáo sư"], "id": 787}
+{"loai": "viet_tat", "tho": "Tin từ ThS.", "dung": ["tin từ thạc sĩ"], "id": 788}
+{"loai": "viet_tat", "tho": "Tin từ BS.", "dung": ["tin từ bác sĩ"], "id": 789}
+{"loai": "viet_tat", "tho": "Tin từ HĐND.", "dung": ["tin từ hội đồng nhân dân"], "id": 790}
+{"loai": "viet_tat", "tho": "Tin từ ĐH.", "dung": ["tin từ đại học"], "id": 791}
+{"loai": "viet_tat", "tho": "Tin từ Q.1.", "dung": ["tin từ quận một"], "id": 792}
+{"loai": "viet_tat", "tho": "Tin từ P.5.", "dung": ["tin từ phường năm"], "id": 793}
+{"loai": "viet_tat", "tho": "Tin từ SĐT.", "dung": ["tin từ số điện thoại"], "id": 794}
+{"loai": "viet_tat", "tho": "Tin từ v.v..", "dung": ["tin từ vân vân"], "id": 795}
+{"loai": "viet_tat", "tho": "Tin từ CSGT.", "dung": ["tin từ cảnh sát giao thông"], "id": 796}
+{"loai": "viet_tat", "tho": "Tin từ BHXH.", "dung": ["tin từ bảo hiểm xã hội"], "id": 797}
+{"loai": "viet_tat", "tho": "Tin từ TW.", "dung": ["tin từ trung ương"], "id": 798}
+{"loai": "viet_tat", "tho": "Tin từ WHO.", "dung": ["tin từ vê kép hát o", "tin từ vê kép hát ô", "tin từ đắp liu hát ô"], "id": 799}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ I.", "dung": ["đây là thế kỷ một"], "id": 800}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 801}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ II.", "dung": ["đây là thế kỷ hai"], "id": 802}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 2.", "dung": ["đây là lần thứ hai"], "id": 803}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ III.", "dung": ["đây là thế kỷ ba"], "id": 804}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 4.", "dung": ["đây là lần thứ tư"], "id": 805}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ IV.", "dung": ["đây là thế kỷ bốn"], "id": 806}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 10.", "dung": ["đây là lần thứ mười"], "id": 807}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương V.", "dung": ["đây là chương năm"], "id": 808}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 4.", "dung": ["đây là lần thứ tư"], "id": 809}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương IX.", "dung": ["đây là chương chín"], "id": 810}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 9.", "dung": ["đây là lần thứ chín"], "id": 811}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương X.", "dung": ["đây là chương mười"], "id": 812}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 10.", "dung": ["đây là lần thứ mười"], "id": 813}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XII.", "dung": ["đây là thế kỷ mười hai"], "id": 814}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 815}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XIX.", "dung": ["đây là chương mười chín"], "id": 816}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 817}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XX.", "dung": ["đây là thế kỷ hai mươi"], "id": 818}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 10.", "dung": ["đây là lần thứ mười"], "id": 819}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XXI.", "dung": ["đây là chương hai mươi mốt"], "id": 820}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 821}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ I.", "dung": ["đây là thế kỷ một"], "id": 822}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 6.", "dung": ["đây là lần thứ sáu"], "id": 823}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương II.", "dung": ["đây là chương hai"], "id": 824}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 5.", "dung": ["đây là lần thứ năm"], "id": 825}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ III.", "dung": ["đây là thế kỷ ba"], "id": 826}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 10.", "dung": ["đây là lần thứ mười"], "id": 827}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương IV.", "dung": ["đây là chương bốn"], "id": 828}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 9.", "dung": ["đây là lần thứ chín"], "id": 829}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ V.", "dung": ["đây là thế kỷ năm"], "id": 830}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 831}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ IX.", "dung": ["đây là thế kỷ chín"], "id": 832}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 1.", "dung": ["đây là lần thứ nhất"], "id": 833}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ X.", "dung": ["đây là thế kỷ mười"], "id": 834}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 6.", "dung": ["đây là lần thứ sáu"], "id": 835}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XII.", "dung": ["đây là thế kỷ mười hai"], "id": 836}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 2.", "dung": ["đây là lần thứ hai"], "id": 837}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XIX.", "dung": ["đây là chương mười chín"], "id": 838}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 5.", "dung": ["đây là lần thứ năm"], "id": 839}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XX.", "dung": ["đây là thế kỷ hai mươi"], "id": 840}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 6.", "dung": ["đây là lần thứ sáu"], "id": 841}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XXI.", "dung": ["đây là chương hai mươi mốt"], "id": 842}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 4.", "dung": ["đây là lần thứ tư"], "id": 843}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương I.", "dung": ["đây là chương một"], "id": 844}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 4.", "dung": ["đây là lần thứ tư"], "id": 845}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương II.", "dung": ["đây là chương hai"], "id": 846}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 7.", "dung": ["đây là lần thứ bảy"], "id": 847}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương III.", "dung": ["đây là chương ba"], "id": 848}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 9.", "dung": ["đây là lần thứ chín"], "id": 849}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương IV.", "dung": ["đây là chương bốn"], "id": 850}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 1.", "dung": ["đây là lần thứ nhất"], "id": 851}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ V.", "dung": ["đây là thế kỷ năm"], "id": 852}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 853}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ IX.", "dung": ["đây là thế kỷ chín"], "id": 854}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 1.", "dung": ["đây là lần thứ nhất"], "id": 855}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ X.", "dung": ["đây là thế kỷ mười"], "id": 856}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 2.", "dung": ["đây là lần thứ hai"], "id": 857}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XII.", "dung": ["đây là chương mười hai"], "id": 858}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 6.", "dung": ["đây là lần thứ sáu"], "id": 859}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XIX.", "dung": ["đây là chương mười chín"], "id": 860}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 861}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XX.", "dung": ["đây là thế kỷ hai mươi"], "id": 862}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 10.", "dung": ["đây là lần thứ mười"], "id": 863}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XXI.", "dung": ["đây là chương hai mươi mốt"], "id": 864}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 865}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương I.", "dung": ["đây là chương một"], "id": 866}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 867}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ II.", "dung": ["đây là thế kỷ hai"], "id": 868}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 2.", "dung": ["đây là lần thứ hai"], "id": 869}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương III.", "dung": ["đây là chương ba"], "id": 870}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 4.", "dung": ["đây là lần thứ tư"], "id": 871}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ IV.", "dung": ["đây là thế kỷ bốn"], "id": 872}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 10.", "dung": ["đây là lần thứ mười"], "id": 873}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương V.", "dung": ["đây là chương năm"], "id": 874}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 875}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương IX.", "dung": ["đây là chương chín"], "id": 876}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 1.", "dung": ["đây là lần thứ nhất"], "id": 877}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ X.", "dung": ["đây là thế kỷ mười"], "id": 878}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 879}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XII.", "dung": ["đây là thế kỷ mười hai"], "id": 880}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 5.", "dung": ["đây là lần thứ năm"], "id": 881}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương XIX.", "dung": ["đây là chương mười chín"], "id": 882}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 9.", "dung": ["đây là lần thứ chín"], "id": 883}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XX.", "dung": ["đây là thế kỷ hai mươi"], "id": 884}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 885}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ XXI.", "dung": ["đây là thế kỷ hai mươi mốt"], "id": 886}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 4.", "dung": ["đây là lần thứ tư"], "id": 887}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương I.", "dung": ["đây là chương một"], "id": 888}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 1.", "dung": ["đây là lần thứ nhất"], "id": 889}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương II.", "dung": ["đây là chương hai"], "id": 890}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 2.", "dung": ["đây là lần thứ hai"], "id": 891}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ III.", "dung": ["đây là thế kỷ ba"], "id": 892}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 3.", "dung": ["đây là lần thứ ba"], "id": 893}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ IV.", "dung": ["đây là thế kỷ bốn"], "id": 894}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 5.", "dung": ["đây là lần thứ năm"], "id": 895}
+{"loai": "thu_tu_la_ma", "tho": "Đây là Chương V.", "dung": ["đây là chương năm"], "id": 896}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 897}
+{"loai": "thu_tu_la_ma", "tho": "Đây là thế kỷ IX.", "dung": ["đây là thế kỷ chín"], "id": 898}
+{"loai": "thu_tu_la_ma", "tho": "Đây là lần thứ 8.", "dung": ["đây là lần thứ tám"], "id": 899}
+{"loai": "ky_hieu", "tho": "Khoảng 23-80 người.", "dung": ["khoảng hai mươi ba đến tám mươi người"], "id": 900}
+{"loai": "ky_hieu", "tho": "Khoảng 2025–2026.", "dung": ["khoảng hai nghìn hai mươi lăm đến hai nghìn hai mươi sáu", "khoảng hai nghìn không trăm hai mươi lăm đến hai nghìn không trăm hai mươi sáu", "khoảng hai ngàn hai mươi lăm đến hai ngàn hai mươi sáu", "khoảng hai ngàn không trăm hai mươi lăm đến hai ngàn không trăm hai mươi sáu"], "id": 901}
+{"loai": "ky_hieu", "tho": "Khoảng 4x62.", "dung": ["khoảng bốn nhân sáu mươi hai"], "id": 902}
+{"loai": "ky_hieu", "tho": "Khoảng 1/5.", "dung": ["khoảng một phần năm"], "id": 903}
+{"loai": "ky_hieu", "tho": "Khoảng +84 982 588 737.", "dung": ["khoảng cộng tám mươi tư chín tám hai năm tám tám bảy ba bảy", "khoảng cộng tám tư chín tám hai năm tám tám bảy ba bảy", "khoảng không chín tám hai năm tám tám bảy ba bảy"], "id": 904}
+{"loai": "ky_hieu", "tho": "Khoảng 9-78 người.", "dung": ["khoảng chín đến bảy mươi tám người"], "id": 905}
+{"loai": "ky_hieu", "tho": "Khoảng 2016–2017.", "dung": ["khoảng hai nghìn không trăm mười sáu đến hai nghìn không trăm mười bảy", "khoảng hai nghìn mười sáu đến hai nghìn mười bảy", "khoảng hai ngàn không trăm mười sáu đến hai ngàn không trăm mười bảy", "khoảng hai ngàn mười sáu đến hai ngàn mười bảy"], "id": 906}
+{"loai": "ky_hieu", "tho": "Khoảng 17x62.", "dung": ["khoảng mười bảy nhân sáu mươi hai"], "id": 907}
+{"loai": "ky_hieu", "tho": "Khoảng 1/2.", "dung": ["khoảng một nửa", "khoảng một phần hai"], "id": 908}
+{"loai": "ky_hieu", "tho": "Khoảng +84 964 802 174.", "dung": ["khoảng cộng tám mươi tư chín sáu bốn tám không hai một bảy bốn", "khoảng cộng tám tư chín sáu bốn tám không hai một bảy bốn", "khoảng không chín sáu bốn tám không hai một bảy bốn"], "id": 909}
+{"loai": "ky_hieu", "tho": "Khoảng 12-68 người.", "dung": ["khoảng mười hai đến sáu mươi tám người"], "id": 910}
+{"loai": "ky_hieu", "tho": "Khoảng 2010–2011.", "dung": ["khoảng hai nghìn không trăm mười đến hai nghìn không trăm mười một", "khoảng hai nghìn mười đến hai nghìn mười một", "khoảng hai ngàn không trăm mười đến hai ngàn không trăm mười một", "khoảng hai ngàn mười đến hai ngàn mười một"], "id": 911}
+{"loai": "ky_hieu", "tho": "Khoảng 6x88.", "dung": ["khoảng sáu nhân tám mươi tám"], "id": 912}
+{"loai": "ky_hieu", "tho": "Khoảng 1/6.", "dung": ["khoảng một phần sáu"], "id": 913}
+{"loai": "ky_hieu", "tho": "Khoảng +84 962 630 564.", "dung": ["khoảng cộng tám mươi tư chín sáu hai sáu ba không năm sáu bốn", "khoảng cộng tám tư chín sáu hai sáu ba không năm sáu bốn", "khoảng không chín sáu hai sáu ba không năm sáu bốn"], "id": 914}
+{"loai": "ky_hieu", "tho": "Khoảng 19-91 người.", "dung": ["khoảng mười chín đến chín mươi mốt người"], "id": 915}
+{"loai": "ky_hieu", "tho": "Khoảng 1996–1997.", "dung": ["khoảng một nghìn chín trăm chín mươi sáu đến một nghìn chín trăm chín mươi bảy", "khoảng một ngàn chín trăm chín mươi sáu đến một ngàn chín trăm chín mươi bảy"], "id": 916}
+{"loai": "ky_hieu", "tho": "Khoảng 29x59.", "dung": ["khoảng hai mươi chín nhân năm mươi chín"], "id": 917}
+{"loai": "ky_hieu", "tho": "Khoảng 1/3.", "dung": ["khoảng một phần ba"], "id": 918}
+{"loai": "ky_hieu", "tho": "Khoảng +84 991 694 094.", "dung": ["khoảng cộng tám mươi tư chín chín một sáu chín bốn không chín bốn", "khoảng cộng tám tư chín chín một sáu chín bốn không chín bốn", "khoảng không chín chín một sáu chín bốn không chín bốn"], "id": 919}
+{"loai": "ky_hieu", "tho": "Khoảng 5-58 người.", "dung": ["khoảng năm đến năm mươi tám người"], "id": 920}
+{"loai": "ky_hieu", "tho": "Khoảng 2007–2008.", "dung": ["khoảng hai nghìn không trăm linh bảy đến hai nghìn không trăm linh tám", "khoảng hai nghìn không trăm lẻ bảy đến hai nghìn không trăm lẻ tám", "khoảng hai nghìn linh bảy đến hai nghìn linh tám", "khoảng hai nghìn lẻ bảy đến hai nghìn lẻ tám", "khoảng hai ngàn không trăm linh bảy đến hai ngàn không trăm linh tám", "khoảng hai ngàn không trăm lẻ bảy đến hai ngàn không trăm lẻ tám", "khoảng hai ngàn linh bảy đến hai ngàn linh tám", "khoảng hai ngàn lẻ bảy đến hai ngàn lẻ tám"], "id": 921}
+{"loai": "ky_hieu", "tho": "Khoảng 14x94.", "dung": ["khoảng mười bốn nhân chín mươi bốn", "khoảng mười bốn nhân chín mươi tư"], "id": 922}
+{"loai": "ky_hieu", "tho": "Khoảng 1/3.", "dung": ["khoảng một phần ba"], "id": 923}
+{"loai": "ky_hieu", "tho": "Khoảng +84 937 111 047.", "dung": ["khoảng cộng tám mươi tư chín ba bảy một một một không bốn bảy", "khoảng cộng tám tư chín ba bảy một một một không bốn bảy", "khoảng không chín ba bảy một một một không bốn bảy"], "id": 924}
+{"loai": "ky_hieu", "tho": "Khoảng 7-58 người.", "dung": ["khoảng bảy đến năm mươi tám người"], "id": 925}
+{"loai": "ky_hieu", "tho": "Khoảng 2022–2023.", "dung": ["khoảng hai nghìn hai mươi hai đến hai nghìn hai mươi ba", "khoảng hai nghìn không trăm hai mươi hai đến hai nghìn không trăm hai mươi ba", "khoảng hai ngàn hai mươi hai đến hai ngàn hai mươi ba", "khoảng hai ngàn không trăm hai mươi hai đến hai ngàn không trăm hai mươi ba"], "id": 926}
+{"loai": "ky_hieu", "tho": "Khoảng 47x78.", "dung": ["khoảng bốn mươi bảy nhân bảy mươi tám"], "id": 927}
+{"loai": "ky_hieu", "tho": "Khoảng 1/7.", "dung": ["khoảng một phần bảy"], "id": 928}
+{"loai": "ky_hieu", "tho": "Khoảng +84 973 776 939.", "dung": ["khoảng cộng tám mươi tư chín bảy ba bảy bảy sáu chín ba chín", "khoảng cộng tám tư chín bảy ba bảy bảy sáu chín ba chín", "khoảng không chín bảy ba bảy bảy sáu chín ba chín"], "id": 929}
+{"loai": "ky_hieu", "tho": "Khoảng 29-58 người.", "dung": ["khoảng hai mươi chín đến năm mươi tám người"], "id": 930}
+{"loai": "ky_hieu", "tho": "Khoảng 1996–1997.", "dung": ["khoảng một nghìn chín trăm chín mươi sáu đến một nghìn chín trăm chín mươi bảy", "khoảng một ngàn chín trăm chín mươi sáu đến một ngàn chín trăm chín mươi bảy"], "id": 931}
+{"loai": "ky_hieu", "tho": "Khoảng 19x61.", "dung": ["khoảng mười chín nhân sáu mươi mốt"], "id": 932}
+{"loai": "ky_hieu", "tho": "Khoảng 1/6.", "dung": ["khoảng một phần sáu"], "id": 933}
+{"loai": "ky_hieu", "tho": "Khoảng +84 969 384 988.", "dung": ["khoảng cộng tám mươi tư chín sáu chín ba tám bốn chín tám tám", "khoảng cộng tám tư chín sáu chín ba tám bốn chín tám tám", "khoảng không chín sáu chín ba tám bốn chín tám tám"], "id": 934}
+{"loai": "ky_hieu", "tho": "Khoảng 33-60 người.", "dung": ["khoảng ba mươi ba đến sáu mươi người"], "id": 935}
+{"loai": "ky_hieu", "tho": "Khoảng 1997–1998.", "dung": ["khoảng một nghìn chín trăm chín mươi bảy đến một nghìn chín trăm chín mươi tám", "khoảng một ngàn chín trăm chín mươi bảy đến một ngàn chín trăm chín mươi tám"], "id": 936}
+{"loai": "ky_hieu", "tho": "Khoảng 47x82.", "dung": ["khoảng bốn mươi bảy nhân tám mươi hai"], "id": 937}
+{"loai": "ky_hieu", "tho": "Khoảng 1/6.", "dung": ["khoảng một phần sáu"], "id": 938}
+{"loai": "ky_hieu", "tho": "Khoảng +84 958 978 334.", "dung": ["khoảng cộng tám mươi tư chín năm tám chín bảy tám ba ba bốn", "khoảng cộng tám tư chín năm tám chín bảy tám ba ba bốn", "khoảng không chín năm tám chín bảy tám ba ba bốn"], "id": 939}
+{"loai": "ky_hieu", "tho": "Khoảng 11-91 người.", "dung": ["khoảng mười một đến chín mươi mốt người"], "id": 940}
+{"loai": "ky_hieu", "tho": "Khoảng 2013–2014.", "dung": ["khoảng hai nghìn không trăm mười ba đến hai nghìn không trăm mười bốn", "khoảng hai nghìn mười ba đến hai nghìn mười bốn", "khoảng hai ngàn không trăm mười ba đến hai ngàn không trăm mười bốn", "khoảng hai ngàn mười ba đến hai ngàn mười bốn"], "id": 941}
+{"loai": "ky_hieu", "tho": "Khoảng 11x87.", "dung": ["khoảng mười một nhân tám mươi bảy"], "id": 942}
+{"loai": "ky_hieu", "tho": "Khoảng 1/5.", "dung": ["khoảng một phần năm"], "id": 943}
+{"loai": "ky_hieu", "tho": "Khoảng +84 952 173 832.", "dung": ["khoảng cộng tám mươi tư chín năm hai một bảy ba tám ba hai", "khoảng cộng tám tư chín năm hai một bảy ba tám ba hai", "khoảng không chín năm hai một bảy ba tám ba hai"], "id": 944}
+{"loai": "ky_hieu", "tho": "Khoảng 46-79 người.", "dung": ["khoảng bốn mươi sáu đến bảy mươi chín người"], "id": 945}
+{"loai": "ky_hieu", "tho": "Khoảng 2024–2025.", "dung": ["khoảng hai nghìn hai mươi bốn đến hai nghìn hai mươi lăm", "khoảng hai nghìn hai mươi tư đến hai nghìn hai mươi lăm", "khoảng hai nghìn không trăm hai mươi bốn đến hai nghìn không trăm hai mươi lăm", "khoảng hai nghìn không trăm hai mươi tư đến hai nghìn không trăm hai mươi lăm", "khoảng hai ngàn hai mươi bốn đến hai ngàn hai mươi lăm", "khoảng hai ngàn hai mươi tư đến hai ngàn hai mươi lăm", "khoảng hai ngàn không trăm hai mươi bốn đến hai ngàn không trăm hai mươi lăm", "khoảng hai ngàn không trăm hai mươi tư đến hai ngàn không trăm hai mươi lăm"], "id": 946}
+{"loai": "ky_hieu", "tho": "Khoảng 22x66.", "dung": ["khoảng hai mươi hai nhân sáu mươi sáu"], "id": 947}
+{"loai": "ky_hieu", "tho": "Khoảng 1/3.", "dung": ["khoảng một phần ba"], "id": 948}
+{"loai": "ky_hieu", "tho": "Khoảng +84 965 635 298.", "dung": ["khoảng cộng tám mươi tư chín sáu năm sáu ba năm hai chín tám", "khoảng cộng tám tư chín sáu năm sáu ba năm hai chín tám", "khoảng không chín sáu năm sáu ba năm hai chín tám"], "id": 949}
+{"loai": "ky_hieu", "tho": "Khoảng 42-66 người.", "dung": ["khoảng bốn mươi hai đến sáu mươi sáu người"], "id": 950}
+{"loai": "ky_hieu", "tho": "Khoảng 2002–2003.", "dung": ["khoảng hai nghìn không trăm linh hai đến hai nghìn không trăm linh ba", "khoảng hai nghìn không trăm lẻ hai đến hai nghìn không trăm lẻ ba", "khoảng hai nghìn linh hai đến hai nghìn linh ba", "khoảng hai nghìn lẻ hai đến hai nghìn lẻ ba", "khoảng hai ngàn không trăm linh hai đến hai ngàn không trăm linh ba", "khoảng hai ngàn không trăm lẻ hai đến hai ngàn không trăm lẻ ba", "khoảng hai ngàn linh hai đến hai ngàn linh ba", "khoảng hai ngàn lẻ hai đến hai ngàn lẻ ba"], "id": 951}
+{"loai": "ky_hieu", "tho": "Khoảng 30x57.", "dung": ["khoảng ba mươi nhân năm mươi bảy"], "id": 952}
+{"loai": "ky_hieu", "tho": "Khoảng 1/2.", "dung": ["khoảng một nửa", "khoảng một phần hai"], "id": 953}
+{"loai": "ky_hieu", "tho": "Khoảng +84 998 606 971.", "dung": ["khoảng cộng tám mươi tư chín chín tám sáu không sáu chín bảy một", "khoảng cộng tám tư chín chín tám sáu không sáu chín bảy một", "khoảng không chín chín tám sáu không sáu chín bảy một"], "id": 954}
+{"loai": "ky_hieu", "tho": "Khoảng 10-88 người.", "dung": ["khoảng mười đến tám mươi tám người"], "id": 955}
+{"loai": "ky_hieu", "tho": "Khoảng 1990–1991.", "dung": ["khoảng một nghìn chín trăm chín mươi đến một nghìn chín trăm chín mươi mốt", "khoảng một ngàn chín trăm chín mươi đến một ngàn chín trăm chín mươi mốt"], "id": 956}
+{"loai": "ky_hieu", "tho": "Khoảng 9x55.", "dung": ["khoảng chín nhân năm mươi lăm"], "id": 957}
+{"loai": "ky_hieu", "tho": "Khoảng 1/8.", "dung": ["khoảng một phần tám"], "id": 958}
+{"loai": "ky_hieu", "tho": "Khoảng +84 991 828 187.", "dung": ["khoảng cộng tám mươi tư chín chín một tám hai tám một tám bảy", "khoảng cộng tám tư chín chín một tám hai tám một tám bảy", "khoảng không chín chín một tám hai tám một tám bảy"], "id": 959}
+{"loai": "ky_hieu", "tho": "Khoảng 25-67 người.", "dung": ["khoảng hai mươi lăm đến sáu mươi bảy người"], "id": 960}
+{"loai": "ky_hieu", "tho": "Khoảng 2025–2026.", "dung": ["khoảng hai nghìn hai mươi lăm đến hai nghìn hai mươi sáu", "khoảng hai nghìn không trăm hai mươi lăm đến hai nghìn không trăm hai mươi sáu", "khoảng hai ngàn hai mươi lăm đến hai ngàn hai mươi sáu", "khoảng hai ngàn không trăm hai mươi lăm đến hai ngàn không trăm hai mươi sáu"], "id": 961}
+{"loai": "ky_hieu", "tho": "Khoảng 43x70.", "dung": ["khoảng bốn mươi ba nhân bảy mươi"], "id": 962}
+{"loai": "ky_hieu", "tho": "Khoảng 1/4.", "dung": ["khoảng một phần bốn", "khoảng một phần tư"], "id": 963}
+{"loai": "ky_hieu", "tho": "Khoảng +84 900 030 584.", "dung": ["khoảng cộng tám mươi tư chín không không không ba không năm tám bốn", "khoảng cộng tám tư chín không không không ba không năm tám bốn", "khoảng không chín không không không ba không năm tám bốn"], "id": 964}
+{"loai": "ky_hieu", "tho": "Khoảng 46-79 người.", "dung": ["khoảng bốn mươi sáu đến bảy mươi chín người"], "id": 965}
+{"loai": "ky_hieu", "tho": "Khoảng 1997–1998.", "dung": ["khoảng một nghìn chín trăm chín mươi bảy đến một nghìn chín trăm chín mươi tám", "khoảng một ngàn chín trăm chín mươi bảy đến một ngàn chín trăm chín mươi tám"], "id": 966}
+{"loai": "ky_hieu", "tho": "Khoảng 1x99.", "dung": ["khoảng một nhân chín mươi chín"], "id": 967}
+{"loai": "ky_hieu", "tho": "Khoảng 1/6.", "dung": ["khoảng một phần sáu"], "id": 968}
+{"loai": "ky_hieu", "tho": "Khoảng +84 995 253 722.", "dung": ["khoảng cộng tám mươi tư chín chín năm hai năm ba bảy hai hai", "khoảng cộng tám tư chín chín năm hai năm ba bảy hai hai", "khoảng không chín chín năm hai năm ba bảy hai hai"], "id": 969}
+{"loai": "ky_hieu", "tho": "Khoảng 26-99 người.", "dung": ["khoảng hai mươi sáu đến chín mươi chín người"], "id": 970}
+{"loai": "ky_hieu", "tho": "Khoảng 2019–2020.", "dung": ["khoảng hai nghìn không trăm mười chín đến hai nghìn không trăm hai mươi", "khoảng hai nghìn mười chín đến hai nghìn hai mươi", "khoảng hai ngàn không trăm mười chín đến hai ngàn không trăm hai mươi", "khoảng hai ngàn mười chín đến hai ngàn hai mươi"], "id": 971}
+{"loai": "ky_hieu", "tho": "Khoảng 39x53.", "dung": ["khoảng ba mươi chín nhân năm mươi ba"], "id": 972}
+{"loai": "ky_hieu", "tho": "Khoảng 1/4.", "dung": ["khoảng một phần bốn", "khoảng một phần tư"], "id": 973}
+{"loai": "ky_hieu", "tho": "Khoảng +84 903 103 689.", "dung": ["khoảng cộng tám mươi tư chín không ba một không ba sáu tám chín", "khoảng cộng tám tư chín không ba một không ba sáu tám chín", "khoảng không chín không ba một không ba sáu tám chín"], "id": 974}
+{"loai": "ky_hieu", "tho": "Khoảng 35-87 người.", "dung": ["khoảng ba mươi lăm đến tám mươi bảy người"], "id": 975}
+{"loai": "ky_hieu", "tho": "Khoảng 2004–2005.", "dung": ["khoảng hai nghìn không trăm linh bốn đến hai nghìn không trăm linh năm", "khoảng hai nghìn không trăm lẻ bốn đến hai nghìn không trăm lẻ năm", "khoảng hai nghìn linh bốn đến hai nghìn linh năm", "khoảng hai nghìn lẻ bốn đến hai nghìn lẻ năm", "khoảng hai ngàn không trăm linh bốn đến hai ngàn không trăm linh năm", "khoảng hai ngàn không trăm lẻ bốn đến hai ngàn không trăm lẻ năm", "khoảng hai ngàn linh bốn đến hai ngàn linh năm", "khoảng hai ngàn lẻ bốn đến hai ngàn lẻ năm"], "id": 976}
+{"loai": "ky_hieu", "tho": "Khoảng 31x66.", "dung": ["khoảng ba mươi mốt nhân sáu mươi sáu"], "id": 977}
+{"loai": "ky_hieu", "tho": "Khoảng 1/7.", "dung": ["khoảng một phần bảy"], "id": 978}
+{"loai": "ky_hieu", "tho": "Khoảng +84 981 199 426.", "dung": ["khoảng cộng tám mươi tư chín tám một một chín chín bốn hai sáu", "khoảng cộng tám tư chín tám một một chín chín bốn hai sáu", "khoảng không chín tám một một chín chín bốn hai sáu"], "id": 979}
+{"loai": "ky_hieu", "tho": "Khoảng 40-54 người.", "dung": ["khoảng bốn mươi đến năm mươi bốn người", "khoảng bốn mươi đến năm mươi tư người"], "id": 980}
+{"loai": "ky_hieu", "tho": "Khoảng 1995–1996.", "dung": ["khoảng một nghìn chín trăm chín mươi lăm đến một nghìn chín trăm chín mươi sáu", "khoảng một ngàn chín trăm chín mươi lăm đến một ngàn chín trăm chín mươi sáu"], "id": 981}
+{"loai": "ky_hieu", "tho": "Khoảng 13x89.", "dung": ["khoảng mười ba nhân tám mươi chín"], "id": 982}
+{"loai": "ky_hieu", "tho": "Khoảng 1/3.", "dung": ["khoảng một phần ba"], "id": 983}
+{"loai": "ky_hieu", "tho": "Khoảng +84 937 097 332.", "dung": ["khoảng cộng tám mươi tư chín ba bảy không chín bảy ba ba hai", "khoảng cộng tám tư chín ba bảy không chín bảy ba ba hai", "khoảng không chín ba bảy không chín bảy ba ba hai"], "id": 984}
+{"loai": "ky_hieu", "tho": "Khoảng 16-98 người.", "dung": ["khoảng mười sáu đến chín mươi tám người"], "id": 985}
+{"loai": "ky_hieu", "tho": "Khoảng 1992–1993.", "dung": ["khoảng một nghìn chín trăm chín mươi hai đến một nghìn chín trăm chín mươi ba", "khoảng một ngàn chín trăm chín mươi hai đến một ngàn chín trăm chín mươi ba"], "id": 986}
+{"loai": "ky_hieu", "tho": "Khoảng 17x53.", "dung": ["khoảng mười bảy nhân năm mươi ba"], "id": 987}
+{"loai": "ky_hieu", "tho": "Khoảng 1/2.", "dung": ["khoảng một nửa", "khoảng một phần hai"], "id": 988}
+{"loai": "ky_hieu", "tho": "Khoảng +84 987 436 205.", "dung": ["khoảng cộng tám mươi tư chín tám bảy bốn ba sáu hai không năm", "khoảng cộng tám tư chín tám bảy bốn ba sáu hai không năm", "khoảng không chín tám bảy bốn ba sáu hai không năm"], "id": 989}
+{"loai": "ky_hieu", "tho": "Khoảng 41-79 người.", "dung": ["khoảng bốn mươi mốt đến bảy mươi chín người"], "id": 990}
+{"loai": "ky_hieu", "tho": "Khoảng 2009–2010.", "dung": ["khoảng hai nghìn không trăm linh chín đến hai nghìn không trăm mười", "khoảng hai nghìn không trăm lẻ chín đến hai nghìn không trăm mười", "khoảng hai nghìn linh chín đến hai nghìn mười", "khoảng hai nghìn lẻ chín đến hai nghìn mười", "khoảng hai ngàn không trăm linh chín đến hai ngàn không trăm mười", "khoảng hai ngàn không trăm lẻ chín đến hai ngàn không trăm mười", "khoảng hai ngàn linh chín đến hai ngàn mười", "khoảng hai ngàn lẻ chín đến hai ngàn mười"], "id": 991}
+{"loai": "ky_hieu", "tho": "Khoảng 38x91.", "dung": ["khoảng ba mươi tám nhân chín mươi mốt"], "id": 992}
+{"loai": "ky_hieu", "tho": "Khoảng 1/8.", "dung": ["khoảng một phần tám"], "id": 993}
+{"loai": "ky_hieu", "tho": "Khoảng +84 960 986 734.", "dung": ["khoảng cộng tám mươi tư chín sáu không chín tám sáu bảy ba bốn", "khoảng cộng tám tư chín sáu không chín tám sáu bảy ba bốn", "khoảng không chín sáu không chín tám sáu bảy ba bốn"], "id": 994}
+{"loai": "ky_hieu", "tho": "Khoảng 20-85 người.", "dung": ["khoảng hai mươi đến tám mươi lăm người"], "id": 995}
+{"loai": "ky_hieu", "tho": "Khoảng 2025–2026.", "dung": ["khoảng hai nghìn hai mươi lăm đến hai nghìn hai mươi sáu", "khoảng hai nghìn không trăm hai mươi lăm đến hai nghìn không trăm hai mươi sáu", "khoảng hai ngàn hai mươi lăm đến hai ngàn hai mươi sáu", "khoảng hai ngàn không trăm hai mươi lăm đến hai ngàn không trăm hai mươi sáu"], "id": 996}
+{"loai": "ky_hieu", "tho": "Khoảng 12x70.", "dung": ["khoảng mười hai nhân bảy mươi"], "id": 997}
+{"loai": "ky_hieu", "tho": "Khoảng 1/4.", "dung": ["khoảng một phần bốn", "khoảng một phần tư"], "id": 998}
+{"loai": "ky_hieu", "tho": "Khoảng +84 949 642 132.", "dung": ["khoảng cộng tám mươi tư chín bốn chín sáu bốn hai một ba hai", "khoảng cộng tám tư chín bốn chín sáu bốn hai một ba hai", "khoảng không chín bốn chín sáu bốn hai một ba hai"], "id": 999}

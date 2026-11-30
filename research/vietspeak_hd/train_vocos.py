@@ -17,7 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--data", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--steps", type=int, default=60000); ap.add_argument("--batch", type=int, default=16)
 ap.add_argument("--seg", type=int, default=64, help="số khung mỗi đoạn train (64 khung = 0,64 s)")
-ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--save", type=int, default=5000)
+ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--save", type=int, default=1000, help="cứ bao nhiêu bước lưu một bản")
+ap.add_argument("--giu", type=int, default=20, help="chỉ giữ N bản vocos_hd_<bước>.pt mới nhất (+ best, + mỗi 5000 bước) cho đỡ đầy ổ; 0 = giữ hết")
 ap.add_argument("--workers", type=int, default=0 if os.name == "nt" else 4); ap.add_argument("--resume", action="store_true")
 ap.add_argument("--gt-ratio", type=float, default=0.2, help="tỉ lệ dùng mel THẬT thay GTA (giữ khả năng tổng quát)")
 a = ap.parse_args()
@@ -82,7 +83,7 @@ def luu(ten):
 
 
 print(f"{len(TRAIN)} câu train | thiết bị {dev} | val mel L1 ban đầu {kiem_tra():.4f}", flush=True)
-t0 = time.time(); gen.train()
+t0 = time.time(); gen.train(); tb = np.zeros(3); ntb = 0          # trung bình mel, D, G giữa hai lần lưu
 while step < a.steps:
     mel, y = next(dl); mel, y = mel.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
     yh = sinh(mel); n = min(yh.shape[1], y.shape[1]); yh, y = yh[:, :n], y[:, :n]   # iSTFT "same" + hop 240 ra ngắn hơn vài mẫu
@@ -97,15 +98,25 @@ while step < a.steps:
     lm = mell(yh, y)
     lg = lgp / len(l1) + 0.1 * lgr / len(l2) + fml(fmap_r=fr_p, fmap_g=fg_p) / len(fr_p) + 0.1 * fml(fmap_r=fr_r, fmap_g=fg_r) / len(fr_r) + 45 * lm
     og.zero_grad(set_to_none=True); lg.backward(); torch.nn.utils.clip_grad_norm_(gen.parameters(), 1000); og.step(); sg.step()
-    step += 1
+    step += 1; tb += (lm.item(), ld.item(), lg.item()); ntb += 1
     if step % 200 == 0:
         print(f"bước {step} | mel {lm.item():.4f} | D {ld.item():.3f} | G {lg.item():.2f} | {(time.time()-t0)/step:.3f} s/bước", flush=True)
     if step % a.save == 0 or step == a.steps:
-        v = kiem_tra(); luu("vocos_hd.pt"); luu(f"vocos_hd_{step}.pt")
+        v = kiem_tra(); m_, d_, g_ = tb / max(ntb, 1); tb[:] = 0; ntb = 0
+        ten = f"vocos_hd_b{step}_val{v:.4f}_mel{m_:.3f}_D{d_:.2f}_G{g_:.1f}.pt"   # tên kèm thông số -> chọn bản không cần mở log
+        luu("vocos_hd.pt"); luu(ten)
         tot = v < best
         if tot:                                                    # bản có val mel L1 THẤP NHẤT từ trước tới giờ
             best = v; luu("vocos_hd_best.pt")
         torch.save({"gen": gen.state_dict(), "mpd": mpd.state_dict(), "mrd": mrd.state_dict(), "og": og.state_dict(), "od": od.state_dict(),
                     "step": step, "best": best}, os.path.join(a.out, "last.pt"))
-        print(f"  [lưu] bước {step} | val mel L1 {v:.4f}" + ("  ★ TỐT NHẤT -> vocos_hd_best.pt" if tot else f"  (tốt nhất vẫn {best:.4f})"), flush=True)
+        print(f"  [lưu] bước {step} | val mel L1 {v:.4f} | TB mel {m_:.3f} D {d_:.2f} G {g_:.1f} -> {ten}" + ("  ★ TỐT NHẤT -> vocos_hd_best.pt" if tot else f"  (tốt nhất vẫn {best:.4f})"), flush=True)
+        with open(os.path.join(a.out, "bang_val.tsv"), "a", encoding="utf-8") as f:   # bảng val theo bước -> dễ chọn bản tải về
+            f.write(f"{step}\t{v:.4f}\t{m_:.4f}\t{d_:.3f}\t{g_:.2f}\t{'best' if tot else ''}\t{ten}\n")
+        if a.giu > 0:                                              # dọn bản cũ: giữ N bản mới nhất + mốc 5000
+            import glob, re as _re
+            ds = sorted([p for p in glob.glob(os.path.join(a.out, "vocos_hd_b*.pt")) if _re.search(r"_b(\d+)_val", p)],   # bỏ vocos_hd_best.pt
+                        key=lambda p: int(_re.findall(r"_b(\d+)_", p)[0]))
+            for p in ds[:-a.giu]:
+                if int(_re.findall(r"_b(\d+)_", p)[0]) % 5000: os.remove(p)
 print("XONG")

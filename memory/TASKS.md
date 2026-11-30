@@ -9,6 +9,14 @@ updated: 2026-11-30
 > [!info] Đọc khi
 > Cần biết làm gì tiếp. Cập nhật ngay khi xong/bắt đầu một việc. Bối cảnh: [[PROGRESS]].
 
+## SaymeAI-Flash ([[DECISIONS#D-024 — SaymeAI-Flash: nhiều giọng, clone bằng x-vector, không tự hồi quy (2026-11-30)]])
+- [x] Code: config, speaker, khung, models, mel, engine (clone/say/stream/đạo diễn), tools p0–p4, xuat_giong, README, CLAUDE.md
+- [x] P0 tải 91 giọng, P2 chuẩn bị (25.217 câu), P3 thử nhanh, nhịp riêng (nhip.json, D-025), gói zip GPU thuê
+- [ ] P3 đủ trên GPU thuê (người dùng chạy) -> tải flash.pt + mốc -> xuat_giong -> P4 đánh giá
+- [ ] (Tuỳ chọn) đọc nốt sách being_nobody từ nhóm 52; chấm thanh điệu 100 câu khó
+- [ ] Vocos nhiều giọng: tinh chỉnh trên GTA của MelHeadFlash (sau P3); tạm dùng vocos_hd (Ngọc Huyền) hoặc Vocos gốc
+- [ ] API (FastAPI) giống saymeai/api
+
 ## Đang làm — VietSpeak-MOSS v1
 - [x] Chờ MFA xong → kiểm `data/nho_ngot_ngao/mfa_textgrid/` có ~3.202 TextGrid, lưu `mfa_model.zip`
 - [x] `python training/align/mfa_sang_dur.py --tg <mfa_textgrid> --feats <vs_feats>` (chạy trong LearningAI, `.venv-zerotts`)

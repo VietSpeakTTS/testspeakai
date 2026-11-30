@@ -1,7 +1,7 @@
 ---
 title: Quyết định kỹ thuật
 tags: [memory, decisions, adr]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Quyết định (ADR)
@@ -97,3 +97,17 @@ MelHead **có nhánh F0** (`mel_head_f0.pt`, L-031) → phổ mel 100 dải 24 k
 Số đo: CER 4,4%, giống 0,886, độ rộng cao độ 315/320 cent, RTF ~0,35 CPU (~19 triệu tham số). Thay thế LPCNet (16 kHz) và bản LiquidCodec.
 Đọc: `synth_hd.py data\<giọng> --head mel_head_f0.pt --flow data\<giọng>\prosody_st --vocos <vocos>.pt`.
 Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (người dùng gọi loại giọng này là "VietSpeak-HD + flow").
+
+## D-024 — SaymeAI-Flash: nhiều giọng, clone bằng x-vector, không tự hồi quy (2026-11-30)
+- **Bối cảnh:** VietSpeak-HD cần train vài giờ/giọng (G2 + dur riêng, [[DECISIONS#D-021 — MỖI GIỌNG có G2 (cao độ) + G1.dur (độ dài) RIÊNG, lưu kèm giọng (2026-11-30)]]); SaymeAI (codec-LM) clone tốt nhưng chậm hơn và có thể bỏ chữ.
+- **Quyết định:** thư mục riêng `D:/phanmem/claude/SaymeAI-Flash`. G1 VietSpeak đóng băng (chung) + 3 đầu NHIỀU GIỌNG nhận x-vector 192 (VieNeu speaker_encoder.onnx): DurHead (độ dài), F0Flow (cao độ, 4 bước), MelHeadFlash (mel 100 dải, nhánh F0) -> Vocos 24 kHz hop 240.
+  G2 riêng / dur riêng của D-021 được THAY bằng đầu chung có điều kiện giọng; tuỳ chọn tinh chỉnh riêng cho giọng quan trọng.
+- **Dữ liệu:** tải sẵn 91 giọng × 300 câu từ `http://103.68.251.92/downvoice/vieneu/` (người dùng cung cấp, thay cho tự sinh bằng SaymeAI — P1 bị dừng); giữ 8 giọng không train để đánh giá clone. Dữ liệu ở `data/flash/`.
+- **Đạo diễn:** `*từ*` nhấn (độ dài ×1,25 + cao độ), `[ngắt x]`, `[nhanh x]…[/nhanh]`, `speed`, `cao_do`. Stream: mel từng câu, Vocos theo khúc 50 khung ± 24 khung ngữ cảnh.
+- **Đạt khi (P4):** giọng chưa train: giống ≥ 0,75, CER ≤ 6 %, RTF ≤ 0,15 CPU, khúc stream đầu ≤ 150 ms.
+
+## D-025 — SaymeAI-Flash: thói quen nói riêng (nhip.json) đo từ mẫu clone (2026-12-01)
+- x-vector mang âm sắc, ít mang tốc độ/ngắt nghỉ/độ rộng cao độ. Lúc clone đo mẫu thật S và bản model tự đọc ĐOẠN CHUẨN M bằng CÙNG bộ đo
+  (`saymeai_flash/nhip.py`), lưu chênh lệch: dời cao độ (nửa cung, ±5), giãn cao độ (0,7–1,5), tốc độ (0,75–1,3), giãn lặng dấu phẩy (0,5–2), nghỉ giữa câu.
+- Engine chỉnh khi đọc (`theo_nhip=True` mặc định). Giọng đã train không có nhip.json -> giữ như model. Tinh thần [[DECISIONS#D-021 — MỖI GIỌNG có G2 (cao độ) + G1.dur (độ dài) RIÊNG, lưu kèm giọng (2026-11-30)]] nhưng không cần train.
+- P3 train trên GPU thuê: gói `D:/phanmem/claude/saymeai_flash_cloud.zip` (`cloud/dong_goi.py`, `cloud/chay_p3.sh`, README_CLOUD.md); P3 lưu mốc mỗi 5 vòng `flash_eXXX_dur_f0_mel.pt` + `bang_val.tsv`.

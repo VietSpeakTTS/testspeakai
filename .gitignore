@@ -35,3 +35,7 @@ memory/.obsidian/
 
 # Nhật ký chạy
 *.log
+
+# kết quả chạy so_sanh_g2p (sinh lại được) + văn bản sách có bản quyền
+research/so_sanh_g2p/kq_*.json
+research/vietspeak_hd/nghe/being_nobody.txt

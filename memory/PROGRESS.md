@@ -1,7 +1,7 @@
 ---
 title: Tiến độ
 tags: [memory, progress]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Tiến độ
@@ -82,3 +82,15 @@ updated: 2026-11-30
 - 2026-11-30: Người dùng nghe Sơn Tinh: **sontinh_liquid_ngochuyen.wav (LiquidCodec + G2 riêng + ngữ điệu flow LAI có nhấn)** hay nhất — dù CER 11% (cao hơn HD 5,0%, SaymeAI 4,3%). Giả thuyết: ngữ điệu flow (lên xuống rõ) quan trọng với tai hơn độ rõ chữ.
 - 2026-11-30: VietSpeak-HD + nhánh F0 + ngữ điệu flow: Sơn Tinh CER 4,4%, cao độ 315/320 cent, 24 kHz (L-031). Người dùng thích bản có ngữ điệu flow.
 - 2026-11-30: train_giong_hd.sh (một lệnh bước 1–5), flow 4 bước (RTF ~0,2), GTA từ MelHead F0, huongdan.html (L-032).
+- 2026-11-30: SaymeAI say_stream_nhanh(): chờ ~0,5–0,65 s, không ngắt quãng (L-033).
+- 2026-11-30: API SaymeAI (FastAPI) ở D:\phanmem\claude\saymeai\api: /tts (+cache), /tts/stream (byte đầu ~0,6 s), WS /ws/tts, /tts/dao_dien, trang thử http://127.0.0.1:8000/; tests/test_api.py 9/9 ĐẠT.
+- 2026-11-30: API clone giọng SaymeAI: POST /voices/clone (multipart, bắt buộc dong_y), DELETE /voices/{ma} (chỉ giọng API tạo); clone ~35 s CPU (mẫu 30 s); test_api 15/15 ĐẠT.
+
+### 2026-12-01 — SaymeAI-Flash chạy thông + Vocos HD mới
+- Vocos HD (thuê GPU, train lại GTA mới): Sơn Tinh `b16000_val0.4446_mel0.368` CER 4,3 %, giống 0,897 (tốt nhất, hơn bản công nhận 4,4 %/0,886); b5000 4,5 %/0,882; best(b9000) 4,5 %/0,887.
+- SaymeAI-Flash ([[DECISIONS#D-024 — SaymeAI-Flash: nhiều giọng, clone bằng x-vector, không tự hồi quy (2026-11-30)]]): dữ liệu tải 91 giọng × 300 câu (P1 tự sinh bị dừng); P2 24 giọng: 5117/5120 câu dùng được (MFA ~5 phút).
+  Thử nhanh P3 (5 giọng, 3 vòng, RTX 2060): 0,3 phút/vòng/1400 câu, loss giảm đều. Engine: RTF 0,109 CPU, stream khúc đầu 290 ms, clone 1 s; độ giống clone 0,20 (model thử quá nhỏ — chờ bản đủ).
+  Đang chạy `SaymeAI-Flash/chay_dem.sh`: P2 đủ giọng -> P3 40 vòng (~4 giờ) -> xuat_giong -> P4.
+- 2026-12-01 02:40: P2 xong 91 giọng (25.217 câu). Gói train GPU thuê `D:/phanmem/claude/saymeai_flash_cloud.zip` (1,33 GB) — chờ người dùng train P3 trên Vast rồi tải `flash.pt` + mốc e020/e030 về -> xuat_giong + P4.
+- Chấm thanh điệu Sơn Tinh (`research/vietspeak_hd/cham_thanh.py`): SaymeAI 2,0 % / HD b16000 2,3 % / HD công nhận 2,0 % / VietSpeak gốc 2,8 % / VieNeu 1,0 % (391 từ — chênh 1 từ là nhiễu).
+- Đọc sách 79,5k từ bằng HD + flow: dừng ở 51/81 nhóm (3,39 giờ âm thanh, RTF 0,239 ≈ 14 phút/giờ) -> `nghe/being_nobody_vietspeak_hd_tam.wav`.

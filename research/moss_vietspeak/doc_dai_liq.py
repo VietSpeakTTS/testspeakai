@@ -38,9 +38,11 @@ if sys.argv[1] == "sinh":
         return C
     nghi0 = np.array([0.7 if het else 0.45 for _, het in cau]); nghi0[-1] = 0.0
     C = doc(1.0); noi = sum(len(c) for c in C) * KHUNG / SR
+    tu_nhien = muc_tieu <= 0                                             # 0 = đọc tốc độ tự nhiên (không khớp thời lượng)
+    if tu_nhien: muc_tieu = noi + nghi0.sum()
     s = noi / max(muc_tieu - nghi0.sum(), 1e-3)
     print(f"tốc độ 1.0: tiếng nói {noi:.1f}s + nghỉ {nghi0.sum():.1f}s = {noi+nghi0.sum():.1f}s -> cần tốc độ {s:.3f}", flush=True)
-    for lan in range(2):                                                 # chỉnh tốc độ (độ dài gần tuyến tính theo 1/tốc độ)
+    for lan in range(0 if tu_nhien else 2):                              # chỉnh tốc độ (độ dài gần tuyến tính theo 1/tốc độ)
         C = doc(s); noi = sum(len(c) for c in C) * KHUNG / SR
         s *= noi / max(muc_tieu - nghi0.sum(), 1e-3)
         print(f"lần {lan+1}: tiếng nói {noi:.1f}s (tốc độ tiếp theo {s:.3f})", flush=True)

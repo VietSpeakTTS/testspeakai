@@ -1,7 +1,7 @@
 ---
 title: Nhật ký thay đổi
 tags: [memory, changelog]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Changelog
@@ -45,3 +45,8 @@ updated: 2026-11-30
 - `research/zerotts_fast/{profile_zt,quant_zt,quant_nbits,gen_novel,eval_q,par_zt,render_zt}.py` — đo, nén, đánh giá ZeroTTS (L-020).
 - `research/moss_vietspeak/do_am_sac.py` — đo âm sắc bằng x-vector VieNeu (L-019).
 - `test_tts_vi.py`, `read_long.py` — Qwen3-TTS-Vietnamese trên GPU 6 GB.
+
+## 2026-12-01
+- LearningAI `shared/vietspeak/frontend/normalizer/normalizer.py`, `rules_unit.py`: sửa chuẩn hoá ($, đơn vị 1 ký tự, La Mã sau từ gợi ý, "x" = nhân, v.v., 16 viết tắt) — CHƯA commit repo LearningAI. Đồng bộ `saymeai/saymeai/_vsnorm/`.
+- Mới: `research/so_sanh_g2p/` (tao_ca, chay, cham), `tools/khu_xi.py` (khử xì), `research/vietspeak_hd/cham_thanh.py`, `research/vietspeak_hd/doc_sach.py`; `research/moss_vietspeak/doc_dai_liq.py` thêm tốc độ tự nhiên (mục tiêu 0).
+- SaymeAI-Flash: `saymeai_flash/nhip.py` + engine (nhịp riêng), `cloud/` (gói GPU thuê), P3 AMP + luồng + mốc mỗi 5 vòng.

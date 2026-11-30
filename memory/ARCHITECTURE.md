@@ -24,7 +24,7 @@ updated: 2026-11-30
 văn bản → BPE → text_encoder.onnx → [10 vector giọng | <soa>] → vòng lặp mỗi 80 ms:
           local_frame_decode.onnx (16 mã) ⇄ prefix_step.onnx → MOSS decoder → 48 kHz
 ```
-- Clone: `tools/clone_voice.py` — audio 5–30 s → MOSS-Nano encode → `voice_encoder.onnx` → `voice.npz (1,10,768)`.
+- Clone: `tools/clone_voice.py` / SaymeAI `POST /voices/clone` — audio **tối thiểu 3 s** (sau cắt lặng; <8 s cảnh báo; nên 10–30 s; tối đa dùng 30 s = 375 khung) → MOSS-Nano encode → `voice_encoder.onnx` → `voice.npz (1,10,768)`.
   Encoder có trong repo trọng số nhưng KHÔNG được tài liệu hoá ([[DECISIONS#D-003]]).
 - Kiểm chứng encoder: `tools/verify_voice_encoder.py` (7/8 giọng có sẵn nhận đúng).
 - Sơ đồ chi tiết: artifact https://claude.ai/artifact/Upa5ZozpBX2Q7fbenWTwhn

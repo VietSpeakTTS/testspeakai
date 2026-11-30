@@ -1,7 +1,7 @@
 ---
 title: Kinh nghiệm kỹ thuật
 tags: [memory, lessons]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Kinh nghiệm
@@ -174,3 +174,20 @@ Ngọc Huyền (mẫu 30 s, văn bản chuẩn hoá VietSpeak): 19 câu CER 6,3%
 - Flow 10/6/4/2 bước: RTF 0,32/0,23/0,19/0,15; độ rộng cao độ 313/314/317/318 cent; CER dao động ±1,5% giữa các lần sinh (10 bước: 4,4% rồi 6,0%) → mặc định 4 bước.
 - Giải mã Vocos một lần cho cả bài (nối mel, chèn khung lặng log(1e-7)) + tạo Normalizer một lần.
 - `train_giong_hd.sh` (bước 1–5 + nghe thử + đóng gói): Ngọc Huyền 13 phút; GTA ghi từ MelHead F0 + F0 thật (giữ `gta_khong_f0`). val L1 MelHead F0 0,1536.
+
+## L-033 — SaymeAI stream tức thì `say_stream_nhanh()` (2026-11-30)
+ZeroTTS.synthesize_stream + bản sửa còn dùng được khi phát trực tiếp (min_frames, text_temperature 0,1, eoa 3 khung, giữ 0,3 s cuối để sua_duoi).
+- Mẹo: trước mốc min_frames model CHẮC CHẮN chưa kết thúc → phần đầu phát ngay, không cần giữ đuôi: chờ âm thanh đầu 0,66–0,72 s → 0,16–0,33 s.
+- Hụt duy nhất ~0,1 s ở giây 0,6 (vài khung đầu chậm) → `dem_dau=0.35`: chờ 0,49–0,65 s, ngắt quãng 0,00 s; RTF 0,70–0,73.
+- So: say() chờ 33 s (RTF 0,35); say_stream theo đoạn chờ 9,2 s (RTF 0,79).
+- Không đọc lại được khi dừng sớm: Sơn Tinh stream thiếu 5/391 chữ (Ngọc Huyền), 0/391 (Adam); say() 0/391.
+
+## L-034 — Đo cao độ nhanh: yin + thống kê bền thay pyin (2026-12-01)
+- `librosa.pyin` 15 s mẫu: ~25 s khi CPU bận; `librosa.yin` + chỉ khung có tiếng + trung vị/IQR: ~1,4 s, độ rộng cao độ không bị lỗi nhảy quãng tám kéo lệch (0,447 -> 0,205).
+- Bẫy B-016 lặp lại: viết `\t`/`\n` trong heredoc python -> ký tự thật trong file (f-string vỡ). Dùng Edit hoặc "\t".join.
+
+## L-035 — Chuẩn hoá văn bản: VietSpeak 910 -> 1000/1000, espeak-ng 258/1000 (2026-12-01)
+- Bộ thử 1000 ca khó (10 nhóm) `research/so_sanh_g2p/` — chấm bằng TỰ NHẤT QUÁN: âm(văn bản thô) == âm(cách đọc đúng) của CÙNG hệ thống; đáp án có biến thể (nghìn/ngàn, linh/lẻ, tư/bốn, một nửa, phần tư, đô la Mỹ…). Phải nới đáp án trước khi kết luận "sai" (đã chấm oan: phần tư, chữ "o", +84).
+- espeak-ng (Piper): âm/thanh của chữ thường ổn, nhưng số/ngày/giờ/đơn vị/viết tắt rất kém ("15" -> "mười năm", mất "tháng", "13h30" -> "hát"). Ghi âm vị không nhất quán (haːɪ~haːj, myə7j~myəj, xo1ŋ~xoŋ) -> chấm phải gộp biến thể. Dùng Piper BẮT BUỘC chuẩn hoá VietSpeak trước.
+- Lỗi VietSpeak đã sửa (LearningAI normalizer.py, rules_unit.py; chép sang saymeai/_vsnorm): `unit1` định nghĩa nhưng KHÔNG có trong `order` ("39g"->"g"); `money_pre` nuốt dấu chấm cuối câu ("$650." đọc từng số); "X." (Xã) bắt trước số La Mã sau "thế kỷ/chương"; thiếu "x" giữa hai số = "nhân"; thiếu CLB/TW/v.v./CSGT…; thêm "100 g", "2 l" có cách. Hồi quy trên 3.918 câu thật: 8 câu đổi, đều là cải thiện.
+- Bẫy: dải `[A-ZÀ-Ỹ]` CHỨA CẢ CHỮ THƯỜNG có dấu (đ, ă…) -> dùng `.isupper()`.
