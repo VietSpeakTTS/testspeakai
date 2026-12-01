@@ -14,7 +14,7 @@ from model import _frame_pos                                          # noqa: E4
 import audio_core as ac                                               # noqa: E402
 
 
-def doc_lien(q, dur75, he_so=0.7):
+def doc_lien(q, dur75, he_so=None):
     """Từ đọc liền ("đen ta", "an pha"...) — luật chung ở LearningAI vietspeak/frontend/doc_lien.py."""
     from vietspeak.frontend.doc_lien import doc_lien as _dl
     return _dl(q.syllables, q.syl_idx, dur75, he_so).round().long().clamp_min(MIN_FRAMES)
@@ -49,7 +49,7 @@ class VietSpeakHD:
         q = self.vs.front(text); t = self.vs.tokens(q); m = self.vs.m
         h, dur_log, en_p, tc = m.g1(t["ph"], t["tone"], t["pos"], t["bnd"], t["cls"])
         dur75 = ((torch.exp(dur_log[0, 0]) - 1.0) / max(speed, 1e-3)).round().long().clamp_min(MIN_FRAMES)
-        dur75 = doc_lien(q, dur75, getattr(self, "he_so_lien", 0.7))
+        dur75 = doc_lien(q, dur75, getattr(self, "he_so_lien", None))
         dur100 = torch.from_numpy(fx.dur75_to_dur100(dur75.numpy())); n = t["ph"].shape[1]
         i75 = torch.repeat_interleave(torch.arange(n), dur75); _, f0_75, vuv_75 = m.g2(h[:, :, i75], tc[:, :, i75], en_p[:, :, i75])
         if getattr(self, "pros", None) is not None:                     # thay cao độ G2 bằng cao độ flow (cùng thang log Hz)

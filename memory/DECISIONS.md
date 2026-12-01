@@ -129,6 +129,6 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
 
 ## D-029 — Từ đọc liền: rút âm tiết không-cuối của tên nhiều âm tiết (2026-12-01)
 - Người dùng: "Δ phải đọc liền là đen ta, không tách đen, ta". Đo: không có khoảng lặng; âm "đen" giữ đủ độ dài như từ riêng -> nghe rời.
-- Luật chung `LearningAI/shared/vietspeak/frontend/doc_lien.py` (danh sách TU_LIEN: đen ta, an pha, lam đa, ô mê ga, cô sin, vec tơ...), hệ số 0,7 mặc định (1,0 = tắt).
+- Luật chung `LearningAI/shared/vietspeak/frontend/doc_lien.py` (danh sách TU_LIEN: đen ta, an pha, lam đa, ô mê ga, cô sin, vec tơ...), hệ số 0,55 mặc định — người dùng chọn sau khi nghe A/B 0,7 vs 0,55 (1,0 = tắt).
 - Dùng ở VietSpeak-HD (`synth_hd.py`) và SaymeAI-Flash (`engine.mel_cau`). saymeai (ZeroTTS, tự hồi quy) KHÔNG áp được (không có độ dài từng âm).
-- Chờ người dùng nghe chọn hệ số (0,7 / 0,55): `D:/phanmem/claude/delta_*.wav`.
+- Đã chốt 0,55 (2026-12-01).
