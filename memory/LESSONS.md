@@ -226,3 +226,9 @@ ZeroTTS.synthesize_stream + bản sửa còn dùng được khi phát trực ti�
 - Trần ~65% vì lời chuẩn DIỄN GIẢI nghĩa ("số phần tử", "số Stirling loại hai", "phép nghịch đảo tác dụng lên b") — luật không suy ra được. Đừng tối ưu tiếp theo điểm này; nghe thử mới là thước đo.
 - Bẫy: đường dẫn Windows `D:\phanmem\out_v1` trông như lệnh LaTeX; tên file `a_b_c.wav` trông như chỉ số; `$650 ... $` là tiền. Chỉ nhận LaTeX khi đa số lệnh là lệnh BIẾT (`LENH_BIET`), bỏ qua dòng có `X:\`, backtick, đuôi file.
 - Bẫy cũ lộ ra: `_chuan_unicode` SẬP với "³⁺" (int("3+")) — đã sửa thành "mang điện tích ba dương".
+
+## L-040 — Biến "a" kẹp giữa nguyên âm bị nuốt khi đọc ("hai a ích" -> "hai ích") (2026-12-01)
+- Người dùng nghe "ax²" trong "bậc hai ax²" mất chữ "a"; gõ riêng "a ích bình phương" thì đủ. G1 vẫn cho "a" 93 ms (không phải lỗi độ dài) — do 3 nguyên âm liền "ha**i** **a** **í**ch" trôi vào nhau.
+- Thử (Whisper, 2 lần mỗi bản): gốc "2X bình phương"; thêm phẩy trước -> "ách"; "a, ích" -> đủ nhưng ngắt rời; **"a nhân ích" -> "2A nhân ích" cả 2 lần** => chọn.
+- Luật (`rules_formula._doc_bien`): chỉ chữ "a" đứng trước biến bắt đầu bằng nguyên âm mới chèn "nhân" ("un" giữ nguyên).
+- "trừ" Whisper nghe "chữ": giọng Bắc gộp tr/ch, không phải lỗi bộ đọc.

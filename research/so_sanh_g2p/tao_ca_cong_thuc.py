@@ -57,7 +57,8 @@ for _ in range(10):                                       # phan so trong cong t
     them("toan", f"Ta có x = {a}/{b}.", f"ta có ích bằng {so(a)} phần {so(b)}", f"ta có ích bằng {so(a)} trên {so(b)}")
 CO_DINH_TOAN = [
     ("Phương trình bậc hai ax² + bx + c = 0 có nghiệm x = (-b ± √Δ)/2a, với Δ = b² − 4ac.",
-     "phương trình bậc hai a ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê"),
+     "phương trình bậc hai a ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê",
+     "phương trình bậc hai a nhân ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê"),
     ("Định lý Pi-ta-go: a² + b² = c².", "định lý pi ta go a bình phương cộng bê bình phương bằng xê bình phương"),
     ("Diện tích hình tròn S = πr².", "diện tích hình tròn ét bằng pi rờ bình phương"),
     ("Chu vi hình tròn C = 2πR.", "chu vi hình tròn xê bằng hai pi rờ"),

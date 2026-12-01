@@ -123,7 +123,7 @@
 {"loai": "toan", "tho": "Ta có x = 6/7.", "dung": ["ta có ích bằng sáu phần bảy", "ta có ích bằng sáu trên bảy"], "id": 122}
 {"loai": "toan", "tho": "Ta có x = 5/3.", "dung": ["ta có ích bằng năm phần ba", "ta có ích bằng năm trên ba"], "id": 123}
 {"loai": "toan", "tho": "Ta có x = 9/8.", "dung": ["ta có ích bằng chín phần tám", "ta có ích bằng chín trên tám"], "id": 124}
-{"loai": "toan", "tho": "Phương trình bậc hai ax² + bx + c = 0 có nghiệm x = (-b ± √Δ)/2a, với Δ = b² − 4ac.", "dung": ["phương trình bậc hai a ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê"], "id": 125}
+{"loai": "toan", "tho": "Phương trình bậc hai ax² + bx + c = 0 có nghiệm x = (-b ± √Δ)/2a, với Δ = b² − 4ac.", "dung": ["phương trình bậc hai a ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê", "phương trình bậc hai a nhân ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê"], "id": 125}
 {"loai": "toan", "tho": "Định lý Pi-ta-go: a² + b² = c².", "dung": ["định lý pi ta go a bình phương cộng bê bình phương bằng xê bình phương"], "id": 126}
 {"loai": "toan", "tho": "Diện tích hình tròn S = πr².", "dung": ["diện tích hình tròn ét bằng pi rờ bình phương"], "id": 127}
 {"loai": "toan", "tho": "Chu vi hình tròn C = 2πR.", "dung": ["chu vi hình tròn xê bằng hai pi rờ"], "id": 128}
