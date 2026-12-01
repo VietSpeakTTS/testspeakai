@@ -121,3 +121,8 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
 - `LearningAI/shared/vietspeak/frontend/normalizer/rules_formula.py`, gọi đầu `Normalizer._pre` (sau NFC). 3 bước: hoá học -> đơn vị lý -> toán.
 - Chỉ động vào đoạn CHẮC là công thức; nghi ngờ thì để luật cũ xử lý (an toàn hơn đọc sai văn thường). Xem [[LESSONS#L-038 — Đọc công thức toán / lý / hoá: bộ thử tự viết KHÔNG đủ, phải chạy văn bản thật (2026-12-01)]].
 - Kiểm: `research/so_sanh_g2p/cham_cong_thuc.py` (500) + `chay.py vietspeak` / `cham.py` (1000) + so âm vị trên văn thật. Rollback: bỏ dòng `rf.doc_cong_thuc(...)` trong `_pre`.
+
+## D-028 — Công thức nhiều tầng: LaTeX / UnicodeMath đọc theo cây cú pháp (2026-12-01)
+- Chỉ áp cho: khối `$…$` / `\(…\)` / `\[…\]`, hoặc CẢ đầu vào là công thức (không có câu tiếng Việt). Câu thường có công thức ngắn vẫn đi luật dòng D-027.
+- Quy ước theo bộ 500 của người dùng: "A hoa", "vectơ", "chỉ số dưới", "có dấu chuẩn"; hoá: "hát chỉ số hai ô", "hệ số hai của", "mang điện tích ba dương", "nồng độ".
+- Rollback: `doc_khoi_cong_thuc` trả None (bỏ khối try đầu `doc_cong_thuc`). Kiểm: `cham_500_cong_that.py`.

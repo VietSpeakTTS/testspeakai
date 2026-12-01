@@ -219,3 +219,10 @@ ZeroTTS.synthesize_stream + bản sửa còn dùng được khi phát trực ti�
 - Kiểm hồi quy bằng ÂM VỊ (không so chữ): nhiều khác biệt chữ ("D" -> "đê") ra cùng âm vị, không phải lỗi.
 - Quy ước đọc: biến x "ích", y "i", m "em", s "ét"; Δ "đen ta"; (…)/2a "tất cả chia"; 4/3 "bốn phần ba"; H "hát", S "ét", Na "na",
   Ca(OH)2 "ca o hát hai lần", → (hoá) "tạo thành", ⇌ "thuận nghịch", ↑↓ không đọc; m/s² "mét trên giây bình phương", N "niu tơn".
+
+## L-039 — Công thức 2 chiều (LaTeX / UnicodeMath): đọc theo CÂY, lời chuẩn của người viết chỉ khớp ~65% (2026-12-01)
+- Bộ 500 của người dùng (`D:/phanmem/claude/cong/*.json`: latex + formula_text + spoken_vi). Bản cũ (chỉ luật dòng): giống lời chuẩn 26% (LaTeX) / 24% (chữ thường), còn sót ký hiệu.
+- `rules_latex.py` (phân tích cây: phân số, căn bậc n, mũ/chỉ số, ∑∫lim có cận, ma trận, ket/bra, hoá học \mathrm) + `rules_unimath.py` (chữ thường -> LaTeX: `_( )`, `^( )`, ᵢ ⁿ, 𝐫, x̂, root(;), [[a,b];[c,d]], "a/b" gom tử/mẫu): **64,4% / 61,6%** qua đường thật, 0 ký hiệu sót.
+- Trần ~65% vì lời chuẩn DIỄN GIẢI nghĩa ("số phần tử", "số Stirling loại hai", "phép nghịch đảo tác dụng lên b") — luật không suy ra được. Đừng tối ưu tiếp theo điểm này; nghe thử mới là thước đo.
+- Bẫy: đường dẫn Windows `D:\phanmem\out_v1` trông như lệnh LaTeX; tên file `a_b_c.wav` trông như chỉ số; `$650 ... $` là tiền. Chỉ nhận LaTeX khi đa số lệnh là lệnh BIẾT (`LENH_BIET`), bỏ qua dòng có `X:\`, backtick, đuôi file.
+- Bẫy cũ lộ ra: `_chuan_unicode` SẬP với "³⁺" (int("3+")) — đã sửa thành "mang điện tích ba dương".

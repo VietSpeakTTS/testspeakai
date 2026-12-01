@@ -52,3 +52,5 @@ updated: 2026-12-01
 - SaymeAI-Flash: `saymeai_flash/nhip.py` + engine (nhịp riêng), `cloud/` (gói GPU thuê), P3 AMP + luồng + mốc mỗi 5 vòng.
 - LearningAI normalizer: thêm `rules_formula.py` (công thức toán/lý/hoá, D-027), `normalizer.py` gọi nó đầu `_pre`. Đồng bộ `saymeai/saymeai/_vsnorm/`.
 - Mới: `research/so_sanh_g2p/tao_ca_cong_thuc.py`, `ca_cong_thuc.jsonl` (500 ca), `cham_cong_thuc.py`.
+- LearningAI normalizer: mới `rules_latex.py`, `rules_unimath.py` (D-028); `rules_formula.py` định tuyến khối công thức; `normalizer.py` sửa sập "³⁺". Đồng bộ `saymeai/_vsnorm`.
+- Mới: `research/so_sanh_g2p/cham_500_cong.py`, `cham_500_cong_that.py` (chấm bộ 500 của người dùng).
