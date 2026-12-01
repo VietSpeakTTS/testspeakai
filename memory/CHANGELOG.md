@@ -54,3 +54,4 @@ updated: 2026-12-01
 - Mới: `research/so_sanh_g2p/tao_ca_cong_thuc.py`, `ca_cong_thuc.jsonl` (500 ca), `cham_cong_thuc.py`.
 - LearningAI normalizer: mới `rules_latex.py`, `rules_unimath.py` (D-028); `rules_formula.py` định tuyến khối công thức; `normalizer.py` sửa sập "³⁺". Đồng bộ `saymeai/_vsnorm`.
 - Mới: `research/so_sanh_g2p/cham_500_cong.py`, `cham_500_cong_that.py` (chấm bộ 500 của người dùng).
+- `research/vietspeak_hd/train_giong_hd.sh`: thêm bước 5b MelHead-GAN (2000 bước, tự chọn mốc "tỉ lệ chi tiết" 1,05–1,10, mặc định s1000); nghe thử + lệnh đọc dùng head GAN mặc định. QUY_TRINH.md cập nhật.

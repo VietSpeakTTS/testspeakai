@@ -31,12 +31,34 @@ if [ ! -f $D/ckpt_hd/mel_head_f0.pt ]; then
 fi
 buoc "5) $(grep -a 'XONG' $D/hd_5_melhead.log | tail -1)"
 
-# Nghe thử ngay với Vocos GỐC (chưa tinh chỉnh) — kiểm tra cả chuỗi chạy đúng
-$TT $R/vietspeak_hd/synth_hd.py data/$G --head mel_head_f0.pt --flow data/$G/prosody_st \
+# 5b) GAN chống thều thào / kéo lê (D-026, L-036): tinh chỉnh từ mel_head_f0.pt, 2000 bước (~3 phút GPU nhà),
+#     lưu mốc mỗi 500 bước. TỰ CHỌN mốc có "tỉ lệ chi tiết" gần 1,075 nhất (khoảng 1,05–1,10 = nét như thật,
+#     dưới 1,0 = quá gắt). Không có mốc nào trong khoảng thì lấy bước 1000 (mốc đã kiểm chứng với Ngọc Huyền).
+if [ ! -f $D/ckpt_hd/mel_head_f0_gan.pt ]; then
+  $TT -u $R/vietspeak_hd/train_mel_gan.py data/$G --steps 2000 > $D/hd_5b_gan.log 2>&1 || { echo "Bước 5b lỗi — xem $D/hd_5b_gan.log"; exit 1; }
+  CHON=$($TT - "$D/ckpt_hd" <<'PYEOF'
+import pathlib, re, sys
+ms = []
+for f in pathlib.Path(sys.argv[1]).glob("mel_head_f0_gan_s*_l1*_net*.pt"):
+    m = re.search(r"_s(\d+)_l1([\d.]+)_net([\d.]+)\.pt$", f.name)
+    if m: ms.append((int(m.group(1)), float(m.group(3)), f.name))
+tot = [x for x in ms if 1.05 <= x[1] <= 1.10]
+c = min(tot, key=lambda x: (abs(x[1] - 1.075), -x[0])) if tot else next((x for x in ms if x[0] == 1000), max(ms) if ms else None)
+print(c[2] if c else "")
+PYEOF
+)
+  [ -n "$CHON" ] || { echo "Bước 5b không có mốc — xem $D/hd_5b_gan.log"; exit 1; }
+  cp "$D/ckpt_hd/$CHON" "$D/ckpt_hd/mel_head_f0_gan.pt"
+  echo "$CHON" > $D/ckpt_hd/mel_head_f0_gan_chon.txt
+fi
+buoc "5b) GAN: dùng $(cat $D/ckpt_hd/mel_head_f0_gan_chon.txt 2>/dev/null || echo mel_head_f0_gan.pt)"
+
+# Nghe thử ngay với Vocos GỐC (chưa tinh chỉnh) — kiểm tra cả chuỗi chạy đúng (MelHead-GAN, mặc định của synth_hd)
+$TT $R/vietspeak_hd/synth_hd.py data/$G --flow data/$G/prosody_st \
     "Xin chào, đây là giọng đọc VietSpeak HD. Hôm nay trời rất đẹp, chúng ta cùng đọc truyện nhé!" -o $D/ckpt_hd/thu_vocos_goc.wav > $D/hd_thu.log 2>&1
 buoc "nghe thử: $(tail -1 $D/hd_thu.log)"
 
 # 6) Đóng gói cho GPU thuê (tinh chỉnh Vocos) — xem research/vietspeak_hd/README_CLOUD.md
 sh $R/vietspeak_hd/dong_goi.sh $G | tail -1
-echo "XONG bước 1–5. Bước 6: mang gói lên GPU thuê, train Vocos, chép vocos_hd_best.pt vào data/$G/ckpt_hd/ rồi đọc:"
-echo "  .venv-tts\\Scripts\\python research\\vietspeak_hd\\synth_hd.py data\\$G --head mel_head_f0.pt --flow data\\$G\\prosody_st --vocos data\\$G\\ckpt_hd\\vocos_hd_best.pt --file truyen.txt -o ra.wav"
+echo "XONG bước 1–5b (MelHead-GAN). Bước 6: mang gói lên GPU thuê, train Vocos, chép vocos_hd_best.pt vào data/$G/ckpt_hd/ rồi đọc:"
+echo "  .venv-tts\\Scripts\\python research\\vietspeak_hd\\synth_hd.py data\\$G --flow data\\$G\\prosody_st --vocos data\\$G\\ckpt_hd\\vocos_hd_best.pt --file truyen.txt -o ra.wav"

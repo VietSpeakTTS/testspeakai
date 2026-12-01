@@ -96,3 +96,4 @@ updated: 2026-12-01
 - Đọc sách 79,5k từ bằng HD + flow: dừng ở 51/81 nhóm (3,39 giờ âm thanh, RTF 0,239 ≈ 14 phút/giờ) -> `nghe/being_nobody_vietspeak_hd_tam.wav`.
 - Chuẩn hoá đọc công thức (D-027): bộ 500 công thức toán/lý/hoá 500/500, bộ 1000 cũ 1000/1000, văn thật 10.023 câu chỉ đổi 3 câu (đều tốt hơn). Đo hậu xử lý HD bằng công cụ (L-037): giữ tắt.
 - Công thức nhiều tầng (D-028): bộ 500 người dùng giống lời chuẩn 26%→64% (LaTeX), 24%→62% (chữ thường), 0 ký hiệu sót; 1000/1000 + 500/500 giữ nguyên; văn thật 10.023 câu chỉ 3 câu đổi (tốt hơn).
+- Lệnh gộp `train_giong_hd.sh` đã có bước GAN 5b (tự chọn mốc). Thử phần chọn mốc trên Ngọc Huyền: chọn s1000 (net 1,08) — khớp mốc đã kiểm chứng.

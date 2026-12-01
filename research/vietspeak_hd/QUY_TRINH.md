@@ -20,7 +20,7 @@ văn bản → chuẩn hoá + âm vị (VietSpeak) → G1: độ dài từng âm
 
 ## Một lệnh cho bước 1–5
 
-`sh research/vietspeak_hd/train_giong_hd.sh <giọng>` — chạy bước 1–5 (tự bỏ qua bước đã xong, flow chạy song song với trích mel), nghe thử bằng Vocos gốc, rồi đóng gói cho bước 6. Ngọc Huyền: 13 phút khi bước 1–3 đã có. Hướng dẫn dạng trang: `huongdan.html`.
+`sh research/vietspeak_hd/train_giong_hd.sh <giọng>` — chạy bước 1–5 **và 5b (GAN, tự chọn mốc)** (tự bỏ qua bước đã xong, flow chạy song song với trích mel), nghe thử bằng Vocos gốc, rồi đóng gói cho bước 6. Ngọc Huyền: 13 phút khi bước 1–3 đã có. Hướng dẫn dạng trang: `huongdan.html`.
 
 ## Các bước (chạy trong `D:\phanmem\claude\doctiengviet`)
 
@@ -31,7 +31,7 @@ văn bản → chuẩn hoá + âm vị (VietSpeak) → G1: độ dài từng âm
 | 3 | Phổ mel 24 kHz + sóng (khớp khung VietSpeak) | `.venv-tts\Scripts\python research\vietspeak_hd\chuan_bi.py data\<giọng> -n 8` | CPU, khoảng 2 phút | `hd/*.npz` |
 | 4 | ~~MelHead thường để sinh GTA~~ — **đã gộp vào bước 5** (GTA từ MelHead F0 + F0 thật) | `.venv-tts\Scripts\python research\vietspeak_hd\train_mel.py data\<giọng> --bb data\<giọng>\ckpt_lpcnet_gpu.pt` | GPU, khoảng 8 phút | `ckpt_hd/mel_head.pt`, khoá `gta` trong `hd/*.npz` |
 | 5 | **MelHead có nhánh F0** (train bằng F0 thật 70%, G2 30%) | `... train_mel.py data\<giọng> --bb data\<giọng>\ckpt_lpcnet_gpu.pt --f0 --epochs 40` | GPU, khoảng 5 phút | `ckpt_hd/mel_head_f0.pt` |
-| 5b | **GAN chống thều thào / kéo lê** (D-026, L-036) | `.venv-tts/Scripts/python research/vietspeak_hd/train_mel_gan.py data/<giọng> --steps 2000` rồi chép mốc `…_s1000_….pt` thành `mel_head_f0_gan.pt` (dừng khi "tỉ lệ chi tiết" ≈ 1,05–1,10) | GPU nhà, ~3 phút | `ckpt_hd/mel_head_f0_gan.pt` |
+| 5b | **GAN chống thều thào / kéo lê** (D-026, L-036) | `.venv-tts/Scripts/python research/vietspeak_hd/train_mel_gan.py data/<giọng> --steps 2000` — lệnh gộp TỰ chọn mốc có "tỉ lệ chi tiết" gần 1,075 (khoảng 1,05–1,10), không có thì lấy bước 1000; ghi tên mốc vào `mel_head_f0_gan_chon.txt` | GPU nhà, ~3 phút | `ckpt_hd/mel_head_f0_gan.pt` |
 | 6 | **Tinh chỉnh Vocos** trên GPU thuê | `sh research/vietspeak_hd/dong_goi.sh <giọng>` rồi làm theo `README_CLOUD.md` | RTX 5090: khoảng 0,22 s/bước; 10.000–15.000 bước (40–60 phút) đã tốt | `vocos_hd_best.pt` → chép vào `data/<giọng>/ckpt_hd/` |
 | 7 | Đọc | `.venv-tts\Scripts\python research\vietspeak_hd\synth_hd.py data\<giọng> --flow data\<giọng>\prosody_st --vocos data\<giọng>\ckpt_hd\vocos_hd_best.pt --file truyen.txt -o ra.wav` | CPU, RTF khoảng 0,2–0,35 | wav 24 kHz, −20 LUFS; không hậu xử lý (L-037) |
 | 8 | Chấm điểm | `.venv-tts\Scripts\python research\vietspeak_hd\cham_hd.py ra.wav` | CPU | CER, giống giọng, năng lượng trên 8 kHz |

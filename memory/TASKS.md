@@ -1,13 +1,25 @@
 ---
 title: Nhiệm vụ
 tags: [memory, tasks]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Nhiệm vụ
 
 > [!info] Đọc khi
 > Cần biết làm gì tiếp. Cập nhật ngay khi xong/bắt đầu một việc. Bối cảnh: [[PROGRESS]].
+
+## VietSpeak-HD — chốt bản dùng được (2026-12-01)
+- [x] MelHead-GAN mặc định, −20 LUFS, tắt hậu xử lý (D-026, L-037); khử xì; Vocos b16000
+- [x] Chuẩn hoá: số, công thức toán/lý/hoá, LaTeX (D-027, D-028) — HD tự dùng vì đi qua front VietSpeak
+- [x] 1. Đưa bước 5b (GAN) vào `train_giong_hd.sh` (tự chọn mốc tỉ lệ chi tiết ≈1,075) — hiện lệnh gộp chưa có, giọng mới sẽ thiếu GAN
+- [ ] 2. Nghe thử HD đọc công thức + so cùng câu với viXTTS (`vixtts_thu_*.wav`)
+- [ ] 3. Dọn ~28 câu NH lệch căn chỉnh rồi train lại G1/flow/MelHead (vài phút GPU nhà)
+- [ ] 4. Tốc độ: xuất ONNX (MelHead + flow + Vocos), mục tiêu RTF CPU ~0,1; đọc dòng (stream) theo câu
+- [ ] 5. Gói dùng: API/CLI một lệnh đọc file dài (tự chia câu, ghi tên file kèm thời lượng + thời gian gen)
+- [ ] 6. (Tuỳ chọn) Nhánh phonation/năng lượng kiểu ViFastTts để thanh điệu chắc hơn — cần A/B
+- [ ] 7. (Tuỳ chọn, GPU thuê) NSF-HiFiGAN 128 kênh — gói đã sẵn, chỉ làm nếu còn nghe thấy rè/vọng
+- [ ] 8. (Tuỳ chọn) Đọc nốt sách being_nobody từ nhóm 52
 
 ## SaymeAI-Flash ([[DECISIONS#D-024 — SaymeAI-Flash: nhiều giọng, clone bằng x-vector, không tự hồi quy (2026-11-30)]])
 - [x] Code: config, speaker, khung, models, mel, engine (clone/say/stream/đạo diễn), tools p0–p4, xuat_giong, README, CLAUDE.md
