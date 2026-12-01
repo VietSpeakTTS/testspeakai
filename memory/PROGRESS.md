@@ -94,3 +94,4 @@ updated: 2026-12-01
 - 2026-12-01 02:40: P2 xong 91 giọng (25.217 câu). Gói train GPU thuê `D:/phanmem/claude/saymeai_flash_cloud.zip` (1,33 GB) — chờ người dùng train P3 trên Vast rồi tải `flash.pt` + mốc e020/e030 về -> xuat_giong + P4.
 - Chấm thanh điệu Sơn Tinh (`research/vietspeak_hd/cham_thanh.py`): SaymeAI 2,0 % / HD b16000 2,3 % / HD công nhận 2,0 % / VietSpeak gốc 2,8 % / VieNeu 1,0 % (391 từ — chênh 1 từ là nhiễu).
 - Đọc sách 79,5k từ bằng HD + flow: dừng ở 51/81 nhóm (3,39 giờ âm thanh, RTF 0,239 ≈ 14 phút/giờ) -> `nghe/being_nobody_vietspeak_hd_tam.wav`.
+- Chuẩn hoá đọc công thức (D-027): bộ 500 công thức toán/lý/hoá 500/500, bộ 1000 cũ 1000/1000, văn thật 10.023 câu chỉ đổi 3 câu (đều tốt hơn). Đo hậu xử lý HD bằng công cụ (L-037): giữ tắt.

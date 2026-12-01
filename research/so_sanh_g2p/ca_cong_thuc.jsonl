@@ -1,0 +1,500 @@
+{"loai": "toan", "tho": "Giải phương trình 4x + 29 = 16.", "dung": ["giải phương trình bốn ích cộng hai mươi chín bằng mười sáu"], "id": 0}
+{"loai": "toan", "tho": "Giải phương trình 5x + 7 = 11.", "dung": ["giải phương trình năm ích cộng bảy bằng mười một"], "id": 1}
+{"loai": "toan", "tho": "Giải phương trình 3y + 8 = 9.", "dung": ["giải phương trình ba i cộng tám bằng chín"], "id": 2}
+{"loai": "toan", "tho": "Giải phương trình 2x + 27 = 30.", "dung": ["giải phương trình hai ích cộng hai mươi bảy bằng ba mươi"], "id": 3}
+{"loai": "toan", "tho": "Giải phương trình 11y + 22 = 7.", "dung": ["giải phương trình mười một i cộng hai mươi hai bằng bảy"], "id": 4}
+{"loai": "toan", "tho": "Giải phương trình 14z + 6 = 56.", "dung": ["giải phương trình mười bốn dét cộng sáu bằng năm mươi sáu"], "id": 5}
+{"loai": "toan", "tho": "Giải phương trình 11y + 18 = 42.", "dung": ["giải phương trình mười một i cộng mười tám bằng bốn mươi hai"], "id": 6}
+{"loai": "toan", "tho": "Giải phương trình 11z + 18 = 54.", "dung": ["giải phương trình mười một dét cộng mười tám bằng năm mươi tư"], "id": 7}
+{"loai": "toan", "tho": "Giải phương trình 6y + 13 = 59.", "dung": ["giải phương trình sáu i cộng mười ba bằng năm mươi chín"], "id": 8}
+{"loai": "toan", "tho": "Giải phương trình 11x + 19 = 38.", "dung": ["giải phương trình mười một ích cộng mười chín bằng ba mươi tám"], "id": 9}
+{"loai": "toan", "tho": "Giải phương trình 10y + 12 = 36.", "dung": ["giải phương trình mười i cộng mười hai bằng ba mươi sáu"], "id": 10}
+{"loai": "toan", "tho": "Giải phương trình 2y + 24 = 47.", "dung": ["giải phương trình hai i cộng hai mươi tư bằng bốn mươi bảy"], "id": 11}
+{"loai": "toan", "tho": "Giải phương trình 6y + 28 = 12.", "dung": ["giải phương trình sáu i cộng hai mươi tám bằng mười hai"], "id": 12}
+{"loai": "toan", "tho": "Giải phương trình 2y + 13 = 40.", "dung": ["giải phương trình hai i cộng mười ba bằng bốn mươi"], "id": 13}
+{"loai": "toan", "tho": "Giải phương trình 4x + 10 = 32.", "dung": ["giải phương trình bốn ích cộng mười bằng ba mươi hai"], "id": 14}
+{"loai": "toan", "tho": "Giải phương trình 4z + 17 = 25.", "dung": ["giải phương trình bốn dét cộng mười bảy bằng hai mươi lăm"], "id": 15}
+{"loai": "toan", "tho": "Giải phương trình 7y + 22 = 43.", "dung": ["giải phương trình bảy i cộng hai mươi hai bằng bốn mươi ba"], "id": 16}
+{"loai": "toan", "tho": "Giải phương trình 15z + 6 = 14.", "dung": ["giải phương trình mười lăm dét cộng sáu bằng mười bốn"], "id": 17}
+{"loai": "toan", "tho": "Giải phương trình 4y + 29 = 43.", "dung": ["giải phương trình bốn i cộng hai mươi chín bằng bốn mươi ba"], "id": 18}
+{"loai": "toan", "tho": "Giải phương trình 12y + 13 = 56.", "dung": ["giải phương trình mười hai i cộng mười ba bằng năm mươi sáu"], "id": 19}
+{"loai": "toan", "tho": "Giải phương trình 15z + 8 = 57.", "dung": ["giải phương trình mười lăm dét cộng tám bằng năm mươi bảy"], "id": 20}
+{"loai": "toan", "tho": "Giải phương trình 11y + 5 = 35.", "dung": ["giải phương trình mười một i cộng năm bằng ba mươi lăm"], "id": 21}
+{"loai": "toan", "tho": "Giải phương trình 9y + 2 = 15.", "dung": ["giải phương trình chín i cộng hai bằng mười lăm"], "id": 22}
+{"loai": "toan", "tho": "Giải phương trình 3x + 20 = 54.", "dung": ["giải phương trình ba ích cộng hai mươi bằng năm mươi tư"], "id": 23}
+{"loai": "toan", "tho": "Giải phương trình 10z + 25 = 56.", "dung": ["giải phương trình mười dét cộng hai mươi lăm bằng năm mươi sáu"], "id": 24}
+{"loai": "toan", "tho": "Giải phương trình 14z + 26 = 60.", "dung": ["giải phương trình mười bốn dét cộng hai mươi sáu bằng sáu mươi"], "id": 25}
+{"loai": "toan", "tho": "Giải phương trình 11x + 11 = 34.", "dung": ["giải phương trình mười một ích cộng mười một bằng ba mươi tư"], "id": 26}
+{"loai": "toan", "tho": "Giải phương trình 7z + 4 = 21.", "dung": ["giải phương trình bảy dét cộng bốn bằng hai mươi mốt"], "id": 27}
+{"loai": "toan", "tho": "Giải phương trình 9y + 19 = 8.", "dung": ["giải phương trình chín i cộng mười chín bằng tám"], "id": 28}
+{"loai": "toan", "tho": "Giải phương trình 5z + 9 = 34.", "dung": ["giải phương trình năm dét cộng chín bằng ba mươi tư"], "id": 29}
+{"loai": "toan", "tho": "Xét phương trình 9x² + 8x - 23 = 0.", "dung": ["xét phương trình chín ích bình phương cộng tám ích trừ hai mươi ba bằng không"], "id": 30}
+{"loai": "toan", "tho": "Xét phương trình 5x² + 10x − 4 = 0.", "dung": ["xét phương trình năm ích bình phương cộng mười ích trừ bốn bằng không"], "id": 31}
+{"loai": "toan", "tho": "Xét phương trình 5x² + 5x − 16 = 0.", "dung": ["xét phương trình năm ích bình phương cộng năm ích trừ mười sáu bằng không"], "id": 32}
+{"loai": "toan", "tho": "Xét phương trình 5x² + 15x − 24 = 0.", "dung": ["xét phương trình năm ích bình phương cộng mười lăm ích trừ hai mươi tư bằng không"], "id": 33}
+{"loai": "toan", "tho": "Xét phương trình 3x² + 12x - 23 = 0.", "dung": ["xét phương trình ba ích bình phương cộng mười hai ích trừ hai mươi ba bằng không"], "id": 34}
+{"loai": "toan", "tho": "Xét phương trình 9x² + 20x - 16 = 0.", "dung": ["xét phương trình chín ích bình phương cộng hai mươi ích trừ mười sáu bằng không"], "id": 35}
+{"loai": "toan", "tho": "Xét phương trình 4x² + 7x − 8 = 0.", "dung": ["xét phương trình bốn ích bình phương cộng bảy ích trừ tám bằng không"], "id": 36}
+{"loai": "toan", "tho": "Xét phương trình 3x² + 11x - 3 = 0.", "dung": ["xét phương trình ba ích bình phương cộng mười một ích trừ ba bằng không"], "id": 37}
+{"loai": "toan", "tho": "Xét phương trình 6x² + 3x - 15 = 0.", "dung": ["xét phương trình sáu ích bình phương cộng ba ích trừ mười lăm bằng không"], "id": 38}
+{"loai": "toan", "tho": "Xét phương trình 9x² + 3x − 14 = 0.", "dung": ["xét phương trình chín ích bình phương cộng ba ích trừ mười bốn bằng không"], "id": 39}
+{"loai": "toan", "tho": "Xét phương trình 8x² + 9x - 8 = 0.", "dung": ["xét phương trình tám ích bình phương cộng chín ích trừ tám bằng không"], "id": 40}
+{"loai": "toan", "tho": "Xét phương trình 7x² + 9x - 29 = 0.", "dung": ["xét phương trình bảy ích bình phương cộng chín ích trừ hai mươi chín bằng không"], "id": 41}
+{"loai": "toan", "tho": "Xét phương trình 4x² + 13x − 10 = 0.", "dung": ["xét phương trình bốn ích bình phương cộng mười ba ích trừ mười bằng không"], "id": 42}
+{"loai": "toan", "tho": "Xét phương trình 5x² + 13x − 27 = 0.", "dung": ["xét phương trình năm ích bình phương cộng mười ba ích trừ hai mươi bảy bằng không"], "id": 43}
+{"loai": "toan", "tho": "Xét phương trình 6x² + 2x - 17 = 0.", "dung": ["xét phương trình sáu ích bình phương cộng hai ích trừ mười bảy bằng không"], "id": 44}
+{"loai": "toan", "tho": "Xét phương trình 6x² + 13x − 13 = 0.", "dung": ["xét phương trình sáu ích bình phương cộng mười ba ích trừ mười ba bằng không"], "id": 45}
+{"loai": "toan", "tho": "Xét phương trình 6x² + 10x − 16 = 0.", "dung": ["xét phương trình sáu ích bình phương cộng mười ích trừ mười sáu bằng không"], "id": 46}
+{"loai": "toan", "tho": "Xét phương trình 3x² + 8x - 24 = 0.", "dung": ["xét phương trình ba ích bình phương cộng tám ích trừ hai mươi tư bằng không"], "id": 47}
+{"loai": "toan", "tho": "Xét phương trình 3x² + 12x - 18 = 0.", "dung": ["xét phương trình ba ích bình phương cộng mười hai ích trừ mười tám bằng không"], "id": 48}
+{"loai": "toan", "tho": "Xét phương trình 6x² + 17x - 17 = 0.", "dung": ["xét phương trình sáu ích bình phương cộng mười bảy ích trừ mười bảy bằng không"], "id": 49}
+{"loai": "toan", "tho": "Xét phương trình 6x² + 15x - 15 = 0.", "dung": ["xét phương trình sáu ích bình phương cộng mười lăm ích trừ mười lăm bằng không"], "id": 50}
+{"loai": "toan", "tho": "Xét phương trình 9x² + 15x − 23 = 0.", "dung": ["xét phương trình chín ích bình phương cộng mười lăm ích trừ hai mươi ba bằng không"], "id": 51}
+{"loai": "toan", "tho": "Xét phương trình 3x² + 2x − 30 = 0.", "dung": ["xét phương trình ba ích bình phương cộng hai ích trừ ba mươi bằng không"], "id": 52}
+{"loai": "toan", "tho": "Xét phương trình 2x² + 13x - 16 = 0.", "dung": ["xét phương trình hai ích bình phương cộng mười ba ích trừ mười sáu bằng không"], "id": 53}
+{"loai": "toan", "tho": "Xét phương trình 3x² + 18x - 6 = 0.", "dung": ["xét phương trình ba ích bình phương cộng mười tám ích trừ sáu bằng không"], "id": 54}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 9x + 11 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng chín ích cộng mười một là một đường thẳng"], "id": 55}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 11x + 13 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng mười một ích cộng mười ba là một đường thẳng"], "id": 56}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 5x + 12 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng năm ích cộng mười hai là một đường thẳng"], "id": 57}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 4x + 5 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng bốn ích cộng năm là một đường thẳng"], "id": 58}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 3x + 4 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng ba ích cộng bốn là một đường thẳng"], "id": 59}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 3x + 18 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng ba ích cộng mười tám là một đường thẳng"], "id": 60}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 11x + 11 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng mười một ích cộng mười một là một đường thẳng"], "id": 61}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 9x + 20 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng chín ích cộng hai mươi là một đường thẳng"], "id": 62}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 8x + 16 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng tám ích cộng mười sáu là một đường thẳng"], "id": 63}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 9x + 17 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng chín ích cộng mười bảy là một đường thẳng"], "id": 64}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 10x + 7 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng mười ích cộng bảy là một đường thẳng"], "id": 65}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 10x + 10 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng mười ích cộng mười là một đường thẳng"], "id": 66}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 4x + 11 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng bốn ích cộng mười một là một đường thẳng"], "id": 67}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 10x + 12 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng mười ích cộng mười hai là một đường thẳng"], "id": 68}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 7x + 12 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng bảy ích cộng mười hai là một đường thẳng"], "id": 69}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 2x + 2 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng hai ích cộng hai là một đường thẳng"], "id": 70}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 7x + 20 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng bảy ích cộng hai mươi là một đường thẳng"], "id": 71}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 4x + 7 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng bốn ích cộng bảy là một đường thẳng"], "id": 72}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 3x + 6 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng ba ích cộng sáu là một đường thẳng"], "id": 73}
+{"loai": "toan", "tho": "Đồ thị hàm số y = 8x + 5 là một đường thẳng.", "dung": ["đồ thị hàm số i bằng tám ích cộng năm là một đường thẳng"], "id": 74}
+{"loai": "toan", "tho": "Tính đạo hàm của x^5.", "dung": ["tính đạo hàm của ích mũ năm"], "id": 75}
+{"loai": "toan", "tho": "Tính đạo hàm của x^7.", "dung": ["tính đạo hàm của ích mũ bảy"], "id": 76}
+{"loai": "toan", "tho": "Tính đạo hàm của x^8.", "dung": ["tính đạo hàm của ích mũ tám"], "id": 77}
+{"loai": "toan", "tho": "Tính đạo hàm của x^8.", "dung": ["tính đạo hàm của ích mũ tám"], "id": 78}
+{"loai": "toan", "tho": "Tính đạo hàm của x^7.", "dung": ["tính đạo hàm của ích mũ bảy"], "id": 79}
+{"loai": "toan", "tho": "Tính đạo hàm của x^10.", "dung": ["tính đạo hàm của ích mũ mười"], "id": 80}
+{"loai": "toan", "tho": "Tính đạo hàm của x^5.", "dung": ["tính đạo hàm của ích mũ năm"], "id": 81}
+{"loai": "toan", "tho": "Tính đạo hàm của x^6.", "dung": ["tính đạo hàm của ích mũ sáu"], "id": 82}
+{"loai": "toan", "tho": "Tính đạo hàm của x^12.", "dung": ["tính đạo hàm của ích mũ mười hai"], "id": 83}
+{"loai": "toan", "tho": "Tính đạo hàm của x^8.", "dung": ["tính đạo hàm của ích mũ tám"], "id": 84}
+{"loai": "toan", "tho": "Tính đạo hàm của x^6.", "dung": ["tính đạo hàm của ích mũ sáu"], "id": 85}
+{"loai": "toan", "tho": "Tính đạo hàm của x^11.", "dung": ["tính đạo hàm của ích mũ mười một"], "id": 86}
+{"loai": "toan", "tho": "Tính đạo hàm của x^8.", "dung": ["tính đạo hàm của ích mũ tám"], "id": 87}
+{"loai": "toan", "tho": "Tính đạo hàm của x^4.", "dung": ["tính đạo hàm của ích mũ bốn"], "id": 88}
+{"loai": "toan", "tho": "Tính đạo hàm của x^5.", "dung": ["tính đạo hàm của ích mũ năm"], "id": 89}
+{"loai": "toan", "tho": "Điều kiện: x ≥ 6.", "dung": ["điều kiện ích lớn hơn hoặc bằng sáu"], "id": 90}
+{"loai": "toan", "tho": "Điều kiện: y < 13.", "dung": ["điều kiện i nhỏ hơn mười ba"], "id": 91}
+{"loai": "toan", "tho": "Điều kiện: y < 9.", "dung": ["điều kiện i nhỏ hơn chín"], "id": 92}
+{"loai": "toan", "tho": "Điều kiện: b ≠ 18.", "dung": ["điều kiện bê khác mười tám"], "id": 93}
+{"loai": "toan", "tho": "Điều kiện: a ≥ 39.", "dung": ["điều kiện a lớn hơn hoặc bằng ba mươi chín"], "id": 94}
+{"loai": "toan", "tho": "Điều kiện: y ≤ 18.", "dung": ["điều kiện i nhỏ hơn hoặc bằng mười tám"], "id": 95}
+{"loai": "toan", "tho": "Điều kiện: y < 22.", "dung": ["điều kiện i nhỏ hơn hai mươi hai"], "id": 96}
+{"loai": "toan", "tho": "Điều kiện: a ≤ 35.", "dung": ["điều kiện a nhỏ hơn hoặc bằng ba mươi lăm"], "id": 97}
+{"loai": "toan", "tho": "Điều kiện: y ≥ 9.", "dung": ["điều kiện i lớn hơn hoặc bằng chín"], "id": 98}
+{"loai": "toan", "tho": "Điều kiện: b ≤ 15.", "dung": ["điều kiện bê nhỏ hơn hoặc bằng mười lăm"], "id": 99}
+{"loai": "toan", "tho": "Điều kiện: x < 20.", "dung": ["điều kiện ích nhỏ hơn hai mươi"], "id": 100}
+{"loai": "toan", "tho": "Điều kiện: b ≠ 31.", "dung": ["điều kiện bê khác ba mươi mốt"], "id": 101}
+{"loai": "toan", "tho": "Điều kiện: a ≠ 21.", "dung": ["điều kiện a khác hai mươi mốt"], "id": 102}
+{"loai": "toan", "tho": "Điều kiện: b > 40.", "dung": ["điều kiện bê lớn hơn bốn mươi"], "id": 103}
+{"loai": "toan", "tho": "Điều kiện: x ≠ 29.", "dung": ["điều kiện ích khác hai mươi chín"], "id": 104}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -14.", "dung": ["nghiệm của phương trình là ích bằng âm mười bốn", "nghiệm của phương trình là ích bằng trừ mười bốn"], "id": 105}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -13.", "dung": ["nghiệm của phương trình là ích bằng âm mười ba", "nghiệm của phương trình là ích bằng trừ mười ba"], "id": 106}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -13.", "dung": ["nghiệm của phương trình là ích bằng âm mười ba", "nghiệm của phương trình là ích bằng trừ mười ba"], "id": 107}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -15.", "dung": ["nghiệm của phương trình là ích bằng âm mười lăm", "nghiệm của phương trình là ích bằng trừ mười lăm"], "id": 108}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -9.", "dung": ["nghiệm của phương trình là ích bằng âm chín", "nghiệm của phương trình là ích bằng trừ chín"], "id": 109}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -5.", "dung": ["nghiệm của phương trình là ích bằng âm năm", "nghiệm của phương trình là ích bằng trừ năm"], "id": 110}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -2.", "dung": ["nghiệm của phương trình là ích bằng âm hai", "nghiệm của phương trình là ích bằng trừ hai"], "id": 111}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -16.", "dung": ["nghiệm của phương trình là ích bằng âm mười sáu", "nghiệm của phương trình là ích bằng trừ mười sáu"], "id": 112}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -5.", "dung": ["nghiệm của phương trình là ích bằng âm năm", "nghiệm của phương trình là ích bằng trừ năm"], "id": 113}
+{"loai": "toan", "tho": "Nghiệm của phương trình là x = -20.", "dung": ["nghiệm của phương trình là ích bằng âm hai mươi", "nghiệm của phương trình là ích bằng trừ hai mươi"], "id": 114}
+{"loai": "toan", "tho": "Ta có x = 6/4.", "dung": ["ta có ích bằng sáu phần bốn", "ta có ích bằng sáu trên bốn"], "id": 115}
+{"loai": "toan", "tho": "Ta có x = 6/4.", "dung": ["ta có ích bằng sáu phần bốn", "ta có ích bằng sáu trên bốn"], "id": 116}
+{"loai": "toan", "tho": "Ta có x = 9/7.", "dung": ["ta có ích bằng chín phần bảy", "ta có ích bằng chín trên bảy"], "id": 117}
+{"loai": "toan", "tho": "Ta có x = 7/3.", "dung": ["ta có ích bằng bảy phần ba", "ta có ích bằng bảy trên ba"], "id": 118}
+{"loai": "toan", "tho": "Ta có x = 7/9.", "dung": ["ta có ích bằng bảy phần chín", "ta có ích bằng bảy trên chín"], "id": 119}
+{"loai": "toan", "tho": "Ta có x = 3/3.", "dung": ["ta có ích bằng ba phần ba", "ta có ích bằng ba trên ba"], "id": 120}
+{"loai": "toan", "tho": "Ta có x = 4/2.", "dung": ["ta có ích bằng bốn phần hai", "ta có ích bằng bốn trên hai"], "id": 121}
+{"loai": "toan", "tho": "Ta có x = 6/7.", "dung": ["ta có ích bằng sáu phần bảy", "ta có ích bằng sáu trên bảy"], "id": 122}
+{"loai": "toan", "tho": "Ta có x = 5/3.", "dung": ["ta có ích bằng năm phần ba", "ta có ích bằng năm trên ba"], "id": 123}
+{"loai": "toan", "tho": "Ta có x = 9/8.", "dung": ["ta có ích bằng chín phần tám", "ta có ích bằng chín trên tám"], "id": 124}
+{"loai": "toan", "tho": "Phương trình bậc hai ax² + bx + c = 0 có nghiệm x = (-b ± √Δ)/2a, với Δ = b² − 4ac.", "dung": ["phương trình bậc hai a ích bình phương cộng bê ích cộng xê bằng không có nghiệm ích bằng trừ bê cộng trừ căn đen ta tất cả chia hai a với đen ta bằng bê bình phương trừ bốn a xê"], "id": 125}
+{"loai": "toan", "tho": "Định lý Pi-ta-go: a² + b² = c².", "dung": ["định lý pi ta go a bình phương cộng bê bình phương bằng xê bình phương"], "id": 126}
+{"loai": "toan", "tho": "Diện tích hình tròn S = πr².", "dung": ["diện tích hình tròn ét bằng pi rờ bình phương"], "id": 127}
+{"loai": "toan", "tho": "Chu vi hình tròn C = 2πR.", "dung": ["chu vi hình tròn xê bằng hai pi rờ"], "id": 128}
+{"loai": "toan", "tho": "Hằng đẳng thức (a + b)² = a² + 2ab + b².", "dung": ["hằng đẳng thức mở ngoặc a cộng bê đóng ngoặc bình phương bằng a bình phương cộng hai a bê cộng bê bình phương"], "id": 129}
+{"loai": "toan", "tho": "Hằng đẳng thức a² − b² = (a − b)(a + b).", "dung": ["hằng đẳng thức a bình phương trừ bê bình phương bằng mở ngoặc a trừ bê đóng ngoặc mở ngoặc a cộng bê đóng ngoặc"], "id": 130}
+{"loai": "toan", "tho": "Ta có sin²x + cos²x = 1.", "dung": ["ta có sin bình phương ích cộng cốt bình phương ích bằng một"], "id": 131}
+{"loai": "toan", "tho": "Biết sin x = 0,5.", "dung": ["biết sin ích bằng không phẩy năm"], "id": 132}
+{"loai": "toan", "tho": "Giải phương trình cos x = 1.", "dung": ["giải phương trình cốt ích bằng một"], "id": 133}
+{"loai": "toan", "tho": "Tính tan x khi x = 45°.", "dung": ["tính tang ích khi ích bằng bốn mươi lăm độ"], "id": 134}
+{"loai": "toan", "tho": "Ta có log2 8 = 3.", "dung": ["ta có lốc cơ số hai của tám bằng ba"], "id": 135}
+{"loai": "toan", "tho": "Cho hàm số f(x) = 2x + 1.", "dung": ["cho hàm số ép của ích bằng hai ích cộng một"], "id": 136}
+{"loai": "toan", "tho": "Đạo hàm f'(x) = 3x² − 2x.", "dung": ["đạo hàm ép phẩy của ích bằng ba ích bình phương trừ hai ích"], "id": 137}
+{"loai": "toan", "tho": "Ta có |x| = 5.", "dung": ["ta có giá trị tuyệt đối của ích bằng năm"], "id": 138}
+{"loai": "toan", "tho": "Tính 5! = 120.", "dung": ["tính năm giai thừa bằng một trăm hai mươi"], "id": 139}
+{"loai": "toan", "tho": "Theo Vi-ét: x₁ + x₂ = -b/a.", "dung": ["theo vi ét ích một cộng ích hai bằng trừ bê trên a"], "id": 140}
+{"loai": "toan", "tho": "Và x₁.x₂ = c/a.", "dung": ["và ích một nhân ích hai bằng xê trên a"], "id": 141}
+{"loai": "toan", "tho": "Trung bình cộng m = (a + b)/2.", "dung": ["trung bình cộng em bằng a cộng bê tất cả chia hai"], "id": 142}
+{"loai": "toan", "tho": "Ta có α + β = 90°.", "dung": ["ta có an pha cộng bê ta bằng chín mươi độ"], "id": 143}
+{"loai": "toan", "tho": "Biết π ≈ 3,14.", "dung": ["biết pi xấp xỉ ba phẩy mười bốn", "biết pi xấp xỉ ba phẩy một bốn"], "id": 144}
+{"loai": "toan", "tho": "Khi x → 0 thì sin x/x → 1.", "dung": ["khi ích tiến tới không thì sin ích trên ích tiến tới một"], "id": 145}
+{"loai": "toan", "tho": "Thể tích hình cầu V = 4/3πr³.", "dung": ["thể tích hình cầu vê bằng bốn phần ba pi rờ lập phương"], "id": 146}
+{"loai": "toan", "tho": "Cho a ∥ b và c ⊥ a.", "dung": ["cho a song song với bê và xê vuông góc với a"], "id": 147}
+{"loai": "toan", "tho": "Với mọi x ∈ R.", "dung": ["với mọi ích thuộc rờ"], "id": 148}
+{"loai": "toan", "tho": "Ta có √x ≥ 0.", "dung": ["ta có căn ích lớn hơn hoặc bằng không"], "id": 149}
+{"loai": "toan", "tho": "Điều kiện √(x − 1) có nghĩa là x ≥ 1.", "dung": ["điều kiện căn của ích trừ một có nghĩa là ích lớn hơn hoặc bằng một"], "id": 150}
+{"loai": "toan", "tho": "Tính 2^x = 16.", "dung": ["tính hai mũ ích bằng mười sáu"], "id": 151}
+{"loai": "toan", "tho": "Xác suất P(A) = 0,25.", "dung": ["xác suất pê của a bằng không phẩy hai mươi lăm", "xác suất pê của a bằng không phẩy hai năm"], "id": 152}
+{"loai": "toan", "tho": "Ta có y = x³ − 3x.", "dung": ["ta có i bằng ích lập phương trừ ba ích"], "id": 153}
+{"loai": "toan", "tho": "Hệ phương trình 2x + 3y = 7 và x − y = 1.", "dung": ["hệ phương trình hai ích cộng ba i bằng bảy và ích trừ i bằng một"], "id": 154}
+{"loai": "toan", "tho": "Biểu thức A = x² + 2x + 1.", "dung": ["biểu thức a bằng ích bình phương cộng hai ích cộng một"], "id": 155}
+{"loai": "toan", "tho": "Ta có e ≈ 2,718.", "dung": ["ta có e xấp xỉ hai phẩy bảy trăm mười tám", "ta có e xấp xỉ hai phẩy bảy một tám"], "id": 156}
+{"loai": "toan", "tho": "Nếu a > b thì a + c > b + c.", "dung": ["nếu a lớn hơn bê thì a cộng xê lớn hơn bê cộng xê"], "id": 157}
+{"loai": "toan", "tho": "Ta có a ≠ 0.", "dung": ["ta có a khác không"], "id": 158}
+{"loai": "toan", "tho": "Tính 3a + 2b khi a = 1, b = 2.", "dung": ["tính ba a cộng hai bê khi a bằng một bê bằng hai"], "id": 159}
+{"loai": "toan", "tho": "Đường thẳng d: y = -2x + 3.", "dung": ["đường thẳng đê i bằng trừ hai ích cộng ba"], "id": 160}
+{"loai": "toan", "tho": "Cấp số cộng un = u1 + (n − 1)d.", "dung": ["cấp số cộng u en bằng u một cộng mở ngoặc en trừ một đóng ngoặc đê"], "id": 161}
+{"loai": "toan", "tho": "Ta có n! = n(n − 1)!.", "dung": ["ta có en giai thừa bằng en mở ngoặc en trừ một đóng ngoặc giai thừa"], "id": 162}
+{"loai": "toan", "tho": "Chứng minh x² ≥ 0 với mọi x.", "dung": ["chứng minh ích bình phương lớn hơn hoặc bằng không với mọi ích"], "id": 163}
+{"loai": "toan", "tho": "Giải 4x − 8 = 0 được x = 2.", "dung": ["giải bốn ích trừ tám bằng không được ích bằng hai"], "id": 164}
+{"loai": "toan", "tho": "Rút gọn 9b + 9x − b.", "dung": ["rút gọn chín bê cộng chín ích trừ bê"], "id": 165}
+{"loai": "toan", "tho": "Rút gọn 4b + 4a − b.", "dung": ["rút gọn bốn bê cộng bốn a trừ bê"], "id": 166}
+{"loai": "toan", "tho": "Rút gọn 9b + 6a − b.", "dung": ["rút gọn chín bê cộng sáu a trừ bê"], "id": 167}
+{"loai": "toan", "tho": "Rút gọn 4a + 7y − a.", "dung": ["rút gọn bốn a cộng bảy i trừ a"], "id": 168}
+{"loai": "toan", "tho": "Rút gọn 2b + 9a − b.", "dung": ["rút gọn hai bê cộng chín a trừ bê"], "id": 169}
+{"loai": "toan", "tho": "Rút gọn 4y + 6x − y.", "dung": ["rút gọn bốn i cộng sáu ích trừ i"], "id": 170}
+{"loai": "toan", "tho": "Rút gọn 5x + 8b − x.", "dung": ["rút gọn năm ích cộng tám bê trừ ích"], "id": 171}
+{"loai": "toan", "tho": "Rút gọn 4b + 9a − b.", "dung": ["rút gọn bốn bê cộng chín a trừ bê"], "id": 172}
+{"loai": "toan", "tho": "Rút gọn 9x + 2a − x.", "dung": ["rút gọn chín ích cộng hai a trừ ích"], "id": 173}
+{"loai": "toan", "tho": "Rút gọn 8b + 5y − b.", "dung": ["rút gọn tám bê cộng năm i trừ bê"], "id": 174}
+{"loai": "toan", "tho": "Rút gọn 6y + 5a − y.", "dung": ["rút gọn sáu i cộng năm a trừ i"], "id": 175}
+{"loai": "toan", "tho": "Rút gọn 7y + 4b − y.", "dung": ["rút gọn bảy i cộng bốn bê trừ i"], "id": 176}
+{"loai": "toan", "tho": "Rút gọn 3a + 2y − a.", "dung": ["rút gọn ba a cộng hai i trừ a"], "id": 177}
+{"loai": "toan", "tho": "Rút gọn 9y + 3b − y.", "dung": ["rút gọn chín i cộng ba bê trừ i"], "id": 178}
+{"loai": "toan", "tho": "Rút gọn 3b + 6a − b.", "dung": ["rút gọn ba bê cộng sáu a trừ bê"], "id": 179}
+{"loai": "toan", "tho": "Rút gọn 8b + 2x − b.", "dung": ["rút gọn tám bê cộng hai ích trừ bê"], "id": 180}
+{"loai": "toan", "tho": "Rút gọn 6x + 6y − x.", "dung": ["rút gọn sáu ích cộng sáu i trừ ích"], "id": 181}
+{"loai": "toan", "tho": "Rút gọn 2a + 3b − a.", "dung": ["rút gọn hai a cộng ba bê trừ a"], "id": 182}
+{"loai": "toan", "tho": "Rút gọn 5y + 4b − y.", "dung": ["rút gọn năm i cộng bốn bê trừ i"], "id": 183}
+{"loai": "toan", "tho": "Rút gọn 8a + 7b − a.", "dung": ["rút gọn tám a cộng bảy bê trừ a"], "id": 184}
+{"loai": "toan", "tho": "Rút gọn 4a + 4b − a.", "dung": ["rút gọn bốn a cộng bốn bê trừ a"], "id": 185}
+{"loai": "toan", "tho": "Rút gọn 2b + 5a − b.", "dung": ["rút gọn hai bê cộng năm a trừ bê"], "id": 186}
+{"loai": "toan", "tho": "Rút gọn 3y + 8b − y.", "dung": ["rút gọn ba i cộng tám bê trừ i"], "id": 187}
+{"loai": "toan", "tho": "Rút gọn 3y + 2a − y.", "dung": ["rút gọn ba i cộng hai a trừ i"], "id": 188}
+{"loai": "toan", "tho": "Rút gọn 8y + 8x − y.", "dung": ["rút gọn tám i cộng tám ích trừ i"], "id": 189}
+{"loai": "toan", "tho": "Rút gọn 9b + 4y − b.", "dung": ["rút gọn chín bê cộng bốn i trừ bê"], "id": 190}
+{"loai": "toan", "tho": "Rút gọn 3x + 5b − x.", "dung": ["rút gọn ba ích cộng năm bê trừ ích"], "id": 191}
+{"loai": "toan", "tho": "Rút gọn 9y + 3b − y.", "dung": ["rút gọn chín i cộng ba bê trừ i"], "id": 192}
+{"loai": "toan", "tho": "Rút gọn 7b + 6x − b.", "dung": ["rút gọn bảy bê cộng sáu ích trừ bê"], "id": 193}
+{"loai": "toan", "tho": "Rút gọn 5a + 9x − a.", "dung": ["rút gọn năm a cộng chín ích trừ a"], "id": 194}
+{"loai": "toan", "tho": "Rút gọn 9b + 7x − b.", "dung": ["rút gọn chín bê cộng bảy ích trừ bê"], "id": 195}
+{"loai": "toan", "tho": "Rút gọn 9x + 6a − x.", "dung": ["rút gọn chín ích cộng sáu a trừ ích"], "id": 196}
+{"loai": "toan", "tho": "Rút gọn 9a + 3y − a.", "dung": ["rút gọn chín a cộng ba i trừ a"], "id": 197}
+{"loai": "toan", "tho": "Rút gọn 7a + 3x − a.", "dung": ["rút gọn bảy a cộng ba ích trừ a"], "id": 198}
+{"loai": "toan", "tho": "Rút gọn 2x + 4y − x.", "dung": ["rút gọn hai ích cộng bốn i trừ ích"], "id": 199}
+{"loai": "ly", "tho": "Ta tính được Q = 490 J/kg.K.", "dung": ["ta tính được quy bằng bốn trăm chín mươi jun trên ki lô gam ken vin"], "id": 200}
+{"loai": "ly", "tho": "Ta tính được R = 83,8 m³/s.", "dung": ["ta tính được rờ bằng tám mươi ba phẩy tám mét khối trên giây"], "id": 201}
+{"loai": "ly", "tho": "Ta tính được v = 63,6 T.", "dung": ["ta tính được vê bằng sáu mươi ba phẩy sáu tét la"], "id": 202}
+{"loai": "ly", "tho": "Ta tính được k = 94,8 kWh.", "dung": ["ta tính được ca bằng chín mươi tư phẩy tám ki lô oát giờ"], "id": 203}
+{"loai": "ly", "tho": "Ta tính được k = 79,7 V.", "dung": ["ta tính được ca bằng bảy mươi chín phẩy bảy vôn"], "id": 204}
+{"loai": "ly", "tho": "Ta tính được Q = 84,7 m/s.", "dung": ["ta tính được quy bằng tám mươi tư phẩy bảy mét trên giây"], "id": 205}
+{"loai": "ly", "tho": "Ta tính được P = 73,8 m/s².", "dung": ["ta tính được pê bằng bảy mươi ba phẩy tám mét trên giây bình phương"], "id": 206}
+{"loai": "ly", "tho": "Ta tính được a = 321 N.", "dung": ["ta tính được a bằng ba trăm hai mươi mốt niu tơn"], "id": 207}
+{"loai": "ly", "tho": "Ta tính được p = 88,2 V.", "dung": ["ta tính được pê bằng tám mươi tám phẩy hai vôn"], "id": 208}
+{"loai": "ly", "tho": "Ta tính được p = 61,7 kWh.", "dung": ["ta tính được pê bằng sáu mươi mốt phẩy bảy ki lô oát giờ"], "id": 209}
+{"loai": "ly", "tho": "Ta tính được Q = 86,7 kW.", "dung": ["ta tính được quy bằng tám mươi sáu phẩy bảy ki lô oát"], "id": 210}
+{"loai": "ly", "tho": "Ta tính được q = 322 C.", "dung": ["ta tính được quy bằng ba trăm hai mươi hai cu lông"], "id": 211}
+{"loai": "ly", "tho": "Ta tính được f = 61,6 T.", "dung": ["ta tính được ép bằng sáu mươi mốt phẩy sáu tét la"], "id": 212}
+{"loai": "ly", "tho": "Ta tính được B = 97 N/m.", "dung": ["ta tính được bê bằng chín mươi bảy niu tơn trên mét"], "id": 213}
+{"loai": "ly", "tho": "Ta tính được a = 86 N.m.", "dung": ["ta tính được a bằng tám mươi sáu niu tơn mét"], "id": 214}
+{"loai": "ly", "tho": "Ta tính được W = 8,6 N/kg.", "dung": ["ta tính được vê kép bằng tám phẩy sáu niu tơn trên ki lô gam"], "id": 215}
+{"loai": "ly", "tho": "Ta tính được f = 53 kΩ.", "dung": ["ta tính được ép bằng năm mươi ba ki lô ôm"], "id": 216}
+{"loai": "ly", "tho": "Ta tính được k = 324 m/s.", "dung": ["ta tính được ca bằng ba trăm hai mươi tư mét trên giây"], "id": 217}
+{"loai": "ly", "tho": "Ta tính được p = 206 N.", "dung": ["ta tính được pê bằng hai trăm linh sáu niu tơn"], "id": 218}
+{"loai": "ly", "tho": "Ta tính được W = 365 J/kg.K.", "dung": ["ta tính được vê kép bằng ba trăm sáu mươi lăm jun trên ki lô gam ken vin"], "id": 219}
+{"loai": "ly", "tho": "Ta tính được q = 42,2 mA.", "dung": ["ta tính được quy bằng bốn mươi hai phẩy hai mi li am pe"], "id": 220}
+{"loai": "ly", "tho": "Ta tính được B = 452 Hz.", "dung": ["ta tính được bê bằng bốn trăm năm mươi hai héc"], "id": 221}
+{"loai": "ly", "tho": "Ta tính được Q = 199 km/h.", "dung": ["ta tính được quy bằng một trăm chín mươi chín ki lô mét trên giờ"], "id": 222}
+{"loai": "ly", "tho": "Ta tính được B = 133 W.", "dung": ["ta tính được bê bằng một trăm ba mươi ba oát"], "id": 223}
+{"loai": "ly", "tho": "Ta tính được v = 220 J.", "dung": ["ta tính được vê bằng hai trăm hai mươi jun"], "id": 224}
+{"loai": "ly", "tho": "Ta tính được I = 264 km/h.", "dung": ["ta tính được i bằng hai trăm sáu mươi tư ki lô mét trên giờ"], "id": 225}
+{"loai": "ly", "tho": "Ta tính được p = 5,7 kJ.", "dung": ["ta tính được pê bằng năm phẩy bảy ki lô jun"], "id": 226}
+{"loai": "ly", "tho": "Ta tính được k = 86,6 N/kg.", "dung": ["ta tính được ca bằng tám mươi sáu phẩy sáu niu tơn trên ki lô gam"], "id": 227}
+{"loai": "ly", "tho": "Ta tính được k = 365 km/h.", "dung": ["ta tính được ca bằng ba trăm sáu mươi lăm ki lô mét trên giờ"], "id": 228}
+{"loai": "ly", "tho": "Ta tính được U = 95 Pa.", "dung": ["ta tính được u bằng chín mươi lăm pát xcan"], "id": 229}
+{"loai": "ly", "tho": "Ta tính được a = 413 N/m.", "dung": ["ta tính được a bằng bốn trăm mười ba niu tơn trên mét"], "id": 230}
+{"loai": "ly", "tho": "Ta tính được B = 312 mA.", "dung": ["ta tính được bê bằng ba trăm mười hai mi li am pe"], "id": 231}
+{"loai": "ly", "tho": "Ta tính được a = 59,4 N/m.", "dung": ["ta tính được a bằng năm mươi chín phẩy bốn niu tơn trên mét"], "id": 232}
+{"loai": "ly", "tho": "Ta tính được k = 198 km/h.", "dung": ["ta tính được ca bằng một trăm chín mươi tám ki lô mét trên giờ"], "id": 233}
+{"loai": "ly", "tho": "Ta tính được A = 6,2 mA.", "dung": ["ta tính được a bằng sáu phẩy hai mi li am pe"], "id": 234}
+{"loai": "ly", "tho": "Ta tính được A = 109 W.", "dung": ["ta tính được a bằng một trăm linh chín oát"], "id": 235}
+{"loai": "ly", "tho": "Ta tính được p = 54,1 km/h.", "dung": ["ta tính được pê bằng năm mươi tư phẩy một ki lô mét trên giờ"], "id": 236}
+{"loai": "ly", "tho": "Ta tính được U = 17,1 N.", "dung": ["ta tính được u bằng mười bảy phẩy một niu tơn"], "id": 237}
+{"loai": "ly", "tho": "Ta tính được Q = 18 kW.", "dung": ["ta tính được quy bằng mười tám ki lô oát"], "id": 238}
+{"loai": "ly", "tho": "Ta tính được F = 443 kΩ.", "dung": ["ta tính được ép bằng bốn trăm bốn mươi ba ki lô ôm"], "id": 239}
+{"loai": "ly", "tho": "Ta tính được F = 206 T.", "dung": ["ta tính được ép bằng hai trăm linh sáu tét la"], "id": 240}
+{"loai": "ly", "tho": "Ta tính được F = 7,8 W.", "dung": ["ta tính được ép bằng bảy phẩy tám oát"], "id": 241}
+{"loai": "ly", "tho": "Ta tính được I = 19,4 N.m.", "dung": ["ta tính được i bằng mười chín phẩy bốn niu tơn mét"], "id": 242}
+{"loai": "ly", "tho": "Ta tính được R = 370 Hz.", "dung": ["ta tính được rờ bằng ba trăm bảy mươi héc"], "id": 243}
+{"loai": "ly", "tho": "Ta tính được F = 244 N/m.", "dung": ["ta tính được ép bằng hai trăm bốn mươi tư niu tơn trên mét"], "id": 244}
+{"loai": "ly", "tho": "Ta tính được U = 283 Ω.", "dung": ["ta tính được u bằng hai trăm tám mươi ba ôm"], "id": 245}
+{"loai": "ly", "tho": "Ta tính được I = 59 Ω.", "dung": ["ta tính được i bằng năm mươi chín ôm"], "id": 246}
+{"loai": "ly", "tho": "Ta tính được A = 409 V.", "dung": ["ta tính được a bằng bốn trăm linh chín vôn"], "id": 247}
+{"loai": "ly", "tho": "Ta tính được a = 40,7 Ω.", "dung": ["ta tính được a bằng bốn mươi phẩy bảy ôm"], "id": 248}
+{"loai": "ly", "tho": "Ta tính được U = 71 m³/s.", "dung": ["ta tính được u bằng bảy mươi mốt mét khối trên giây"], "id": 249}
+{"loai": "ly", "tho": "Ta tính được a = 459 m/s.", "dung": ["ta tính được a bằng bốn trăm năm mươi chín mét trên giây"], "id": 250}
+{"loai": "ly", "tho": "Ta tính được v = 365 kWh.", "dung": ["ta tính được vê bằng ba trăm sáu mươi lăm ki lô oát giờ"], "id": 251}
+{"loai": "ly", "tho": "Ta tính được p = 227 C.", "dung": ["ta tính được pê bằng hai trăm hai mươi bảy cu lông"], "id": 252}
+{"loai": "ly", "tho": "Ta tính được R = 63,1 Pa.", "dung": ["ta tính được rờ bằng sáu mươi ba phẩy một pát xcan"], "id": 253}
+{"loai": "ly", "tho": "Ta tính được U = 25 N.m.", "dung": ["ta tính được u bằng hai mươi lăm niu tơn mét"], "id": 254}
+{"loai": "ly", "tho": "Ta tính được p = 73,2 V.", "dung": ["ta tính được pê bằng bảy mươi ba phẩy hai vôn"], "id": 255}
+{"loai": "ly", "tho": "Ta tính được U = 6,9 m/s².", "dung": ["ta tính được u bằng sáu phẩy chín mét trên giây bình phương"], "id": 256}
+{"loai": "ly", "tho": "Ta tính được U = 77,6 N/kg.", "dung": ["ta tính được u bằng bảy mươi bảy phẩy sáu niu tơn trên ki lô gam"], "id": 257}
+{"loai": "ly", "tho": "Ta tính được R = 35 J/kg.K.", "dung": ["ta tính được rờ bằng ba mươi lăm jun trên ki lô gam ken vin"], "id": 258}
+{"loai": "ly", "tho": "Ta tính được P = 16,2 kW.", "dung": ["ta tính được pê bằng mười sáu phẩy hai ki lô oát"], "id": 259}
+{"loai": "ly", "tho": "Ta tính được R = 79,8 kΩ.", "dung": ["ta tính được rờ bằng bảy mươi chín phẩy tám ki lô ôm"], "id": 260}
+{"loai": "ly", "tho": "Ta tính được k = 14,9 m/s².", "dung": ["ta tính được ca bằng mười bốn phẩy chín mét trên giây bình phương"], "id": 261}
+{"loai": "ly", "tho": "Ta tính được Q = 394 W.", "dung": ["ta tính được quy bằng ba trăm chín mươi tư oát"], "id": 262}
+{"loai": "ly", "tho": "Ta tính được F = 143 N/kg.", "dung": ["ta tính được ép bằng một trăm bốn mươi ba niu tơn trên ki lô gam"], "id": 263}
+{"loai": "ly", "tho": "Ta tính được R = 23 mA.", "dung": ["ta tính được rờ bằng hai mươi ba mi li am pe"], "id": 264}
+{"loai": "ly", "tho": "Ta tính được v = 38,3 V.", "dung": ["ta tính được vê bằng ba mươi tám phẩy ba vôn"], "id": 265}
+{"loai": "ly", "tho": "Ta tính được a = 26 J/kg.K.", "dung": ["ta tính được a bằng hai mươi sáu jun trên ki lô gam ken vin"], "id": 266}
+{"loai": "ly", "tho": "Ta tính được k = 326 J/kg.K.", "dung": ["ta tính được ca bằng ba trăm hai mươi sáu jun trên ki lô gam ken vin"], "id": 267}
+{"loai": "ly", "tho": "Ta tính được k = 96,6 V.", "dung": ["ta tính được ca bằng chín mươi sáu phẩy sáu vôn"], "id": 268}
+{"loai": "ly", "tho": "Ta tính được F = 51,4 V.", "dung": ["ta tính được ép bằng năm mươi mốt phẩy bốn vôn"], "id": 269}
+{"loai": "ly", "tho": "Ta tính được P = 286 A.", "dung": ["ta tính được pê bằng hai trăm tám mươi sáu am pe"], "id": 270}
+{"loai": "ly", "tho": "Ta tính được q = 111 kΩ.", "dung": ["ta tính được quy bằng một trăm mười một ki lô ôm"], "id": 271}
+{"loai": "ly", "tho": "Ta tính được R = 84 V.", "dung": ["ta tính được rờ bằng tám mươi tư vôn"], "id": 272}
+{"loai": "ly", "tho": "Ta tính được B = 87,4 N/m.", "dung": ["ta tính được bê bằng tám mươi bảy phẩy bốn niu tơn trên mét"], "id": 273}
+{"loai": "ly", "tho": "Ta tính được U = 9,6 kg/m³.", "dung": ["ta tính được u bằng chín phẩy sáu ki lô gam trên mét khối"], "id": 274}
+{"loai": "ly", "tho": "Ta tính được v = 32,1 N/kg.", "dung": ["ta tính được vê bằng ba mươi hai phẩy một niu tơn trên ki lô gam"], "id": 275}
+{"loai": "ly", "tho": "Ta tính được W = 269 kg/m³.", "dung": ["ta tính được vê kép bằng hai trăm sáu mươi chín ki lô gam trên mét khối"], "id": 276}
+{"loai": "ly", "tho": "Ta tính được v = 95,7 N.m.", "dung": ["ta tính được vê bằng chín mươi lăm phẩy bảy niu tơn mét"], "id": 277}
+{"loai": "ly", "tho": "Ta tính được P = 81 mA.", "dung": ["ta tính được pê bằng tám mươi mốt mi li am pe"], "id": 278}
+{"loai": "ly", "tho": "Ta tính được a = 485 N/m.", "dung": ["ta tính được a bằng bốn trăm tám mươi lăm niu tơn trên mét"], "id": 279}
+{"loai": "ly", "tho": "Lực tác dụng lên vật được tính theo công thức F = m.a. Với m = 2 kg và a = 3 m/s² thì F = 6 N.", "dung": ["lực tác dụng lên vật được tính theo công thức ép bằng em nhân a với em bằng hai ki lô gam và a bằng ba mét trên giây bình phương thì ép bằng sáu niu tơn"], "id": 280}
+{"loai": "ly", "tho": "Vận tốc v = s/t.", "dung": ["vận tốc vê bằng ét trên tê"], "id": 281}
+{"loai": "ly", "tho": "Công suất P = A/t.", "dung": ["công suất pê bằng a trên tê"], "id": 282}
+{"loai": "ly", "tho": "Định luật Ôm: I = U/R.", "dung": ["định luật ôm i bằng u trên rờ"], "id": 283}
+{"loai": "ly", "tho": "Công suất điện P = U.I.", "dung": ["công suất điện pê bằng u nhân i"], "id": 284}
+{"loai": "ly", "tho": "Thế năng W = mgh.", "dung": ["thế năng vê kép bằng em giê hát"], "id": 285}
+{"loai": "ly", "tho": "Động lượng p = mv.", "dung": ["động lượng pê bằng em vê"], "id": 286}
+{"loai": "ly", "tho": "Năng lượng E = mc².", "dung": ["năng lượng e bằng em xê bình phương"], "id": 287}
+{"loai": "ly", "tho": "Nhiệt lượng Q = I²Rt.", "dung": ["nhiệt lượng quy bằng i bình phương rờ tê"], "id": 288}
+{"loai": "ly", "tho": "Chuyển động đều: v = v0 + at.", "dung": ["chuyển động đều vê bằng vê không cộng a tê"], "id": 289}
+{"loai": "ly", "tho": "Quãng đường s = v0t + at²/2.", "dung": ["quãng đường ét bằng vê không tê cộng a tê bình phương trên hai"], "id": 290}
+{"loai": "ly", "tho": "Gia tốc trọng trường g = 9,8 m/s².", "dung": ["gia tốc trọng trường giê bằng chín phẩy tám mét trên giây bình phương"], "id": 291}
+{"loai": "ly", "tho": "Chu kì con lắc T = 2π√(l/g).", "dung": ["chu kì con lắc tê bằng hai pi căn của lờ trên giê"], "id": 292}
+{"loai": "ly", "tho": "Bước sóng λ = v/f.", "dung": ["bước sóng lam đa bằng vê trên ép"], "id": 293}
+{"loai": "ly", "tho": "Chiết suất n = c/v.", "dung": ["chiết suất en bằng xê trên vê"], "id": 294}
+{"loai": "ly", "tho": "Khối lượng riêng D = m/V.", "dung": ["khối lượng riêng đê bằng em trên vê"], "id": 295}
+{"loai": "ly", "tho": "Áp suất p = F/S.", "dung": ["áp suất pê bằng ép trên ét"], "id": 296}
+{"loai": "ly", "tho": "Nhiệt lượng Q = mcΔt.", "dung": ["nhiệt lượng quy bằng em xê đen ta tê"], "id": 297}
+{"loai": "ly", "tho": "Lực kéo bằng 6 N.", "dung": ["lực kéo bằng sáu niu tơn"], "id": 298}
+{"loai": "ly", "tho": "Vật nặng 5 kg chuyển động với gia tốc 2 m/s².", "dung": ["vật nặng năm ki lô gam chuyển động với gia tốc hai mét trên giây bình phương"], "id": 299}
+{"loai": "ly", "tho": "Điện trở R = 10 Ω.", "dung": ["điện trở rờ bằng mười ôm"], "id": 300}
+{"loai": "ly", "tho": "Hiệu điện thế giữa hai đầu là 12 V.", "dung": ["hiệu điện thế giữa hai đầu là mười hai vôn"], "id": 301}
+{"loai": "ly", "tho": "Dòng điện có cường độ 0,5 A.", "dung": ["dòng điện có cường độ không phẩy năm am pe"], "id": 302}
+{"loai": "ly", "tho": "Áp suất khí quyển khoảng 101325 Pa.", "dung": ["áp suất khí quyển khoảng một trăm linh một nghìn ba trăm hai mươi lăm pát xcan", "áp suất khí quyển khoảng một trăm lẻ một nghìn ba trăm hai mươi lăm pát xcan", "áp suất khí quyển khoảng một trăm linh một ngàn ba trăm hai mươi lăm pát xcan"], "id": 303}
+{"loai": "ly", "tho": "Nhiệt dung riêng của nước là 4200 J/kg.K.", "dung": ["nhiệt dung riêng của nước là bốn nghìn hai trăm jun trên ki lô gam ken vin", "nhiệt dung riêng của nước là bốn ngàn hai trăm jun trên ki lô gam ken vin"], "id": 304}
+{"loai": "ly", "tho": "Khối lượng riêng của nước là 1000 kg/m³.", "dung": ["khối lượng riêng của nước là một nghìn ki lô gam trên mét khối", "khối lượng riêng của nước là một ngàn ki lô gam trên mét khối"], "id": 305}
+{"loai": "ly", "tho": "Ô tô chạy với vận tốc 72 km/h.", "dung": ["ô tô chạy với vận tốc bảy mươi hai ki lô mét trên giờ"], "id": 306}
+{"loai": "ly", "tho": "Tần số dòng điện là 50 Hz.", "dung": ["tần số dòng điện là năm mươi héc"], "id": 307}
+{"loai": "ly", "tho": "Bóng đèn có công suất 100 W.", "dung": ["bóng đèn có công suất một trăm oát"], "id": 308}
+{"loai": "ly", "tho": "Cảm ứng từ B = 0,2 T.", "dung": ["cảm ứng từ bê bằng không phẩy hai tét la"], "id": 309}
+{"loai": "ly", "tho": "Điện tích q = 2 C.", "dung": ["điện tích quy bằng hai cu lông"], "id": 310}
+{"loai": "ly", "tho": "Độ cứng lò xo k = 100 N/m.", "dung": ["độ cứng lò xo ca bằng một trăm niu tơn trên mét"], "id": 311}
+{"loai": "ly", "tho": "Công A = F.s.", "dung": ["công a bằng ép nhân ét"], "id": 312}
+{"loai": "ly", "tho": "Trọng lượng P = 10m.", "dung": ["trọng lượng pê bằng mười em"], "id": 313}
+{"loai": "ly", "tho": "Động năng bằng 200 J.", "dung": ["động năng bằng hai trăm jun"], "id": 314}
+{"loai": "ly", "tho": "Mỗi tháng nhà dùng 150 kWh điện.", "dung": ["mỗi tháng nhà dùng một trăm năm mươi ki lô oát giờ điện"], "id": 315}
+{"loai": "ly", "tho": "Mô-men lực M = F.d.", "dung": ["mô men lực em bằng ép nhân đê"], "id": 316}
+{"loai": "ly", "tho": "Vận tốc ánh sáng c = 3 × 10^8 m/s.", "dung": ["vận tốc ánh sáng xê bằng ba nhân mười mũ tám mét trên giây"], "id": 317}
+{"loai": "ly", "tho": "Thời gian t = 2 s.", "dung": ["thời gian tê bằng hai giây"], "id": 318}
+{"loai": "ly", "tho": "Quãng đường s = 100 m.", "dung": ["quãng đường ét bằng một trăm mét"], "id": 319}
+{"loai": "ly", "tho": "Kết quả: k = 330 kW.", "dung": ["kết quả ca bằng ba trăm ba mươi ki lô oát"], "id": 320}
+{"loai": "ly", "tho": "Kết quả: f = 643 T.", "dung": ["kết quả ép bằng sáu trăm bốn mươi ba tét la"], "id": 321}
+{"loai": "ly", "tho": "Kết quả: I = 642 kW.", "dung": ["kết quả i bằng sáu trăm bốn mươi hai ki lô oát"], "id": 322}
+{"loai": "ly", "tho": "Kết quả: P = 201 W.", "dung": ["kết quả pê bằng hai trăm linh một oát"], "id": 323}
+{"loai": "ly", "tho": "Kết quả: v = 500 Hz.", "dung": ["kết quả vê bằng năm trăm héc"], "id": 324}
+{"loai": "ly", "tho": "Kết quả: I = 519 J/kg.K.", "dung": ["kết quả i bằng năm trăm mười chín jun trên ki lô gam ken vin"], "id": 325}
+{"loai": "ly", "tho": "Kết quả: W = 392 Pa.", "dung": ["kết quả vê kép bằng ba trăm chín mươi hai pát xcan"], "id": 326}
+{"loai": "ly", "tho": "Kết quả: a = 508 m³/s.", "dung": ["kết quả a bằng năm trăm linh tám mét khối trên giây"], "id": 327}
+{"loai": "ly", "tho": "Kết quả: F = 832 kg/m³.", "dung": ["kết quả ép bằng tám trăm ba mươi hai ki lô gam trên mét khối"], "id": 328}
+{"loai": "ly", "tho": "Kết quả: q = 775 J.", "dung": ["kết quả quy bằng bảy trăm bảy mươi lăm jun"], "id": 329}
+{"loai": "ly", "tho": "Kết quả: U = 300 C.", "dung": ["kết quả u bằng ba trăm cu lông"], "id": 330}
+{"loai": "ly", "tho": "Kết quả: R = 92 kW.", "dung": ["kết quả rờ bằng chín mươi hai ki lô oát"], "id": 331}
+{"loai": "ly", "tho": "Kết quả: R = 370 V.", "dung": ["kết quả rờ bằng ba trăm bảy mươi vôn"], "id": 332}
+{"loai": "ly", "tho": "Kết quả: B = 231 T.", "dung": ["kết quả bê bằng hai trăm ba mươi mốt tét la"], "id": 333}
+{"loai": "ly", "tho": "Kết quả: R = 251 N.", "dung": ["kết quả rờ bằng hai trăm năm mươi mốt niu tơn"], "id": 334}
+{"loai": "ly", "tho": "Kết quả: R = 445 N.", "dung": ["kết quả rờ bằng bốn trăm bốn mươi lăm niu tơn"], "id": 335}
+{"loai": "ly", "tho": "Kết quả: A = 331 Hz.", "dung": ["kết quả a bằng ba trăm ba mươi mốt héc"], "id": 336}
+{"loai": "ly", "tho": "Kết quả: B = 60 Pa.", "dung": ["kết quả bê bằng sáu mươi pát xcan"], "id": 337}
+{"loai": "ly", "tho": "Kết quả: W = 42 Pa.", "dung": ["kết quả vê kép bằng bốn mươi hai pát xcan"], "id": 338}
+{"loai": "ly", "tho": "Kết quả: f = 31 m/s².", "dung": ["kết quả ép bằng ba mươi mốt mét trên giây bình phương"], "id": 339}
+{"loai": "ly", "tho": "Kết quả: q = 429 km/h.", "dung": ["kết quả quy bằng bốn trăm hai mươi chín ki lô mét trên giờ"], "id": 340}
+{"loai": "ly", "tho": "Kết quả: a = 812 J.", "dung": ["kết quả a bằng tám trăm mười hai jun"], "id": 341}
+{"loai": "ly", "tho": "Kết quả: k = 214 A.", "dung": ["kết quả ca bằng hai trăm mười bốn am pe"], "id": 342}
+{"loai": "ly", "tho": "Kết quả: R = 258 C.", "dung": ["kết quả rờ bằng hai trăm năm mươi tám cu lông"], "id": 343}
+{"loai": "ly", "tho": "Kết quả: B = 70 N.m.", "dung": ["kết quả bê bằng bảy mươi niu tơn mét"], "id": 344}
+{"loai": "ly", "tho": "Kết quả: F = 196 kΩ.", "dung": ["kết quả ép bằng một trăm chín mươi sáu ki lô ôm"], "id": 345}
+{"loai": "ly", "tho": "Kết quả: k = 368 J/kg.K.", "dung": ["kết quả ca bằng ba trăm sáu mươi tám jun trên ki lô gam ken vin"], "id": 346}
+{"loai": "ly", "tho": "Kết quả: f = 692 Ω.", "dung": ["kết quả ép bằng sáu trăm chín mươi hai ôm"], "id": 347}
+{"loai": "ly", "tho": "Kết quả: F = 45 V.", "dung": ["kết quả ép bằng bốn mươi lăm vôn"], "id": 348}
+{"loai": "ly", "tho": "Kết quả: I = 398 m³/s.", "dung": ["kết quả i bằng ba trăm chín mươi tám mét khối trên giây"], "id": 349}
+{"loai": "hoa", "tho": "Dung dịch H2O có tính chất gì?", "dung": ["dung dịch hát hai o có tính chất gì"], "id": 350}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là CO2.", "dung": ["công thức hóa học của chất này là xê o hai"], "id": 351}
+{"loai": "hoa", "tho": "Phân tử O2 gồm nhiều nguyên tử.", "dung": ["phân tử o hai gồm nhiều nguyên tử"], "id": 352}
+{"loai": "hoa", "tho": "Dung dịch H2 có tính chất gì?", "dung": ["dung dịch hát hai có tính chất gì"], "id": 353}
+{"loai": "hoa", "tho": "Phân tử N2 gồm nhiều nguyên tử.", "dung": ["phân tử en hai gồm nhiều nguyên tử"], "id": 354}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là NaCl.", "dung": ["công thức hóa học của chất này là na xê lờ"], "id": 355}
+{"loai": "hoa", "tho": "Cho HCl vào ống nghiệm.", "dung": ["cho hát xê lờ vào ống nghiệm"], "id": 356}
+{"loai": "hoa", "tho": "Dung dịch H2SO4 có tính chất gì?", "dung": ["dung dịch hát hai ét o bốn có tính chất gì"], "id": 357}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là HNO3.", "dung": ["công thức hóa học của chất này là hát en o ba"], "id": 358}
+{"loai": "hoa", "tho": "Dung dịch NaOH có tính chất gì?", "dung": ["dung dịch na o hát có tính chất gì"], "id": 359}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là KOH.", "dung": ["công thức hóa học của chất này là ca o hát"], "id": 360}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là Ca(OH)2.", "dung": ["công thức hóa học của chất này là ca o hát hai lần"], "id": 361}
+{"loai": "hoa", "tho": "Cho CaCO3 vào ống nghiệm.", "dung": ["cho ca xê o ba vào ống nghiệm"], "id": 362}
+{"loai": "hoa", "tho": "Cho Fe2O3 vào ống nghiệm.", "dung": ["cho ép e hai o ba vào ống nghiệm"], "id": 363}
+{"loai": "hoa", "tho": "Phân tử Fe3O4 gồm nhiều nguyên tử.", "dung": ["phân tử ép e ba o bốn gồm nhiều nguyên tử"], "id": 364}
+{"loai": "hoa", "tho": "Dung dịch CuSO4 có tính chất gì?", "dung": ["dung dịch xê u ét o bốn có tính chất gì"], "id": 365}
+{"loai": "hoa", "tho": "Cho AgNO3 vào ống nghiệm.", "dung": ["cho a giê en o ba vào ống nghiệm"], "id": 366}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là BaCl2.", "dung": ["công thức hóa học của chất này là ba xê lờ hai"], "id": 367}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là Al2O3.", "dung": ["công thức hóa học của chất này là a lờ hai o ba"], "id": 368}
+{"loai": "hoa", "tho": "Phân tử CH4 gồm nhiều nguyên tử.", "dung": ["phân tử xê hát bốn gồm nhiều nguyên tử"], "id": 369}
+{"loai": "hoa", "tho": "Dung dịch C2H5OH có tính chất gì?", "dung": ["dung dịch xê hai hát năm o hát có tính chất gì"], "id": 370}
+{"loai": "hoa", "tho": "Phân tử CH3COOH gồm nhiều nguyên tử.", "dung": ["phân tử xê hát ba xê o o hát gồm nhiều nguyên tử"], "id": 371}
+{"loai": "hoa", "tho": "Cho NH3 vào ống nghiệm.", "dung": ["cho en hát ba vào ống nghiệm"], "id": 372}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là SO2.", "dung": ["công thức hóa học của chất này là ét o hai"], "id": 373}
+{"loai": "hoa", "tho": "Dung dịch SO3 có tính chất gì?", "dung": ["dung dịch ét o ba có tính chất gì"], "id": 374}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là NO2.", "dung": ["công thức hóa học của chất này là en o hai"], "id": 375}
+{"loai": "hoa", "tho": "Cho KMnO4 vào ống nghiệm.", "dung": ["cho ca em en o bốn vào ống nghiệm"], "id": 376}
+{"loai": "hoa", "tho": "Dung dịch MgO có tính chất gì?", "dung": ["dung dịch em giê o có tính chất gì"], "id": 377}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là ZnO.", "dung": ["công thức hóa học của chất này là dét en o"], "id": 378}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là FeCl3.", "dung": ["công thức hóa học của chất này là ép e xê lờ ba"], "id": 379}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là FeCl2.", "dung": ["công thức hóa học của chất này là ép e xê lờ hai"], "id": 380}
+{"loai": "hoa", "tho": "Cho Na2CO3 vào ống nghiệm.", "dung": ["cho na hai xê o ba vào ống nghiệm"], "id": 381}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là NaHCO3.", "dung": ["công thức hóa học của chất này là na hát xê o ba"], "id": 382}
+{"loai": "hoa", "tho": "Cho Al(OH)3 vào ống nghiệm.", "dung": ["cho a lờ o hát ba lần vào ống nghiệm"], "id": 383}
+{"loai": "hoa", "tho": "Cho Fe(OH)3 vào ống nghiệm.", "dung": ["cho ép e o hát ba lần vào ống nghiệm"], "id": 384}
+{"loai": "hoa", "tho": "Dung dịch C6H12O6 có tính chất gì?", "dung": ["dung dịch xê sáu hát mười hai o sáu có tính chất gì"], "id": 385}
+{"loai": "hoa", "tho": "Phân tử CuO gồm nhiều nguyên tử.", "dung": ["phân tử xê u o gồm nhiều nguyên tử"], "id": 386}
+{"loai": "hoa", "tho": "Dung dịch P2O5 có tính chất gì?", "dung": ["dung dịch pê hai o năm có tính chất gì"], "id": 387}
+{"loai": "hoa", "tho": "Phân tử K2SO4 gồm nhiều nguyên tử.", "dung": ["phân tử ca hai ét o bốn gồm nhiều nguyên tử"], "id": 388}
+{"loai": "hoa", "tho": "Dung dịch MgSO4 có tính chất gì?", "dung": ["dung dịch em giê ét o bốn có tính chất gì"], "id": 389}
+{"loai": "hoa", "tho": "Cho H3PO4 vào ống nghiệm.", "dung": ["cho hát ba pê o bốn vào ống nghiệm"], "id": 390}
+{"loai": "hoa", "tho": "Dung dịch Cl2 có tính chất gì?", "dung": ["dung dịch xê lờ hai có tính chất gì"], "id": 391}
+{"loai": "hoa", "tho": "Dung dịch CaO có tính chất gì?", "dung": ["dung dịch ca o có tính chất gì"], "id": 392}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là NH4Cl.", "dung": ["công thức hóa học của chất này là en hát bốn xê lờ"], "id": 393}
+{"loai": "hoa", "tho": "Cho ZnSO4 vào ống nghiệm.", "dung": ["cho dét en ét o bốn vào ống nghiệm"], "id": 394}
+{"loai": "hoa", "tho": "Cho Cu(OH)2 vào ống nghiệm.", "dung": ["cho xê u o hát hai lần vào ống nghiệm"], "id": 395}
+{"loai": "hoa", "tho": "Phân tử Na2SO4 gồm nhiều nguyên tử.", "dung": ["phân tử na hai ét o bốn gồm nhiều nguyên tử"], "id": 396}
+{"loai": "hoa", "tho": "Dung dịch FeSO4 có tính chất gì?", "dung": ["dung dịch ép e ét o bốn có tính chất gì"], "id": 397}
+{"loai": "hoa", "tho": "Phân tử BaSO4 gồm nhiều nguyên tử.", "dung": ["phân tử ba ét o bốn gồm nhiều nguyên tử"], "id": 398}
+{"loai": "hoa", "tho": "Phân tử AgCl gồm nhiều nguyên tử.", "dung": ["phân tử a giê xê lờ gồm nhiều nguyên tử"], "id": 399}
+{"loai": "hoa", "tho": "Công thức hóa học của chất này là CO.", "dung": ["công thức hóa học của chất này là xê o"], "id": 400}
+{"loai": "hoa", "tho": "Phương trình phản ứng: 2H2 + O2 → 2H2O.", "dung": ["phương trình phản ứng hai hát hai cộng o hai tạo thành hai hát hai o"], "id": 401}
+{"loai": "hoa", "tho": "Ta có 2H2 + O2 → 2H2O.", "dung": ["ta có hai hát hai cộng o hai tạo thành hai hát hai o"], "id": 402}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: 2H2 + O2 → 2H2O.", "dung": ["phản ứng xảy ra như sau hai hát hai cộng o hai tạo thành hai hát hai o"], "id": 403}
+{"loai": "hoa", "tho": "Phương trình phản ứng: CaCO3 → CaO + CO2.", "dung": ["phương trình phản ứng ca xê o ba tạo thành ca o cộng xê o hai"], "id": 404}
+{"loai": "hoa", "tho": "Ta có CaCO3 → CaO + CO2.", "dung": ["ta có ca xê o ba tạo thành ca o cộng xê o hai"], "id": 405}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: CaCO3 → CaO + CO2.", "dung": ["phản ứng xảy ra như sau ca xê o ba tạo thành ca o cộng xê o hai"], "id": 406}
+{"loai": "hoa", "tho": "Phương trình phản ứng: Fe + 2HCl → FeCl2 + H2.", "dung": ["phương trình phản ứng ép e cộng hai hát xê lờ tạo thành ép e xê lờ hai cộng hát hai"], "id": 407}
+{"loai": "hoa", "tho": "Ta có Fe + 2HCl → FeCl2 + H2.", "dung": ["ta có ép e cộng hai hát xê lờ tạo thành ép e xê lờ hai cộng hát hai"], "id": 408}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: Fe + 2HCl → FeCl2 + H2.", "dung": ["phản ứng xảy ra như sau ép e cộng hai hát xê lờ tạo thành ép e xê lờ hai cộng hát hai"], "id": 409}
+{"loai": "hoa", "tho": "Phương trình phản ứng: NaOH + HCl → NaCl + H2O.", "dung": ["phương trình phản ứng na o hát cộng hát xê lờ tạo thành na xê lờ cộng hát hai o"], "id": 410}
+{"loai": "hoa", "tho": "Ta có NaOH + HCl → NaCl + H2O.", "dung": ["ta có na o hát cộng hát xê lờ tạo thành na xê lờ cộng hát hai o"], "id": 411}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: NaOH + HCl → NaCl + H2O.", "dung": ["phản ứng xảy ra như sau na o hát cộng hát xê lờ tạo thành na xê lờ cộng hát hai o"], "id": 412}
+{"loai": "hoa", "tho": "Phương trình phản ứng: Zn + H2SO4 → ZnSO4 + H2↑.", "dung": ["phương trình phản ứng dét en cộng hát hai ét o bốn tạo thành dét en ét o bốn cộng hát hai"], "id": 413}
+{"loai": "hoa", "tho": "Ta có Zn + H2SO4 → ZnSO4 + H2↑.", "dung": ["ta có dét en cộng hát hai ét o bốn tạo thành dét en ét o bốn cộng hát hai"], "id": 414}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: Zn + H2SO4 → ZnSO4 + H2↑.", "dung": ["phản ứng xảy ra như sau dét en cộng hát hai ét o bốn tạo thành dét en ét o bốn cộng hát hai"], "id": 415}
+{"loai": "hoa", "tho": "Phương trình phản ứng: CuSO4 + 2NaOH → Cu(OH)2↓ + Na2SO4.", "dung": ["phương trình phản ứng xê u ét o bốn cộng hai na o hát tạo thành xê u o hát hai lần cộng na hai ét o bốn"], "id": 416}
+{"loai": "hoa", "tho": "Ta có CuSO4 + 2NaOH → Cu(OH)2↓ + Na2SO4.", "dung": ["ta có xê u ét o bốn cộng hai na o hát tạo thành xê u o hát hai lần cộng na hai ét o bốn"], "id": 417}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: CuSO4 + 2NaOH → Cu(OH)2↓ + Na2SO4.", "dung": ["phản ứng xảy ra như sau xê u ét o bốn cộng hai na o hát tạo thành xê u o hát hai lần cộng na hai ét o bốn"], "id": 418}
+{"loai": "hoa", "tho": "Phương trình phản ứng: N2 + 3H2 ⇌ 2NH3.", "dung": ["phương trình phản ứng en hai cộng ba hát hai thuận nghịch hai en hát ba"], "id": 419}
+{"loai": "hoa", "tho": "Ta có N2 + 3H2 ⇌ 2NH3.", "dung": ["ta có en hai cộng ba hát hai thuận nghịch hai en hát ba"], "id": 420}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: N2 + 3H2 ⇌ 2NH3.", "dung": ["phản ứng xảy ra như sau en hai cộng ba hát hai thuận nghịch hai en hát ba"], "id": 421}
+{"loai": "hoa", "tho": "Phương trình phản ứng: CH4 + 2O2 → CO2 + 2H2O.", "dung": ["phương trình phản ứng xê hát bốn cộng hai o hai tạo thành xê o hai cộng hai hát hai o"], "id": 422}
+{"loai": "hoa", "tho": "Ta có CH4 + 2O2 → CO2 + 2H2O.", "dung": ["ta có xê hát bốn cộng hai o hai tạo thành xê o hai cộng hai hát hai o"], "id": 423}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: CH4 + 2O2 → CO2 + 2H2O.", "dung": ["phản ứng xảy ra như sau xê hát bốn cộng hai o hai tạo thành xê o hai cộng hai hát hai o"], "id": 424}
+{"loai": "hoa", "tho": "Phương trình phản ứng: 2NaOH + H2SO4 → Na2SO4 + 2H2O.", "dung": ["phương trình phản ứng hai na o hát cộng hát hai ét o bốn tạo thành na hai ét o bốn cộng hai hát hai o"], "id": 425}
+{"loai": "hoa", "tho": "Ta có 2NaOH + H2SO4 → Na2SO4 + 2H2O.", "dung": ["ta có hai na o hát cộng hát hai ét o bốn tạo thành na hai ét o bốn cộng hai hát hai o"], "id": 426}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: 2NaOH + H2SO4 → Na2SO4 + 2H2O.", "dung": ["phản ứng xảy ra như sau hai na o hát cộng hát hai ét o bốn tạo thành na hai ét o bốn cộng hai hát hai o"], "id": 427}
+{"loai": "hoa", "tho": "Phương trình phản ứng: Mg + 2HCl → MgCl2 + H2.", "dung": ["phương trình phản ứng em giê cộng hai hát xê lờ tạo thành em giê xê lờ hai cộng hát hai"], "id": 428}
+{"loai": "hoa", "tho": "Ta có Mg + 2HCl → MgCl2 + H2.", "dung": ["ta có em giê cộng hai hát xê lờ tạo thành em giê xê lờ hai cộng hát hai"], "id": 429}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: Mg + 2HCl → MgCl2 + H2.", "dung": ["phản ứng xảy ra như sau em giê cộng hai hát xê lờ tạo thành em giê xê lờ hai cộng hát hai"], "id": 430}
+{"loai": "hoa", "tho": "Phương trình phản ứng: 4Al + 3O2 → 2Al2O3.", "dung": ["phương trình phản ứng bốn a lờ cộng ba o hai tạo thành hai a lờ hai o ba"], "id": 431}
+{"loai": "hoa", "tho": "Ta có 4Al + 3O2 → 2Al2O3.", "dung": ["ta có bốn a lờ cộng ba o hai tạo thành hai a lờ hai o ba"], "id": 432}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: 4Al + 3O2 → 2Al2O3.", "dung": ["phản ứng xảy ra như sau bốn a lờ cộng ba o hai tạo thành hai a lờ hai o ba"], "id": 433}
+{"loai": "hoa", "tho": "Phương trình phản ứng: 3Fe + 2O2 → Fe3O4.", "dung": ["phương trình phản ứng ba ép e cộng hai o hai tạo thành ép e ba o bốn"], "id": 434}
+{"loai": "hoa", "tho": "Ta có 3Fe + 2O2 → Fe3O4.", "dung": ["ta có ba ép e cộng hai o hai tạo thành ép e ba o bốn"], "id": 435}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: 3Fe + 2O2 → Fe3O4.", "dung": ["phản ứng xảy ra như sau ba ép e cộng hai o hai tạo thành ép e ba o bốn"], "id": 436}
+{"loai": "hoa", "tho": "Phương trình phản ứng: BaCl2 + H2SO4 → BaSO4↓ + 2HCl.", "dung": ["phương trình phản ứng ba xê lờ hai cộng hát hai ét o bốn tạo thành ba ét o bốn cộng hai hát xê lờ"], "id": 437}
+{"loai": "hoa", "tho": "Ta có BaCl2 + H2SO4 → BaSO4↓ + 2HCl.", "dung": ["ta có ba xê lờ hai cộng hát hai ét o bốn tạo thành ba ét o bốn cộng hai hát xê lờ"], "id": 438}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: BaCl2 + H2SO4 → BaSO4↓ + 2HCl.", "dung": ["phản ứng xảy ra như sau ba xê lờ hai cộng hát hai ét o bốn tạo thành ba ét o bốn cộng hai hát xê lờ"], "id": 439}
+{"loai": "hoa", "tho": "Phương trình phản ứng: AgNO3 + NaCl → AgCl↓ + NaNO3.", "dung": ["phương trình phản ứng a giê en o ba cộng na xê lờ tạo thành a giê xê lờ cộng na en o ba"], "id": 440}
+{"loai": "hoa", "tho": "Ta có AgNO3 + NaCl → AgCl↓ + NaNO3.", "dung": ["ta có a giê en o ba cộng na xê lờ tạo thành a giê xê lờ cộng na en o ba"], "id": 441}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: AgNO3 + NaCl → AgCl↓ + NaNO3.", "dung": ["phản ứng xảy ra như sau a giê en o ba cộng na xê lờ tạo thành a giê xê lờ cộng na en o ba"], "id": 442}
+{"loai": "hoa", "tho": "Phương trình phản ứng: CaO + H2O → Ca(OH)2.", "dung": ["phương trình phản ứng ca o cộng hát hai o tạo thành ca o hát hai lần"], "id": 443}
+{"loai": "hoa", "tho": "Ta có CaO + H2O → Ca(OH)2.", "dung": ["ta có ca o cộng hát hai o tạo thành ca o hát hai lần"], "id": 444}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: CaO + H2O → Ca(OH)2.", "dung": ["phản ứng xảy ra như sau ca o cộng hát hai o tạo thành ca o hát hai lần"], "id": 445}
+{"loai": "hoa", "tho": "Phương trình phản ứng: C2H5OH + 3O2 → 2CO2 + 3H2O.", "dung": ["phương trình phản ứng xê hai hát năm o hát cộng ba o hai tạo thành hai xê o hai cộng ba hát hai o"], "id": 446}
+{"loai": "hoa", "tho": "Ta có C2H5OH + 3O2 → 2CO2 + 3H2O.", "dung": ["ta có xê hai hát năm o hát cộng ba o hai tạo thành hai xê o hai cộng ba hát hai o"], "id": 447}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: C2H5OH + 3O2 → 2CO2 + 3H2O.", "dung": ["phản ứng xảy ra như sau xê hai hát năm o hát cộng ba o hai tạo thành hai xê o hai cộng ba hát hai o"], "id": 448}
+{"loai": "hoa", "tho": "Phương trình phản ứng: Fe2O3 + 3CO → 2Fe + 3CO2.", "dung": ["phương trình phản ứng ép e hai o ba cộng ba xê o tạo thành hai ép e cộng ba xê o hai"], "id": 449}
+{"loai": "hoa", "tho": "Ta có Fe2O3 + 3CO → 2Fe + 3CO2.", "dung": ["ta có ép e hai o ba cộng ba xê o tạo thành hai ép e cộng ba xê o hai"], "id": 450}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: Fe2O3 + 3CO → 2Fe + 3CO2.", "dung": ["phản ứng xảy ra như sau ép e hai o ba cộng ba xê o tạo thành hai ép e cộng ba xê o hai"], "id": 451}
+{"loai": "hoa", "tho": "Phương trình phản ứng: SO2 + H2O ⇌ H2SO3.", "dung": ["phương trình phản ứng ét o hai cộng hát hai o thuận nghịch hát hai ét o ba"], "id": 452}
+{"loai": "hoa", "tho": "Ta có SO2 + H2O ⇌ H2SO3.", "dung": ["ta có ét o hai cộng hát hai o thuận nghịch hát hai ét o ba"], "id": 453}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: SO2 + H2O ⇌ H2SO3.", "dung": ["phản ứng xảy ra như sau ét o hai cộng hát hai o thuận nghịch hát hai ét o ba"], "id": 454}
+{"loai": "hoa", "tho": "Phương trình phản ứng: 2KMnO4 → K2MnO4 + MnO2 + O2.", "dung": ["phương trình phản ứng hai ca em en o bốn tạo thành ca hai em en o bốn cộng em en o hai cộng o hai"], "id": 455}
+{"loai": "hoa", "tho": "Ta có 2KMnO4 → K2MnO4 + MnO2 + O2.", "dung": ["ta có hai ca em en o bốn tạo thành ca hai em en o bốn cộng em en o hai cộng o hai"], "id": 456}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: 2KMnO4 → K2MnO4 + MnO2 + O2.", "dung": ["phản ứng xảy ra như sau hai ca em en o bốn tạo thành ca hai em en o bốn cộng em en o hai cộng o hai"], "id": 457}
+{"loai": "hoa", "tho": "Phương trình phản ứng: Cu + 2AgNO3 → Cu(NO3)2 + 2Ag.", "dung": ["phương trình phản ứng xê u cộng hai a giê en o ba tạo thành xê u en o ba hai lần cộng hai a giê"], "id": 458}
+{"loai": "hoa", "tho": "Ta có Cu + 2AgNO3 → Cu(NO3)2 + 2Ag.", "dung": ["ta có xê u cộng hai a giê en o ba tạo thành xê u en o ba hai lần cộng hai a giê"], "id": 459}
+{"loai": "hoa", "tho": "Phản ứng xảy ra như sau: Cu + 2AgNO3 → Cu(NO3)2 + 2Ag.", "dung": ["phản ứng xảy ra như sau xê u cộng hai a giê en o ba tạo thành xê u en o ba hai lần cộng hai a giê"], "id": 460}
+{"loai": "hoa", "tho": "Phản ứng trung hòa: 2NaOH + H2SO4 → Na2SO4 + 2H2O. Natri hiđroxit tác dụng với axit sunfuric tạo muối và nước.", "dung": ["phản ứng trung hòa hai na o hát cộng hát hai ét o bốn tạo thành na hai ét o bốn cộng hai hát hai o natri hiđroxit tác dụng với axit sunfuric tạo muối và nước"], "id": 461}
+{"loai": "hoa", "tho": "Khí CO2 gây hiệu ứng nhà kính.", "dung": ["khí xê o hai gây hiệu ứng nhà kính"], "id": 462}
+{"loai": "hoa", "tho": "Nước có công thức H2O.", "dung": ["nước có công thức hát hai o"], "id": 463}
+{"loai": "hoa", "tho": "Ion Fe3+ có màu vàng nâu.", "dung": ["i on ép e ba cộng có màu vàng nâu", "ion ép e ba cộng có màu vàng nâu"], "id": 464}
+{"loai": "hoa", "tho": "Ion Cu2+ có màu xanh.", "dung": ["i on xê u hai cộng có màu xanh", "ion xê u hai cộng có màu xanh"], "id": 465}
+{"loai": "hoa", "tho": "Ion OH- làm quỳ tím hóa xanh.", "dung": ["i on o hát trừ làm quỳ tím hóa xanh", "ion o hát trừ làm quỳ tím hóa xanh"], "id": 466}
+{"loai": "hoa", "tho": "Ion SO4²⁻ tạo kết tủa với Ba²⁺.", "dung": ["i on ét o bốn hai trừ tạo kết tủa với ba hai cộng", "ion ét o bốn hai trừ tạo kết tủa với ba hai cộng"], "id": 467}
+{"loai": "hoa", "tho": "Tinh thể CuSO4.5H2O có màu xanh lam.", "dung": ["tinh thể xê u ét o bốn ngậm năm hát hai o có màu xanh lam"], "id": 468}
+{"loai": "hoa", "tho": "Nước muối sinh lý là dung dịch NaCl 0,9%.", "dung": ["nước muối sinh lý là dung dịch na xê lờ không phẩy chín phần trăm"], "id": 469}
+{"loai": "hoa", "tho": "Đốt cháy CH4 sinh ra CO2 và H2O.", "dung": ["đốt cháy xê hát bốn sinh ra xê o hai và hát hai o"], "id": 470}
+{"loai": "hoa", "tho": "Khí CO rất độc.", "dung": ["khí xê o rất độc"], "id": 471}
+{"loai": "hoa", "tho": "Axit H₂SO₄ đặc có tính háo nước.", "dung": ["axit hát hai ét o bốn đặc có tính háo nước"], "id": 472}
+{"loai": "hoa", "tho": "Trong phân tử C6H12O6 có 6 nguyên tử cacbon.", "dung": ["trong phân tử xê sáu hát mười hai o sáu có sáu nguyên tử cacbon"], "id": 473}
+{"loai": "hoa", "tho": "Khối lượng mol của H2O là 18 g/mol.", "dung": ["khối lượng mol của hát hai o là mười tám gam trên mol"], "id": 474}
+{"loai": "hoa", "tho": "Cho 5,6 g Fe tác dụng với HCl.", "dung": ["cho năm phẩy sáu gam ép e tác dụng với hát xê lờ"], "id": 475}
+{"loai": "hoa", "tho": "Na là kim loại kiềm.", "dung": ["na là kim loại kiềm"], "id": 476}
+{"loai": "hoa", "tho": "Fe bị gỉ trong không khí ẩm.", "dung": ["ép e bị gỉ trong không khí ẩm"], "id": 477}
+{"loai": "hoa", "tho": "Lớp 12A1 có 40 học sinh.", "dung": ["lớp mười hai a một có bốn mươi học sinh"], "id": 478}
+{"loai": "hoa", "tho": "Na là loại quả ngọt.", "dung": ["na là loại quả ngọt"], "id": 479}
+{"loai": "hoa", "tho": "Ba mẹ đi làm.", "dung": ["ba mẹ đi làm"], "id": 480}
+{"loai": "hoa", "tho": "Y tế cơ sở rất quan trọng.", "dung": ["y tế cơ sở rất quan trọng"], "id": 481}
+{"loai": "hoa", "tho": "Khối lượng mol của CuSO4 là bao nhiêu?", "dung": ["khối lượng mol của xê u ét o bốn là bao nhiêu"], "id": 482}
+{"loai": "hoa", "tho": "Khối lượng mol của NO2 là bao nhiêu?", "dung": ["khối lượng mol của en o hai là bao nhiêu"], "id": 483}
+{"loai": "hoa", "tho": "Khối lượng mol của NaCl là bao nhiêu?", "dung": ["khối lượng mol của na xê lờ là bao nhiêu"], "id": 484}
+{"loai": "hoa", "tho": "Khối lượng mol của C2H5OH là bao nhiêu?", "dung": ["khối lượng mol của xê hai hát năm o hát là bao nhiêu"], "id": 485}
+{"loai": "hoa", "tho": "Khối lượng mol của Al2O3 là bao nhiêu?", "dung": ["khối lượng mol của a lờ hai o ba là bao nhiêu"], "id": 486}
+{"loai": "hoa", "tho": "Khối lượng mol của CH3COOH là bao nhiêu?", "dung": ["khối lượng mol của xê hát ba xê o o hát là bao nhiêu"], "id": 487}
+{"loai": "hoa", "tho": "Khối lượng mol của KOH là bao nhiêu?", "dung": ["khối lượng mol của ca o hát là bao nhiêu"], "id": 488}
+{"loai": "hoa", "tho": "Khối lượng mol của CuSO4 là bao nhiêu?", "dung": ["khối lượng mol của xê u ét o bốn là bao nhiêu"], "id": 489}
+{"loai": "hoa", "tho": "Khối lượng mol của CuO là bao nhiêu?", "dung": ["khối lượng mol của xê u o là bao nhiêu"], "id": 490}
+{"loai": "hoa", "tho": "Khối lượng mol của ZnSO4 là bao nhiêu?", "dung": ["khối lượng mol của dét en ét o bốn là bao nhiêu"], "id": 491}
+{"loai": "hoa", "tho": "Khối lượng mol của NO2 là bao nhiêu?", "dung": ["khối lượng mol của en o hai là bao nhiêu"], "id": 492}
+{"loai": "hoa", "tho": "Khối lượng mol của H2SO4 là bao nhiêu?", "dung": ["khối lượng mol của hát hai ét o bốn là bao nhiêu"], "id": 493}
+{"loai": "hoa", "tho": "Khối lượng mol của BaSO4 là bao nhiêu?", "dung": ["khối lượng mol của ba ét o bốn là bao nhiêu"], "id": 494}
+{"loai": "hoa", "tho": "Khối lượng mol của Cu(OH)2 là bao nhiêu?", "dung": ["khối lượng mol của xê u o hát hai lần là bao nhiêu"], "id": 495}
+{"loai": "hoa", "tho": "Khối lượng mol của C2H5OH là bao nhiêu?", "dung": ["khối lượng mol của xê hai hát năm o hát là bao nhiêu"], "id": 496}
+{"loai": "hoa", "tho": "Khối lượng mol của BaSO4 là bao nhiêu?", "dung": ["khối lượng mol của ba ét o bốn là bao nhiêu"], "id": 497}
+{"loai": "hoa", "tho": "Khối lượng mol của H3PO4 là bao nhiêu?", "dung": ["khối lượng mol của hát ba pê o bốn là bao nhiêu"], "id": 498}
+{"loai": "hoa", "tho": "Khối lượng mol của NH4Cl là bao nhiêu?", "dung": ["khối lượng mol của en hát bốn xê lờ là bao nhiêu"], "id": 499}

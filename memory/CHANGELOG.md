@@ -50,3 +50,5 @@ updated: 2026-12-01
 - LearningAI `shared/vietspeak/frontend/normalizer/normalizer.py`, `rules_unit.py`: sửa chuẩn hoá ($, đơn vị 1 ký tự, La Mã sau từ gợi ý, "x" = nhân, v.v., 16 viết tắt) — CHƯA commit repo LearningAI. Đồng bộ `saymeai/saymeai/_vsnorm/`.
 - Mới: `research/so_sanh_g2p/` (tao_ca, chay, cham), `tools/khu_xi.py` (khử xì), `research/vietspeak_hd/cham_thanh.py`, `research/vietspeak_hd/doc_sach.py`; `research/moss_vietspeak/doc_dai_liq.py` thêm tốc độ tự nhiên (mục tiêu 0).
 - SaymeAI-Flash: `saymeai_flash/nhip.py` + engine (nhịp riêng), `cloud/` (gói GPU thuê), P3 AMP + luồng + mốc mỗi 5 vòng.
+- LearningAI normalizer: thêm `rules_formula.py` (công thức toán/lý/hoá, D-027), `normalizer.py` gọi nó đầu `_pre`. Đồng bộ `saymeai/saymeai/_vsnorm/`.
+- Mới: `research/so_sanh_g2p/tao_ca_cong_thuc.py`, `ca_cong_thuc.jsonl` (500 ca), `cham_cong_thuc.py`.

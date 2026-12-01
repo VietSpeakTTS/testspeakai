@@ -21,6 +21,7 @@ ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--save", typ
 ap.add_argument("--giu", type=int, default=20, help="chỉ giữ N bản vocos_hd_<bước>.pt mới nhất (+ best, + mỗi 5000 bước) cho đỡ đầy ổ; 0 = giữ hết")
 ap.add_argument("--workers", type=int, default=0 if os.name == "nt" else 4); ap.add_argument("--resume", action="store_true")
 ap.add_argument("--gt-ratio", type=float, default=0.2, help="tỉ lệ dùng mel THẬT thay GTA (giữ khả năng tổng quát)")
+ap.add_argument("--khoi-dau", help="bắt đầu từ Vocos ĐÃ tinh chỉnh (vd vocos_hd_b16000_....pt) thay vì charactr gốc — tinh chỉnh lại theo MelHead mới")
 a = ap.parse_args()
 dev = "cuda" if torch.cuda.is_available() else "cpu"; HOP = 240; os.makedirs(a.out, exist_ok=True)
 torch.backends.cudnn.benchmark = True
@@ -49,6 +50,8 @@ dl = iter(torch.utils.data.DataLoader(DS(TRAIN), batch_size=a.batch, num_workers
 voc = Vocos.from_pretrained("charactr/vocos-mel-24khz")
 voc.head.istft.hop_length = HOP                                    # 256 -> 240: khớp 100 khung/s
 gen = torch.nn.ModuleDict({"backbone": voc.backbone, "head": voc.head}).to(dev)
+if a.khoi_dau and not a.resume:
+    gen.load_state_dict(torch.load(a.khoi_dau, map_location=dev, weights_only=False)["gen"]); print("khởi đầu từ", a.khoi_dau, flush=True)
 mpd, mrd = MultiPeriodDiscriminator().to(dev), MultiResolutionDiscriminator().to(dev)
 og = torch.optim.AdamW(gen.parameters(), lr=a.lr, betas=(0.8, 0.9))
 od = torch.optim.AdamW(list(mpd.parameters()) + list(mrd.parameters()), lr=a.lr, betas=(0.8, 0.9))

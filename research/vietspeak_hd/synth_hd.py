@@ -67,7 +67,19 @@ class VietSpeakHD:
         if self.use_f0:                                                    # nhánh cao độ: F0 của flow (nếu bật) hoặc G2
             from mel_head import f0_dac_trung
             f0in = f0_dac_trung(f0_75[0, 0].numpy(), vuv_75[0, 0].numpy(), T, self.f0_mu, self.f0_sd, dien=False)[None]
-        return self.head(x, None, f0in) * self.sd + self.mu               # [1,100,T]
+        mel = self.head(x, None, f0in) * self.sd + self.mu                # [1,100,T]
+        if getattr(self, "cat_lang", False):
+            # CẮT LẶNG: trong khung âm <sil> (biết chính xác từ âm vị + độ dài), sau 30 ms đầu ép phổ TẮT HẲN (−40 dB trong 60 ms).
+            # MelHead hay để tiếng "lịm dần" mức nhỏ ở đây -> tai nghe thành VỌNG / KÉO LÊ (đuôi dài hơn bản thu ~270 ms, L-036).
+            from vietspeak.frontend.phonemizer import phoneme_set as ps
+            sil = (t["ph"][0] == ps.PHONEMES.index("<sil>")).numpy()
+            k = np.zeros(T, np.float32); s = 0
+            for is_sil, d in zip(sil, dur100.tolist()):
+                if is_sil: k[s:s + d] = np.clip((np.arange(d) - 3) / 6, 0, 1)
+                s += d
+            A = float(np.log(10 ** (40 / 20)))                                # 40 dB theo biên độ (log-mel power=1)
+            mel = torch.maximum(mel - A * torch.from_numpy(k)[None, None, : mel.shape[-1]], torch.tensor(float(np.log(1e-7))))
+        return mel
 
     @torch.no_grad()
     def say(self, text, speed=1.0, nghi=0.35):
@@ -79,17 +91,26 @@ class VietSpeakHD:
         for c in cau:
             mels += [self.mel(c, speed), lang]
         y = self.voc.decode(torch.cat(mels, -1))[0].numpy()
-        return ac.chuan_hoa_phat(y.astype(np.float32), 24000, -16.0, -1.5, -2.0)
+        if getattr(self, "nen_duoi", False):                                 # ép phần lịm dần sau khi dứt tiếng tắt nhanh hơn
+            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools")); from nen_duoi import nen_duoi
+            y = nen_duoi(y.astype(np.float32), 24000)
+        # Độ to mặc định −20 LUFS (audit 2026-12-01): −16 to hơn bản thu 7 dB làm lộ khuyết điểm nhỏ; −23 = bằng bản thu.
+        return ac.chuan_hoa_phat(y.astype(np.float32), 24000, getattr(self, "lufs", -20.0), -1.5, -2.0)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("giong"); ap.add_argument("text", nargs="?"); ap.add_argument("--file")
     ap.add_argument("-o", "--out", default="ra_hd.wav"); ap.add_argument("--vocos"); ap.add_argument("--speed", type=float, default=1.0)
-    ap.add_argument("--head", default="mel_head.pt", help="mel_head_f0.pt = bản có nhánh cao độ")
+    ap.add_argument("--head", default="mel_head_f0_gan.pt", help="mặc định MelHead-GAN (nhánh F0 + GAN, audit 2026-12-01); mel_head_f0.pt = bản cũ (rollback)")
+    ap.add_argument("--lufs", type=float, default=-20.0, help="độ to đầu ra (LUFS); bản thu gốc -23")
     ap.add_argument("--flow-steps", type=int, default=4, help="số bước bộ sinh flow (4: RTF ~0,2; CER như 10 bước — chênh chỉ là dao động ±1,5%)")
     ap.add_argument("--flow", help="thư mục bộ sinh ngữ điệu flow (vd data/ngochuyen/prosody_st): cao độ flow thay G2")
+    # Hậu xử lý: MẶC ĐỊNH TẮT — audit 2026-12-01 đo MelHead-GAN đã tắt tiếng như bản thu (không cần che lỗi)
+    ap.add_argument("--cat-lang", action="store_true", help="(tuỳ chọn) ép phổ tắt hẳn trong khung <sil>")
+    ap.add_argument("--nen-duoi", action="store_true", help="(tuỳ chọn) nén đuôi sau khi dứt tiếng")
     a = ap.parse_args(); sys.stdout.reconfigure(encoding="utf-8")
     tts = VietSpeakHD(a.giong, a.vocos, head=a.head)
+    tts.cat_lang, tts.nen_duoi, tts.lufs = a.cat_lang, a.nen_duoi, a.lufs
     if a.flow: tts.dung_ngu_dieu_flow(a.flow); tts.flow_steps = a.flow_steps
     text = open(a.file, encoding="utf-8").read() if a.file else a.text
     t = time.perf_counter(); y = tts.say(text, a.speed); el = time.perf_counter() - t

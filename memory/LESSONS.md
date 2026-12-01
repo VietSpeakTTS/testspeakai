@@ -191,3 +191,31 @@ ZeroTTS.synthesize_stream + bản sửa còn dùng được khi phát trực ti�
 - espeak-ng (Piper): âm/thanh của chữ thường ổn, nhưng số/ngày/giờ/đơn vị/viết tắt rất kém ("15" -> "mười năm", mất "tháng", "13h30" -> "hát"). Ghi âm vị không nhất quán (haːɪ~haːj, myə7j~myəj, xo1ŋ~xoŋ) -> chấm phải gộp biến thể. Dùng Piper BẮT BUỘC chuẩn hoá VietSpeak trước.
 - Lỗi VietSpeak đã sửa (LearningAI normalizer.py, rules_unit.py; chép sang saymeai/_vsnorm): `unit1` định nghĩa nhưng KHÔNG có trong `order` ("39g"->"g"); `money_pre` nuốt dấu chấm cuối câu ("$650." đọc từng số); "X." (Xã) bắt trước số La Mã sau "thế kỷ/chương"; thiếu "x" giữa hai số = "nhân"; thiếu CLB/TW/v.v./CSGT…; thêm "100 g", "2 l" có cách. Hồi quy trên 3.918 câu thật: 8 câu đổi, đều là cải thiện.
 - Bẫy: dải `[A-ZÀ-Ỹ]` CHỨA CẢ CHỮ THƯỜNG có dấu (đ, ă…) -> dùng `.isupper()`.
+
+## L-036 — Deep Audit "nhòe / kéo lê" (2026-12-01): đo trước, sửa sau
+- **Vocos không phải nguyên nhân**: phổ THẬT -> Vocos tái tạo gần nguyên (5 giọng). Nguyên nhân = MelHead hồi quy L1 làm MỜ (chi tiết tần số 1/1,8; thời gian 1/1,3). **GAN cho MelHead** (D 2D spectral-norm, LSGAN + feature matching, giữ L1 + delta) sửa: HD độ dính 0,778->0,730 (thật 0,719), giống 0,898->0,929; Flash độ dính 0,792->0,753 (thật 0,749), giống giọng lạ 0,589->0,635. **Delta-Delta làm KÉM** (mượt lại); đối chứng "train thêm không GAN" không đổi gì.
+- **Không chọn theo loss thấp nhất**: Vocos tinh chỉnh lại theo GTA-GAN có mel L1 0,465->0,435 nhưng nhòe hơn (dính 0,728->0,753), giống 0,928->0,903 — D khởi tạo lại từ đầu (b16000 không lưu D). ViFastTts khởi động D 1000 bước trước.
+- Thí nghiệm nhỏ trước khi làm: loss bao năng lượng / nhánh năng lượng (kể cả năng lượng THẬT) / D chú ý chỗ dứt tiếng **không cải thiện** trễ tắt (+11..+31 ms, đối chứng +13) — MelHead-GAN đã tắt như bản thu. Đọc tự do 154 câu VAL ≈ bản thu (đuôi 54/64 ms, dính 0,730/0,721). Con số "đuôi dài hơn 270 ms" trước đó đo trên 5 chỗ — không tin được.
+- **Độ to làm lộ lỗi**: −16 LUFS (to hơn bản thu 7 dB) nghe "kéo lê"; cùng −23 LUFS người dùng nghe "gần như nhau" -> mặc định −20.
+- **Flash R6 — MFA gióng sai hàng loạt**: âm tiết < 40 ms: Flash 4,10% (24% câu) vs NH 0,11% (0,9% câu); giọng nam tệ nhất 72–79% âm vị 1 khung = 2 giọng tệ nhất P4. MFA model 1 giọng nữ không dùng được cho 91 giọng -> cần MFA đa giọng (SAT) + cổng lọc (chờ duyệt). Ví dụ "Nghệ An" -> "kẻ": "An" bị gióng còn 27 ms.
+- Flash khác: DurHead giọng lạ kéo dài âm +20..40 ms, nghỉ −70..88 ms (hệ quả R6); nhip.json đo tốc độ bằng đỉnh năng lượng không bù được; Vocos b16000 (NH) kém Vocos gốc với giọng nam (mel 0,325 vs 0,203); stream ≈ offline (SNR 56,6 dB).
+- So sánh ngoài: ViFastTts (FastSpeech2-lite 6,1M, phonation+energy, Vocos gốc, NH 19,9 h CC-BY-NC) RTF 0,043 nhưng giống 0,798, mờ (chi tiết 0,398) — bài học: ONNX + giữ session. viXTTS = XTTS-v2 tinh chỉnh viVoice (đang cài thử).
+
+## L-037 — Hậu xử lý HD (cắt lặng / nén đuôi) đo khách quan: KHÔNG cần (2026-12-01)
+- 10 câu NH, so với bản thu thật. SQUIM MOS: thật 4,23; không hậu xử lý 4,23; cắt lặng 4,24; nén đuôi 4,23; cả hai 4,24.
+- Cắt lặng và nén đuôi làm PESQ giảm (3,13 -> 3,07) và MCD lệch xa bản thật hơn. Đuôi chỉ còn 630 ms, ngắn hơn bản thật (1072 ms); không hậu xử lý cho 1115 ms, gần bản thật nhất.
+- Vocos tinh chỉnh b12000: PESQ 3,23 nhưng giống giọng 0,855 < 0,878, nên bị loại.
+- **Kết luận:** giữ mặc định TẮT `--cat-lang` / `--nen-duoi` (D-026). Đo CER bằng Whisper small thì cả bản thật cũng sai 31%, nên chỉ dùng để so tương đối.
+
+## L-038 — Đọc công thức toán / lý / hoá: bộ thử tự viết KHÔNG đủ, phải chạy văn bản thật (2026-12-01)
+- Thêm `rules_formula.py` (LearningAI normalizer). Bộ 500 công thức (toán 200, lý 150, hoá 150) đạt 500/500 ngay sau ~2 vòng sửa, bộ 1000 cũ vẫn 1000/1000.
+- **Bẫy:** chạy trên 10.023 câu văn thật (lời thoại 91 giọng + file chat) mới thấy 203 câu bị đổi nhầm:
+  "tan trường" -> "tang" (hàm tan), "lim dim" -> "giới hạn", `**đậm**` -> "nhân nhân", "wav + txt" -> "vê kép a vê cộng tê",
+  "sr = model", URL "?p=9455", mã git "f63d1e6 → 917241f", "P1 → P2" thành phương trình hoá học.
+- Luật siết lại (cuối cùng 3 câu đổi, cả 3 là cải thiện "50 s" -> "năm mươi giây"):
+  tên hàm phải có đối số; toán tử so sánh/mũi tên phải có toán hạng hai bên; tích biến viết liền ("bx", "mgh") chỉ nhận khi dính số/mũ
+  hoặc đoạn có dấu so sánh thật; chữ có dạng âm tiết Việt không dấu ("cao", "ma", "Ta") chỉ nhận cạnh "=" ("F = ma");
+  bỏ qua URL / `code` / mã hash; ngoặc lẻ ở mép đoạn để nguyên; ngữ cảnh hoá chỉ kéo theo khi có công thức chắc (vừa chữ thường vừa chỉ số, hoặc ≥2 cụm chỉ số).
+- Kiểm hồi quy bằng ÂM VỊ (không so chữ): nhiều khác biệt chữ ("D" -> "đê") ra cùng âm vị, không phải lỗi.
+- Quy ước đọc: biến x "ích", y "i", m "em", s "ét"; Δ "đen ta"; (…)/2a "tất cả chia"; 4/3 "bốn phần ba"; H "hát", S "ét", Na "na",
+  Ca(OH)2 "ca o hát hai lần", → (hoá) "tạo thành", ⇌ "thuận nghịch", ↑↓ không đọc; m/s² "mét trên giây bình phương", N "niu tơn".

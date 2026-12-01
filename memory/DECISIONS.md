@@ -111,3 +111,13 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
   (`saymeai_flash/nhip.py`), lưu chênh lệch: dời cao độ (nửa cung, ±5), giãn cao độ (0,7–1,5), tốc độ (0,75–1,3), giãn lặng dấu phẩy (0,5–2), nghỉ giữa câu.
 - Engine chỉnh khi đọc (`theo_nhip=True` mặc định). Giọng đã train không có nhip.json -> giữ như model. Tinh thần [[DECISIONS#D-021 — MỖI GIỌNG có G2 (cao độ) + G1.dur (độ dài) RIÊNG, lưu kèm giọng (2026-11-30)]] nhưng không cần train.
 - P3 train trên GPU thuê: gói `D:/phanmem/claude/saymeai_flash_cloud.zip` (`cloud/dong_goi.py`, `cloud/chay_p3.sh`, README_CLOUD.md); P3 lưu mốc mỗi 5 vòng `flash_eXXX_dur_f0_mel.pt` + `bang_val.tsv`.
+
+## D-026 — VietSpeak-HD: MelHead-GAN mặc định, −20 LUFS, tắt hậu xử lý (audit 2026-12-01)
+- `synth_hd.py` mặc định `--head mel_head_f0_gan.pt` (= GAN bước 1000 từ `train_mel_gan.py`), `--lufs -20`, cắt lặng/nén đuôi TẮT (chỉ còn tuỳ chọn `--cat-lang`, `--nen-duoi`). Rollback: `--head mel_head_f0.pt`; bản sao lưu `D:/phanmem/claude/backup_audit_20261201/`.
+- Vocos giữ **b16000**; bản tinh chỉnh lại theo MelHead-GAN (`vocos_gan_*`) bị LOẠI: mel L1 thấp hơn nhưng nhòe hơn, kém giống hơn ([[LESSONS#L-036]]).
+- Quy trình làm giọng HD thêm bước GAN (~3 phút GPU nhà) sau MelHead F0.
+
+## D-027 — Chuẩn hoá: đọc công thức toán / lý / hoá trước mọi luật khác (2026-12-01)
+- `LearningAI/shared/vietspeak/frontend/normalizer/rules_formula.py`, gọi đầu `Normalizer._pre` (sau NFC). 3 bước: hoá học -> đơn vị lý -> toán.
+- Chỉ động vào đoạn CHẮC là công thức; nghi ngờ thì để luật cũ xử lý (an toàn hơn đọc sai văn thường). Xem [[LESSONS#L-038 — Đọc công thức toán / lý / hoá: bộ thử tự viết KHÔNG đủ, phải chạy văn bản thật (2026-12-01)]].
+- Kiểm: `research/so_sanh_g2p/cham_cong_thuc.py` (500) + `chay.py vietspeak` / `cham.py` (1000) + so âm vị trên văn thật. Rollback: bỏ dòng `rf.doc_cong_thuc(...)` trong `_pre`.
