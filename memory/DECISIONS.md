@@ -132,3 +132,4 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
 - Luật chung `LearningAI/shared/vietspeak/frontend/doc_lien.py` (danh sách TU_LIEN: đen ta, an pha, lam đa, ô mê ga, cô sin, vec tơ...), hệ số 0,55 mặc định — người dùng chọn sau khi nghe A/B 0,7 vs 0,55 (1,0 = tắt).
 - Dùng ở VietSpeak-HD (`synth_hd.py`) và SaymeAI-Flash (`engine.mel_cau`). saymeai (ZeroTTS, tự hồi quy) KHÔNG áp được (không có độ dài từng âm).
 - Đã chốt 0,55 (2026-12-01).
+- Bổ sung saymeai (ZeroTTS, 2026-12-01): không chỉnh độ dài được -> VIẾT DÍNH sau chuẩn hoá (`saymeai/engine.py` `_DINH_LIEN`): đenta, bêta, gamma, têta, xíchma, ômêga. Whisper nghe "một từ": "đenta" 3/4 vs "đen ta" 1/4. KHÔNG dính: anpha, lamđa (-> "làm đa" sai thanh), pờxi, épxilon. Chỉ nối khi văn gốc có ký hiệu Hy Lạp tương ứng ("ông Tê ta về" giữ nguyên).
