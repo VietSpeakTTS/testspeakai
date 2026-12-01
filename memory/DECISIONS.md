@@ -126,3 +126,9 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
 - Chỉ áp cho: khối `$…$` / `\(…\)` / `\[…\]`, hoặc CẢ đầu vào là công thức (không có câu tiếng Việt). Câu thường có công thức ngắn vẫn đi luật dòng D-027.
 - Quy ước theo bộ 500 của người dùng: "A hoa", "vectơ", "chỉ số dưới", "có dấu chuẩn"; hoá: "hát chỉ số hai ô", "hệ số hai của", "mang điện tích ba dương", "nồng độ".
 - Rollback: `doc_khoi_cong_thuc` trả None (bỏ khối try đầu `doc_cong_thuc`). Kiểm: `cham_500_cong_that.py`.
+
+## D-029 — Từ đọc liền: rút âm tiết không-cuối của tên nhiều âm tiết (2026-12-01)
+- Người dùng: "Δ phải đọc liền là đen ta, không tách đen, ta". Đo: không có khoảng lặng; âm "đen" giữ đủ độ dài như từ riêng -> nghe rời.
+- Luật chung `LearningAI/shared/vietspeak/frontend/doc_lien.py` (danh sách TU_LIEN: đen ta, an pha, lam đa, ô mê ga, cô sin, vec tơ...), hệ số 0,7 mặc định (1,0 = tắt).
+- Dùng ở VietSpeak-HD (`synth_hd.py`) và SaymeAI-Flash (`engine.mel_cau`). saymeai (ZeroTTS, tự hồi quy) KHÔNG áp được (không có độ dài từng âm).
+- Chờ người dùng nghe chọn hệ số (0,7 / 0,55): `D:/phanmem/claude/delta_*.wav`.
