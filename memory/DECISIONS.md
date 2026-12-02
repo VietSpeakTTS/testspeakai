@@ -1,7 +1,7 @@
 ---
 title: Quyết định kỹ thuật
 tags: [memory, decisions, adr]
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Quyết định (ADR)
@@ -133,3 +133,9 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
 - Dùng ở VietSpeak-HD (`synth_hd.py`) và SaymeAI-Flash (`engine.mel_cau`). saymeai (ZeroTTS, tự hồi quy) KHÔNG áp được (không có độ dài từng âm).
 - Đã chốt 0,55 (2026-12-01).
 - Bổ sung saymeai (ZeroTTS, 2026-12-01): không chỉnh độ dài được -> VIẾT DÍNH sau chuẩn hoá (`saymeai/engine.py` `_DINH_LIEN`): đenta, bêta, gamma, têta, xíchma, ômêga. Whisper nghe "một từ": "đenta" 3/4 vs "đen ta" 1/4. KHÔNG dính: anpha, lamđa (-> "làm đa" sai thanh), pờxi, épxilon. Chỉ nối khi văn gốc có ký hiệu Hy Lạp tương ứng ("ông Tê ta về" giữ nguyên).
+
+## D-030 — LiquidCodec chạy nhanh: flow 4 bước + MaskGIT 4 vòng + nhiều tiến trình; đọc bằng MỘT môi trường `.venv-codec` (2026-12-02)
+- **Cấu hình đọc mặc định cho LiquidCodec:** flow ngữ điệu 4 bước (thay 10), MaskGIT 4 vòng (thay 12), cfg 2,0; sinh mã 8 tiến trình + giải mã 8 tiến trình (1 luồng/tiến trình).
+- **Lý do:** đo Sơn Tinh: 34,5 s -> ~7,7 s (RTF 0,33 -> ~0,074), CER 4/6/8/12 vòng như nhau 5,2–5,4% ([[LESSONS#L-046 — Tăng tốc LiquidCodec KHÔNG train lại: 34,5 s -> 7,7 s cho Sơn Tinh 104 s (2026-12-02)]]).
+- **Môi trường:** đọc/server chỉ cần `.venv-codec` (+ `sea-g2p==0.11.0`); `.venv-tts` giữ cho train GPU (transformers 4.57 + torch cu118 — không nâng).
+- Hướng dẫn: `research/so_sanh_tocdo/LIQUID_NHANH.md`. Việc tiếp: chạy gối sinh/giải, server FastAPI + Docker, ONNX.

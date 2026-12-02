@@ -79,7 +79,7 @@ ZeroTTS trên CPU bị nghẽn băng thông RAM, không phải nhân CPU ([[LESS
 | Thứ | Đường dẫn | Ghi chú |
 |---|---|---|
 | ZeroTTS 4-bit / 8-bit | `D:\models\zerotts_w4`, `D:\models\zerotts_w8` | MatMulNBits; giọng phải chép vào `voices/` của từng bản |
-| LiquidCodec | `D:\models\liquid-codec` | LFM Open License; cần `.venv-codec` (transformers 5.x, torch CPU) |
+| LiquidCodec | `D:\models\liquid-codec` | LFM Open License; cần `.venv-codec` (transformers 5.x, torch CPU). Từ 2026-12-02 `.venv-codec` có `sea-g2p` -> chạy được CẢ sinh mã + giải mã (D-030, `research/so_sanh_tocdo/LIQUID_NHANH.md`) |
 | x-vector VieNeu | `D:\models\vieneu-spk\speaker_encoder.onnx` | thước đo giống giọng (L-019) |
 | Piper tiếng Việt | `D:\models\piper-vi`, `.venv-piper` | để so sánh |
 | Giọng Ngọc Huyền | `data/ngochuyen/` (raw 3091 câu, vs_feats, mfa_tg, lpcnet, liq, ckpt_lpcnet_gpu.pt, ckpt_v1/g2.pt, ckpt_liq, prosody_st) | nguồn http://103.68.251.92/kichbanfull2/ngochuyen/ |

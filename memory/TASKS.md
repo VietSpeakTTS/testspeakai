@@ -79,3 +79,7 @@ updated: 2026-12-01
 - [ ] VSA-TTS V2: chờ duyệt E0 (thước đo lỗi thanh) + E1 (khứ hồi codec: CER/TER/F0/phonation), ~2 giờ; sau đó E3 phonation, E4 ablation (~5 giờ GPU)
 - [ ] HD đọc âm tiết đơn lẻ yếu (á không lên, ạ mất, quá ngắn): độ dài tối thiểu cho câu 1–2 âm tiết
 - [ ] saymeai: `say()` giữ cả bài trong RAM — thêm ghi dần cho truyện dài
+- [ ] Thanh điệu (L-045): bật A2 (`--khuon`) cho HD? (nữa 17->19/20); tinh chỉnh MelHead bám F0 vùng thấp (~30–60 phút GPU) — chờ duyệt
+- [x] LiquidCodec nhanh không train lại (D-030, L-046, `research/so_sanh_tocdo/LIQUID_NHANH.md`): 34,5 s -> 7,7 s Sơn Tinh; 1 môi trường `.venv-codec` đủ để đọc
+- [ ] LiquidCodec: sinh + giải gối nhau 1 môi trường -> server FastAPI + Docker -> ONNX; khứ hồi P0 (giữ thanh?)
+- [ ] SaymeAI-Flash: sửa R6 (MFA đa giọng + cổng lọc) — chờ duyệt

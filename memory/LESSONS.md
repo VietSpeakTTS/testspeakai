@@ -269,3 +269,21 @@ Hồ sơ âm học (40 câu Sơn Tinh): flow ngữ điệu ~70%, MelHead ~20%; n
 | HD-LPCNet 4 luồng | 15 s | **0,69 GB** | 2,9 lõi | 0,114 | 6,8 phút |
 | saymeai 2 luồng × 8 đoạn | 43 s | 5,4 GB | 6,9 lõi | 0,35–0,38 | ~21 phút |
 saymeai (bench_saymeai_sontinh.py): 4×1 RTF 0,84 (~50 phút/giờ); 2×4 0,46; **2×8 0,35 (tốt nhất)**; 1×16 0,43; câu đầu ~0,76 s.
+
+## L-045 — Thanh hỏi/ngã/nặng bị "phẳng" ở VietSpeak-HD: gốc ở MelHead NÉN cao độ thấp, không ở flow (2026-12-02)
+`research/thanh_dieu/` — khuôn thanh thật `mau_thanh.py` (3091 câu, MFA + WORLD), chấm `cham_thanh.py` (65 câu MỚI từ truyen.txt).
+- Khuôn Ngọc Huyền: hỏi = RƠI MẠNH (biên độ 5,3 bán cung; huyền 3,6) — không vòng lên; ngã vọt cuối +2,3 (cuối câu +3,8).
+- Whisper KHÔNG chấm được "ả": bản THU THẬT cũng 0/2 ("óng ả" -> "ống à"). "nữa" thì tin được (thật 15/15).
+- Kết quả: gốc "nữa" 17/20, CER 9,4% | A (ép khuôn ngã/hỏi/sắc) 19/20, 9,7% | A2 (+nặng, ngưỡng 0,85) 19/20, 9,5% |
+  C1/C2 (tinh chỉnh flow có trọng số thanh / + mất mát hình, 4000 bước) 18/20, ~9,3% — hình thanh trên âm ra KHÔNG đổi |
+  A3 (ép 100% khuôn) hình vẫn không đổi, CER 10,5% (hại).
+- Nguyên nhân: MelHead bám F0 đi LÊN (+6 -> +6,0) nhưng NÉN đi XUỐNG (−6 -> −3,2); trễ chỉ 13 ms. Đoạn rơi xuống đáy của hỏi/nặng và chỗ trũng của ngã
+  bị nén -> nghe phẳng. Sửa ở flow/F0 vào không đủ -> cần tinh chỉnh MelHead (nhánh F0) cho bám cả vùng thấp (như L-041 với LPCNet).
+
+## L-046 — Tăng tốc LiquidCodec KHÔNG train lại: 34,5 s -> 7,7 s cho Sơn Tinh 104 s (2026-12-02)
+`research/so_sanh_tocdo/{liq_nhanh.py, liq_pool.py}` — Ngọc Huyền ckpt_liq/step4000 + prosody_st, CPU.
+- Số bước (4 luồng, tuần tự): flow ngữ điệu 10 bước (mặc định ẩn trong Prosody.__call__) x MaskGIT 12 vòng = sinh 30,3 s;
+  4x12 22,1 s; 4x8 16,2 s; 4x6 13,6 s; **4x4 10,9 s** — CER 5,2–5,4% như nhau (không giảm chất lượng).
+- Nhiều tiến trình (4x4): sinh 4 / 8 tiến trình 6,7 / **4,5 s**; giải mã 4x1 / 8x1 / 4x2 = 4,1 / **3,2** / 3,6 s (tuần tự 5,8 s).
+- Tổng 8+8 tiến trình ~7,7 s (RTF ~0,074; trước 0,33) nếu chạy nối tiếp; nạp 11–17 s mỗi nhóm (giữ pool khi làm dịch vụ). CER 6,5% (dao động seed, L-017).
+- Vẫn chậm hơn HD 8 tiến trình (4,0 s) vì giải mã Liquid nặng hơn Vocos ~2 lần và phải chạy 2 môi trường Python.

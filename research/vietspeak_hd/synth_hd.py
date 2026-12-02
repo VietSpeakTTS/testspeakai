@@ -70,6 +70,11 @@ class VietSpeakHD:
         h, dur_log, en_p, tc = m.g1(t["ph"], t["tone"], t["pos"], t["bnd"], t["cls"])
         dur75 = ((torch.exp(dur_log[0, 0]) - 1.0) / max(speed, 1e-3)).round().long().clamp_min(MIN_FRAMES)
         dur75 = doc_lien(q, dur75, getattr(self, "he_so_lien", None))
+        kt = getattr(self, "khuon", None)                                # phương án A: ép khuôn thanh (research/thanh_dieu/khuon_thanh.py)
+        if kt is not None:
+            from vietspeak.frontend.phonemizer import phoneme_set as _ps
+            ds_kt = kt.am_tiet(q, t["ph"][0].tolist(), t["tone"][0].tolist(), _ps.PHONEMES.index("<sil>"))
+            dur75 = kt.keo_dai_dur(ds_kt, dur75)
         dur100 = torch.from_numpy(fx.dur75_to_dur100(dur75.numpy())); n = t["ph"].shape[1]
         i75 = torch.repeat_interleave(torch.arange(n), dur75); _, f0_75, vuv_75 = m.g2(h[:, :, i75], tc[:, :, i75], en_p[:, :, i75])
         if getattr(self, "pros", None) is not None:                     # thay cao độ G2 bằng cao độ flow (cùng thang log Hz)
@@ -85,6 +90,8 @@ class VietSpeakHD:
                               steps=self.flow_steps)   # 4 bước: RTF 0,32->0,19, độ rộng cao độ giữ nguyên (313 vs 317 cent)
             lf = torch.as_tensor(np.asarray(lf), dtype=f0_75.dtype)[None, None]
             f0_75 = lf[..., : f0_75.shape[-1]] if lf.shape[-1] >= f0_75.shape[-1] else torch.nn.functional.pad(lf, (0, f0_75.shape[-1] - lf.shape[-1]), mode="replicate")
+        if kt is not None:
+            f0_75 = kt.ep(ds_kt, dur75, f0_75)
         i100 = torch.repeat_interleave(torch.arange(n), dur100); T = i100.shape[0]
         f0 = torch.nn.functional.interpolate(f0_75, size=T, mode="linear", align_corners=False)
         vuv = torch.nn.functional.interpolate(vuv_75, size=T, mode="linear", align_corners=False)

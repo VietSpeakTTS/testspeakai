@@ -102,3 +102,4 @@ updated: 2026-12-01
 - So sánh 3091 câu: raw giống 0,843 / CER 11,7%; raw_saymeai 0,759 / 10,6% -> train dùng raw. 17 câu nghi lệch: `data/ngochuyen/cau_nghi_lech_loi.txt` (đa số lỗi Whisper).
 - VietSpeakHD-LPCNet: đầu F0 (`ckpt_lpcnet_f0.pt`, L-041) -> file 9 Sơn Tinh CER 2,7%, giống 0,910, RTF 0,13 (4 luồng). Chờ người dùng nghe 7/8/9.
 - Tốc độ: HD sửa B-017 + 4 tiến trình -> Sơn Tinh 7,3 s (RTF 0,07; cũ 29 s). saymeai nhanh nhất RTF 0,35, RAM 5,4 GB; LiquidCodec 0,33; HD-LPCNet 0,11 (RAM 0,7 GB). Đang đọc D:/truyen.txt (~4,5–5 giờ) bằng HD 8 tiến trình.
+- LiquidCodec nhanh (D-030): Sơn Tinh 34,5 s -> 7,7 s, không train lại; đọc chỉ cần `.venv-codec`. Thanh điệu HD (L-045): A2 giúp "nữa" 17->19/20; gốc lỗi = MelHead nén cao độ thấp.
