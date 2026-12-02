@@ -232,3 +232,40 @@ ZeroTTS.synthesize_stream + bản sửa còn dùng được khi phát trực ti�
 - Thử (Whisper, 2 lần mỗi bản): gốc "2X bình phương"; thêm phẩy trước -> "ách"; "a, ích" -> đủ nhưng ngắt rời; **"a nhân ích" -> "2A nhân ích" cả 2 lần** => chọn.
 - Luật (`rules_formula._doc_bien`): chỉ chữ "a" đứng trước biến bắt đầu bằng nguyên âm mới chèn "nhân" ("un" giữ nguyên).
 - "trừ" Whisper nghe "chữ": giọng Bắc gộp tr/ch, không phải lỗi bộ đọc.
+
+## L-041 — Đầu LPCNet "bỏ qua" F0 đầu vào vì kênh quá nhỏ; phóng kênh ×10 mới học được (2026-12-02)
+VietSpeakHD-LPCNet (`research/vietspeakhd_lpcnet/`): đưa F0 flow vào đầu LPCNet gốc -> cao độ vẫn phẳng.
+- Kênh F0 vào = log Hz × 0,2 -> dao động chỉ ~±0,02. Tinh chỉnh 30 vòng với F0 THẬT (70% câu): val lệch cao độ 104 -> 105 cent (KHÔNG học).
+- Đổi tham số tương đương (conv 1×1): vào = 0,2·S·(logF0 − C), W/S, bias += W·0,2·C (C = 5,377). S=10: 104 -> **66 cent**, val ceps 0,4235 -> 0,4160; S=30: 57 cent, nghe/chấm như S=10.
+- Sơn Tinh (Whisper medium, giống so với 60 câu raw): HD 2,5%/0,939 | A 2,9%/0,909/1200 cent | B ép 3,3%/0,897/1278 | **C đầu F0 2,7%/0,910/1251**.
+- Train theo lô GPU: 2,2 phút. Phát LPCNet 4 luồng (ctypes nhả GIL, mỗi luồng 1 bộ giải mã): RTF 0,34 -> 0,13.
+
+## L-042 — Đo công bằng: VietSpeak-HD (mel+Vocos) KHÔNG chậm hơn HD-LPCNet trên CPU (2026-12-02)
+`research/vietspeakhd_lpcnet/do_toc_do.py` — Ngọc Huyền, Sơn Tinh 104 s, cùng máy (16 luồng logic), cùng torch threads, làm nóng + trung vị 2 lần, flow 4 bước.
+| | 4 luồng: toàn văn / RTF* / câu đầu | 1 luồng: toàn văn / RTF* / câu đầu | nạp |
+|---|---|---|---|
+| HD mel+Vocos | 9,9 s / 0,095 / 176 ms | 18,5 s / 0,176 / 281 ms | 2,5 s |
+| HD-LPCNet (phát 4 luồng) | 9,8 s / 0,094 / 301 ms | 24,2 s / 0,232 / 365 ms | 0,1 s |
+*RTF tính trên 104 s (LPCNet cộng lại lặng 0,35 s/câu). Phát LPCNet 1 luồng 15 s (lấy mẫu từng mẫu) > Vocos 3,3–7,3 s (iSTFT, theo khung). Số RTF cũ "HD 0,26" là đo kèm nạp/khác cấu hình -> không dùng để so.
+-> Lợi thế LPCNet chỉ còn: nạp nhanh, model nhỏ, RAM thấp. Không phải tốc độ. Giả thuyết "Nano backend nhanh hơn" cần xem lại.
+- Bổ sung (cùng ngày): HD 2/8/16 luồng: 12,0/8,2/7,5 s (phát Vocos 4,3->1,8 s; âm học ~6 s gần như KHÔNG giảm vì chạy tuần tự từng câu, tensor nhỏ). HD-LPCNet phát N luồng: 14,7/7,4/6,7 s. Đa luồng của HD = luồng torch bên trong (tự động), của LPCNet = nhiều câu cùng lúc (mỗi luồng 1 bộ giải mã C) — trước 2026-12-02 LPCNet chỉ chạy 1 luồng (L-023 "luồng không ảnh hưởng").
+- LiquidCodec (step4000+flow, cùng Sơn Tinh, `research/so_sanh_tocdo/bench_liq_sontinh.py`): 4 luồng sinh mã 28,4 s + giải mã 6,1 s = 34,5 s (RTF ~0,33), câu đầu ~0,6 s, nạp ~16 s; 1 luồng 61,9 s (RTF ~0,59). Chậm hơn HD ~3,5 lần (sinh mã flow 12 bước + CFG ×2).
+
+## L-043 — Tăng tốc VietSpeak-HD: âm học bằng NHIỀU TIẾN TRÌNH (luồng thì không ăn thua vì GIL) (2026-12-02)
+Hồ sơ âm học (40 câu Sơn Tinh): flow ngữ điệu ~70%, MelHead ~20%; nhiều phép tính nhỏ -> luồng torch không giúp.
+- Luồng (nhiều câu cùng lúc, `synth_hd_song_song.py`): 11,6–16 s — KHÔNG nhanh hơn (tranh GIL).
+- Tiến trình (`research/vietspeak_hd/hd_nhieu_tien_trinh.py`, mỗi tiến trình 1 bản G1+flow+MelHead, 1 luồng; Vocos 1 lần ở tiến trình chính):
+  âm học 1/2/4/8 tiến trình: 11,1 / 5,9 / 3,4 / 2,5 s; Vocos 4/8/16 luồng: 3,2 / 2,1 / 1,7 s.
+  **8 tiến trình + Vocos 16 luồng: toàn văn 4,0 s (RTF 0,038)**, trước 9,9 s (RTF 0,095). Nạp ~6 s (giữ pool khi làm dịch vụ).
+- Chất lượng giữ nguyên: CER 2,5% / giống 0,938 (bản gốc 2,5% / 0,939). Bẫy: phải nạp Vocos riêng giọng `vocos_hd_best.pt` (Vocos gốc: giống 0,900).
+
+## L-044 — Tài nguyên khi đọc Sơn Tinh 104 s (cả lần chạy, gồm nạp; `research/so_sanh_tocdo/do_tai_nguyen.py`) (2026-12-02)
+| Bản | Thời gian lệnh | RAM đỉnh | CPU TB | RTF (chỉ đọc) | 1 giờ ~ |
+|---|---|---|---|---|---|
+| HD synth_hd.py (lỗi 1 luồng B-017) | 47 s | 1,14 GB | 0,6 lõi | 0,28 | 17 phút |
+| HD 4 luồng (đặt lại luồng, gồm chuẩn hoá LUFS 2,3 s) | 20 s | 1,17 GB | 2,4 lõi | 0,14 | 8,6 phút |
+| HD 4 tiến trình | 21 s/2 lượt | 2,6 GB | 4,5 lõi | 0,052 | 3,1 phút |
+| HD 8 tiến trình | 22 s/2 lượt | 4,6 GB | 7,6 lõi | 0,043 | 2,6 phút |
+| HD-LPCNet 4 luồng | 15 s | **0,69 GB** | 2,9 lõi | 0,114 | 6,8 phút |
+| saymeai 2 luồng × 8 đoạn | 43 s | 5,4 GB | 6,9 lõi | 0,35–0,38 | ~21 phút |
+saymeai (bench_saymeai_sontinh.py): 4×1 RTF 0,84 (~50 phút/giờ); 2×4 0,46; **2×8 0,35 (tốt nhất)**; 1×16 0,43; câu đầu ~0,76 s.

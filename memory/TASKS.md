@@ -71,3 +71,11 @@ updated: 2026-12-01
 - [ ] `voice_samples/duyen_ha_my/` (749 clip, 210 MB, chỉ dùng 9) — hỏi người dùng trước khi xoá
 - [ ] `C:\Users\Admin\Documents\MFA\` (file tạm MFA) sau khi xong v1
 - [ ] Checkpoint v0 `data/nho_ngot_ngao/ckpt/` (~330 MB mỗi file)
+
+## VietSpeakHD-LPCNet + tốc độ + VSA-TTS V2 (2026-12-02)
+- [x] VietSpeakHD-LPCNet: flow F0 + đầu nghe theo F0 (`train_f0_that.py`, L-041), phát 4 luồng; bản train trên `raw_saymeai` (`data/ngochuyen_sm`, file 10)
+- [x] Đo tốc độ công bằng HD / HD-LPCNet / LiquidCodec / saymeai + CPU/RAM (L-042, L-044); sửa B-017 (HD 1 luồng); HD nhiều tiến trình + Vocos theo đoạn (L-043)
+- [ ] Người dùng nghe file 7/8/9/10/11 (thư mục so_sanh_sontinh_hd_vixtts) + 6 dấu (D:/phanmem/claude/thu_6_dau)
+- [ ] VSA-TTS V2: chờ duyệt E0 (thước đo lỗi thanh) + E1 (khứ hồi codec: CER/TER/F0/phonation), ~2 giờ; sau đó E3 phonation, E4 ablation (~5 giờ GPU)
+- [ ] HD đọc âm tiết đơn lẻ yếu (á không lên, ạ mất, quá ngắn): độ dài tối thiểu cho câu 1–2 âm tiết
+- [ ] saymeai: `say()` giữ cả bài trong RAM — thêm ghi dần cho truyện dài

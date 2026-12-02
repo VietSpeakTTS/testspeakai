@@ -67,3 +67,9 @@ Triệu chứng: giọng nữ đủ 300 câu, giọng nam chỉ 4–15 câu (`pi
 - **Nguyên nhân:** viết hàm bằng heredoc Python lồng nhau, `r"\1"` bị hiểu thành ký tự `\x01` (lại là bẫy thoát chuỗi như B-005).
 - **Sửa:** `lambda m: m.group(1)` thay cho chuỗi thay thế `\1`; kiểm bằng chạy thử in `repr()`.
 - **File:** tools/zt_duoi.py
+
+## B-017 — VietSpeak-HD (`synth_hd.py`) luôn chạy 1 luồng torch dù `threads=4` (2026-12-02)
+- Triệu chứng: Sơn Tinh 104 s mất 24–29 s (RTF 0,26–0,28), CPU chỉ ~0,6 lõi; đo bằng script riêng thì 9,9 s.
+- Nguyên nhân: `VietSpeakHD.__init__` gọi `torch.set_num_threads(threads)` TRƯỚC, rồi `VietSpeakLPCNetTTS(..., threads=1)` đặt lại về 1.
+- Sửa (2026-12-02, người dùng duyệt): đặt lại `torch.set_num_threads(threads)` SAU khi tạo VietSpeakLPCNetTTS trong `__init__`.
+- File: `research/vietspeak_hd/synth_hd.py`.

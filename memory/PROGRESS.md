@@ -97,3 +97,8 @@ updated: 2026-12-01
 - Chuẩn hoá đọc công thức (D-027): bộ 500 công thức toán/lý/hoá 500/500, bộ 1000 cũ 1000/1000, văn thật 10.023 câu chỉ đổi 3 câu (đều tốt hơn). Đo hậu xử lý HD bằng công cụ (L-037): giữ tắt.
 - Công thức nhiều tầng (D-028): bộ 500 người dùng giống lời chuẩn 26%→64% (LaTeX), 24%→62% (chữ thường), 0 ký hiệu sót; 1000/1000 + 500/500 giữ nguyên; văn thật 10.023 câu chỉ 3 câu đổi (tốt hơn).
 - Lệnh gộp `train_giong_hd.sh` đã có bước GAN 5b (tự chọn mốc). Thử phần chọn mốc trên Ngọc Huyền: chọn s1000 (net 1,08) — khớp mốc đã kiểm chứng.
+
+### 2026-12-02 — VietSpeakHD-LPCNet tinh chỉnh + so sánh raw/raw_saymeai
+- So sánh 3091 câu: raw giống 0,843 / CER 11,7%; raw_saymeai 0,759 / 10,6% -> train dùng raw. 17 câu nghi lệch: `data/ngochuyen/cau_nghi_lech_loi.txt` (đa số lỗi Whisper).
+- VietSpeakHD-LPCNet: đầu F0 (`ckpt_lpcnet_f0.pt`, L-041) -> file 9 Sơn Tinh CER 2,7%, giống 0,910, RTF 0,13 (4 luồng). Chờ người dùng nghe 7/8/9.
+- Tốc độ: HD sửa B-017 + 4 tiến trình -> Sơn Tinh 7,3 s (RTF 0,07; cũ 29 s). saymeai nhanh nhất RTF 0,35, RAM 5,4 GB; LiquidCodec 0,33; HD-LPCNet 0,11 (RAM 0,7 GB). Đang đọc D:/truyen.txt (~4,5–5 giờ) bằng HD 8 tiến trình.
