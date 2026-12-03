@@ -84,3 +84,11 @@ ZeroTTS trên CPU bị nghẽn băng thông RAM, không phải nhân CPU ([[LESS
 | Piper tiếng Việt | `D:\models\piper-vi`, `.venv-piper` | để so sánh |
 | Giọng Ngọc Huyền | `data/ngochuyen/` (raw 3091 câu, vs_feats, mfa_tg, lpcnet, liq, ckpt_lpcnet_gpu.pt, ckpt_v1/g2.pt, ckpt_liq, prosody_st) | nguồn http://103.68.251.92/kichbanfull2/ngochuyen/ |
 | venv mới | `.venv-codec`, `.venv-piper` | |
+
+## Kho mã (GitHub, tài khoản VietSpeakTTS) — 2026-12-03
+| Thư mục | Repo | Chế độ |
+|---|---|---|
+| `D:/phanmem/claude/doctiengviet` (bộ nhớ, research) | `VietSpeakTTS/testspeakai` | ⚠️ PUBLIC (CLAUDE.md yêu cầu private — chờ người dùng quyết) |
+| `D:/phanmem/claude/SaymeAI-Flash` | `VietSpeakTTS/SaymeAI-Flash` | private |
+| `D:/phanmem/claude/saymeai-lm` | `VietSpeakTTS/saymeai-lm` | private (`.gitignore` chặn model/, data/, thu/, *.pt/wav/mp3/npz) |
+GitHub CLI: `"/c/Program Files/GitHub CLI/gh.exe"` (đã đăng nhập VietSpeakTTS). Không đưa model/dữ liệu giọng lên repo nào.

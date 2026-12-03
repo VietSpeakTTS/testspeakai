@@ -79,3 +79,8 @@ Triệu chứng: giọng nữ đủ 300 câu, giọng nam chỉ 4–15 câu (`pi
 - Nguyên nhân: sửa file bằng Python `Path.write_text()` trên Windows ghi xuống dòng CRLF -> `set -e\r`.
 - Cách sửa: `sed -i 's/\r$//' <file>` trước khi đẩy lên; khi sửa .sh bằng Python dùng `write_text(..., newline="\n")`. Kiểm: `file cloud/chay_p3.sh` không được có "CRLF".
 - File: SaymeAI-Flash/cloud/chay_p3.sh (và mọi .py/.sh sửa bằng script).
+
+## B-019 — p3f_mel_f0 OOM trên RTX 5090 32 GB (2026-12-03)
+- Triệu chứng: `torch.OutOfMemoryError` sau "TRƯỚC: L1…", các bước sau (GTA, Vocos) chạy rỗng (`model/f0/flash.pt` không có, `randrange` rỗng).
+- Nguyên nhân: lô 24 + câu thẻ VieNeu dài + E(mel) có gradient.
+- Sửa: `--batch 12 --max-khung 1200` (bỏ câu > 12 s), val lô 8; script điều phối kiểm tra file đầu ra trước bước sau (chay_gpu3.sh).
