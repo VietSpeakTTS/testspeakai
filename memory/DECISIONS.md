@@ -164,5 +164,5 @@ Cấu hình chốt cho giọng NH (thay thế D-031 RIÊNG cho NH: dùng Vocos r
 - vocos = `model/vocos_nh_hd_b16000.pt` (hop 240)
 - engine `_vuv`: cờ hữu thanh theo âm vị thay vuv G2 (L-062) — mặc định bật (vuv_luat), áp dụng mọi giọng
 - PauseHead `model/ngat.pt` (697 giọng, ngưỡng 0) — mặc định bật khi có file
-- Tốc độ: hồ sơ toc_do 1,0 hoặc 0,97 (người dùng đang chọn trên dashboard)
+- Tốc độ: toc_do 1,0 (người dùng chọn 2026-12-03, so A/B với 0,97 trên dashboard)
 Số đo Sơn Tinh: 6 lỗi Whisper (HD 9), CER 6,3%, giống giọng 0,821. Giọng khác: chờ Vocos nhiều giọng hop 240 + MelHead bám F0 (đợt GPU 2).
