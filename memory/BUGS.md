@@ -73,3 +73,9 @@ Triệu chứng: giọng nữ đủ 300 câu, giọng nam chỉ 4–15 câu (`pi
 - Nguyên nhân: `VietSpeakHD.__init__` gọi `torch.set_num_threads(threads)` TRƯỚC, rồi `VietSpeakLPCNetTTS(..., threads=1)` đặt lại về 1.
 - Sửa (2026-12-02, người dùng duyệt): đặt lại `torch.set_num_threads(threads)` SAU khi tạo VietSpeakLPCNetTTS trong `__init__`.
 - File: `research/vietspeak_hd/synth_hd.py`.
+
+## B-018 — `set: Illegal option -` khi chạy chay_p3.sh trên máy thuê (2026-12-02)
+- Triệu chứng: `sh SaymeAI-Flash/cloud/chay_gan_moi.sh` báo `9: set: Illegal option -`, lệnh GAN xếp sau chặng 1 không chạy.
+- Nguyên nhân: sửa file bằng Python `Path.write_text()` trên Windows ghi xuống dòng CRLF -> `set -e\r`.
+- Cách sửa: `sed -i 's/\r$//' <file>` trước khi đẩy lên; khi sửa .sh bằng Python dùng `write_text(..., newline="\n")`. Kiểm: `file cloud/chay_p3.sh` không được có "CRLF".
+- File: SaymeAI-Flash/cloud/chay_p3.sh (và mọi .py/.sh sửa bằng script).

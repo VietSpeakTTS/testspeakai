@@ -1,7 +1,7 @@
 ---
 title: Quyết định kỹ thuật
 tags: [memory, decisions, adr]
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Quyết định (ADR)
@@ -139,3 +139,30 @@ Quy trình làm giọng đầy đủ: `research/vietspeak_hd/QUY_TRINH.md` (ngư
 - **Lý do:** đo Sơn Tinh: 34,5 s -> ~7,7 s (RTF 0,33 -> ~0,074), CER 4/6/8/12 vòng như nhau 5,2–5,4% ([[LESSONS#L-046 — Tăng tốc LiquidCodec KHÔNG train lại: 34,5 s -> 7,7 s cho Sơn Tinh 104 s (2026-12-02)]]).
 - **Môi trường:** đọc/server chỉ cần `.venv-codec` (+ `sea-g2p==0.11.0`); `.venv-tts` giữ cho train GPU (transformers 4.57 + torch cu118 — không nâng).
 - Hướng dẫn: `research/so_sanh_tocdo/LIQUID_NHANH.md`. Việc tiếp: chạy gối sinh/giải, server FastAPI + Docker, ONNX.
+
+## D-031 — Flash: Vocos mặc định = nhiều giọng (vocos_flash.pt) hoặc Vocos gốc; KHÔNG dùng Vocos riêng NH (2026-12-02)
+- Thay việc engine tự nạp `model/vocos.pt` (= vocos_hd_b16000 của NH) -> rè mọi giọng, nặng nhất giọng nam ([[LESSONS#L-054 — Tiếng rè của Flash B = Vocos RIÊNG Ngọc Huyền bị dùng cho mọi giọng (2026-12-02)]]).
+- Engine: `model/vocos_flash.pt` nếu có, không thì charactr/vocos-mel-24khz. Bản NH giữ ở `model/vocos_nh_hd_b16000.pt` (truyền `vocos=` nếu muốn).
+- Chọn bản Vocos tinh chỉnh theo SQUIM PESQ*/SI-SDR* + giống + nghe, không theo mel L1 (L-036).
+
+## D-032 — Thẻ âm phi lời + biểu tượng kiểu Yahoo (2026-12-03)
+- Thẻ: [cười] [thở dài] [hắng giọng] [ừm] [shh] [n] (nghỉ n giây). Hướng: **cách 3** — Flash học thẻ như âm vị mới từ bản thu thật (kịch bản `kichban/the_am/kichban_the.txt`, 54 câu/người, đợt thử 5–10 người).
+- Người dùng chốt biểu tượng gõ tắt (đổi về thẻ trước khi đọc): `:))` (`:)))`, `=))`, `:D`) = [cười]; `:-<` = [thở dài]; `:-"` = [hắng giọng] (Yahoo "huýt sáo"); `:-?` = [ừm]; `:-$` = [shh]; `[n]` = nghỉ n giây (vd. `[1]`, `[0.5]`); `...` giữ nghĩa dấu câu thường, KHÔNG phải thẻ nghỉ.
+- Luật: chỉ nhận biểu tượng đứng riêng (cách/đầu/cuối câu); `:)` một ngoặc KHÔNG nhận (dễ trùng ngoặc văn bản); "2:1" không phải biểu tượng.
+- Phần đổi biểu tượng thêm vào engine CÙNG lúc với model có thẻ (trước đó model chưa phát được các âm này).
+
+## D-033 — SaymeAI-LM: model kiểu LM sống song song với Flash (2026-12-03)
+- Thư mục mới `D:/phanmem/claude/saymeai-lm/` (README, KIEN_TRUC, HUONG_DAN, CLAUDE). Mới có thiết kế, chưa code.
+- Lấy ý tưởng VieNeu/NeuTTS (LM sinh mã âm thanh, clone mồi mẫu, thẻ là token) nhưng **tự train từ đầu, không nạp trọng số VieNeu**.
+- Lõi ~120M, tự hồi quy theo khung LiquidCodec 12,5 Hz × 12 mã; front-end + dur + F0 + x-vector lấy từ Flash (dur Flash làm khung chống lặp/bỏ chữ).
+- Flash giữ vai trò bản nhanh; LM là bản hay (cảm xúc, thẻ D-032, clone mồi). Đo tốc độ (P1, RTF ≤ 0,3) trước khi train lớn.
+
+## D-034 — Flash Ngọc Huyền CHUẨN: nh_flash + Vocos riêng NH + voicing theo âm vị + PauseHead (2026-12-03)
+Người dùng nghe dashboard (ngoc_huyen_vuvmoi_*) và Sơn Tinh: "chuẩn luôn, nghe gần giống y hệt rồi".
+Cấu hình chốt cho giọng NH (thay thế D-031 RIÊNG cho NH: dùng Vocos riêng NH vì Vocos gốc ép hop 240 gây kéo lê, L-060):
+- `SaymeAI-Flash/model/dem/nh_flash.pt` (697 + thẻ + tinh chỉnh NH), dur_model = CHÍNH file đó (không dùng nh_flash_dur.pt, L-061)
+- vocos = `model/vocos_nh_hd_b16000.pt` (hop 240)
+- engine `_vuv`: cờ hữu thanh theo âm vị thay vuv G2 (L-062) — mặc định bật (vuv_luat), áp dụng mọi giọng
+- PauseHead `model/ngat.pt` (697 giọng, ngưỡng 0) — mặc định bật khi có file
+- Tốc độ: hồ sơ toc_do 1,0 hoặc 0,97 (người dùng đang chọn trên dashboard)
+Số đo Sơn Tinh: 6 lỗi Whisper (HD 9), CER 6,3%, giống giọng 0,821. Giọng khác: chờ Vocos nhiều giọng hop 240 + MelHead bám F0 (đợt GPU 2).

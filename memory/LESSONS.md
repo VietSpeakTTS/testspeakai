@@ -1,7 +1,7 @@
 ---
 title: Kinh nghiệm kỹ thuật
 tags: [memory, lessons]
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Kinh nghiệm
@@ -287,3 +287,121 @@ saymeai (bench_saymeai_sontinh.py): 4×1 RTF 0,84 (~50 phút/giờ); 2×4 0,46; 
 - Nhiều tiến trình (4x4): sinh 4 / 8 tiến trình 6,7 / **4,5 s**; giải mã 4x1 / 8x1 / 4x2 = 4,1 / **3,2** / 3,6 s (tuần tự 5,8 s).
 - Tổng 8+8 tiến trình ~7,7 s (RTF ~0,074; trước 0,33) nếu chạy nối tiếp; nạp 11–17 s mỗi nhóm (giữ pool khi làm dịch vụ). CER 6,5% (dao động seed, L-017).
 - Vẫn chậm hơn HD 8 tiến trình (4,0 s) vì giải mã Liquid nặng hơn Vocos ~2 lần và phải chạy 2 môi trường Python.
+
+## L-047 — MFA ĐA GIỌNG (SAT) sửa hẳn lỗi gióng của SaymeAI-Flash (2026-12-02)
+- Model MFA 1 giọng nữ ("nho") gióng 91 giọng: âm tiết < 40 ms 4,62%, âm vị 1 khung 14,5% (giọng nam tệ nhất: huu_phuoc 52%/75%, quoc_thang 46%/71%) — xem R6 trong L-036.
+- `mfa train` trên 91 giọng × 40 câu (thư mục con = người nói -> SAT), 40 phút, -j 12; gióng toàn bộ 12 tiến trình ~30–37 phút.
+- Kết quả: âm tiết < 40 ms **0,05%**, âm vị 1 khung **0,2%**; cổng lọc (âm tiết ngắn > 10% hoặc 1 khung > 35%) chỉ bỏ 56/25.220 câu.
+- Bài học: MFA cho nhiều giọng phải train đa giọng; đừng tái dùng model 1 giọng. Chạy được tiếp sau mất điện nhờ dấu `out/sN/xong` mỗi nhóm (phải giữ đúng `-n` để chia nhóm như cũ).
+
+## L-048 — A/B LiqFlash (sinh mã LiquidCodec) vs MelHeadFlash+Vocos, 10 giọng, npz_r6, 30 vòng (2026-12-02)
+- Cùng nhịp + F0 thật, 40 câu val giọng đã train + 8 giọng giữ lại × 6 câu (`SaymeAI-Flash/danh_gia_liq/`, log `ab_danh_gia.log`). Train mỗi bản ~12 phút GPU nhà.
+- Giọng đã train — CER / giống / lệch hình thanh: thật 12,4% / 0,843; **A liq 14,3% / 0,777 / 0,80**; **B mel 11,5% / 0,736 / 0,82**.
+- Giọng chưa train (clone): thật 4,8% / 0,863; **A 8,4% / 0,530 / 0,98**; **B 7,0% / 0,419 / 0,77**.
+- Tốc độ CPU 8 luồng cho 256 s âm: A sinh mã 13,1 s + giải mã Liquid 19,3 s ≈ RTF 0,13; **B 8,6 s ≈ RTF 0,034 (nhanh ~3,8×)**.
+- Kết luận: A giống giọng hơn rõ (+0,04 đã train, +0,11 clone) nhưng chậm hơn, CER và thanh (clone) kém hơn. Ưu tiên tốc độ -> B cho P3 đủ; A chỉ đáng theo nếu âm sắc clone là điểm nghẽn.
+
+## L-049 — Train trên máy thuê: GPU 5090 ngồi chơi vì ghép lô Python nghẽn GIL (2026-12-02)
+- LiqFlash 83 giọng (23.600 câu, lô 32) trên RTX 5090: 1,65 phút/vòng nhưng GPU bận **0–2%**, process Python 170–300% CPU dù `--luong 28` -> ThreadPoolExecutor ghép lô (dau_vao/mo_rong từng câu) bị GIL, thêm luồng vô ích.
+- Container Vast: `nproc` báo nhân MÁY CHỦ (256); số nhân thật lấy từ `/sys/fs/cgroup/cpu.max` (30). Ảnh Vast mới: torch ở `/venv/main`, `activate` chỉ chạy bằng bash (sh báo "Bad substitution") -> thêm `/venv/main/bin` vào PATH. tmux tự mở của Vast nuốt lệnh `tmux new -d "cmd"` -> dùng `send-keys`.
+- Việc cần làm: tính sẵn phần cố định của dau_vao lúc nạp + ghép lô bằng đa TIẾN TRÌNH (DataLoader num_workers), bắt buộc trước khi train 500 giọng (dữ liệu ×6).
+
+## L-050 — LiqFlash 83 giọng (npz_r6, 30 vòng, Vast 5090 ~52 phút) tốt hơn hẳn bản 10 giọng (2026-12-02)
+- Chấm đã sửa (đổi số trong lời Whisper ra chữ). Bản thật: CER 4,4% đã train / 2,7% clone; giống 0,858 / 0,863.
+- **A e029 (`model/flash_liq/liq.pt`)**: đã train CER 6,9%, giống 0,790, lệch thanh 0,61 bán cung; **clone CER 3,8%, giống 0,633, thanh 0,68**.
+- A e020: CER 6,2% / 3,9%, giống 0,788 / 0,636, thanh 0,67 / 0,76 -> e029 thanh tốt hơn rõ, chọn e029.
+- So A 10 giọng (L-048): clone CER 8,4% -> 3,8%, giống 0,530 -> 0,633, thanh 0,98 -> 0,68 bán cung. Nhiều giọng giúp clone đúng như dự đoán.
+- B trong lần chấm này vẫn là ab_mel10 (10 giọng) -> không so công bằng; chờ B 83 giọng + GAN.
+- Tốc độ không đổi: A RTF ~0,13 (sinh mã 13 s + giải Liquid 20 s / 261 s âm).
+
+## L-051 — Flash B 83 giọng (npz_r6) + GAN MelHead trên Vast 5090: hết nhòe ở bước 1500–2000 (2026-12-02)
+- Chặng 1 L1: 40 vòng, 75 phút, val mel tốt nhất 0,1776. Chặng 2 GAN (L1+delta+GAN, toàn bộ câu, 3000 bước): 7,5 phút.
+- Độ dính (thật 0,754 đã train / 0,735 clone): bước 0 0,816/0,785 -> 1000 0,771/0,737 -> **1500 0,763/0,729** -> **2000 0,756/0,723** -> 3000 0,775/0,742 (nhòe LẠI). Chi tiết thời gian thật/model 1,39 -> 1,07 (s2000).
+- L1 tăng nhẹ khi GAN (0,150 -> 0,173) — đúng như L-036: không chọn theo L1. Chọn mốc 1500–2000; >2500 GAN làm kém đi.
+- Mốc ở `SaymeAI-Flash/model/flash_r6/gan/B_s{1000,1500,2000}.pt` (đủ khoá như flash.pt, engine nạp trực tiếp).
+
+## L-052 — A (LiqFlash) vs B+GAN (MelHeadFlash GAN s1500) 83 giọng: B thắng nhẹ + nhanh gấp đôi (2026-12-02)
+- Cùng bộ câu, nhịp + F0 thật. Đã train: thật 4,4%/0,858; A 6,9%/0,790/thanh 0,61; **B s1500 4,9%/0,810/0,62**; B s2000 5,4%/0,812/0,68.
+- Clone (8 giọng giữ lại): thật 2,7%/0,863; A 3,8%/0,633/0,68; **B s1500 2,8%/0,616/0,67**; B s2000 2,9%/0,624/0,69.
+- Sơn Tinh Ngọc Huyền (clone 1 câu, chuỗi đầy đủ, 4 tiến trình): A CER 3,3% RTF 0,093; **B s1500 3,1% RTF 0,051**; B s2000 3,5% RTF 0,048.
+- GAN đóng khoảng cách giống giọng của B (0,499 -> 0,616 clone khi lên 83 giọng + GAN) -> ưu tiên tốc độ: chọn **B s1500** làm Flash mặc định; A giữ làm phương án (giống hơn ~0,02 khi clone).
+
+## L-053 — Độ ổn định giọng theo thời gian: HD > B+GAN > A (2026-12-02)
+`SaymeAI-Flash/tools/cham_on_dinh.py`: cửa sổ 3 s (bước 1,5 s, bỏ lặng), x-vector so với tâm 40 file thật Ngọc Huyền; Sơn Tinh.
+| Bản | giống TB | lệch chuẩn | thấp nhất | % cửa sổ tụt >0,1 | giống 2 cửa sổ liền kề |
+|---|---|---|---|---|---|
+| Thật (40 file ghép) | 0,873 | 0,027 | 0,779 | 0% | 0,869 |
+| HD (train riêng) | 0,845 | 0,022 | 0,793 | 0% | **0,917** |
+| Flash A LiqFlash | 0,699 | 0,039 | 0,586 | 1,5% | 0,841 |
+| **Flash B s1500** | **0,714** | 0,043 | **0,627** | 0% | **0,883** |
+| Flash B s2000 | 0,704 | 0,040 | 0,610 | 0% | 0,881 |
+- HD giữ giọng chắc nhất. B ít trôi giọng hơn A (liền kề 0,883 vs 0,841, không tụt); A lấy mẫu MaskGIT nên câu nọ khác câu kia.
+- Người dùng nghe: B còn tiếng rè "eo éo" nhỏ ở nền (Vocos gặp mel dự đoán) -> hướng sửa: tinh chỉnh Vocos trên mel của B (như vocos_hd_best cho HD).
+- Bổ sung saymeai hiện tại (cùng cách chấm, Sơn Tinh Ngọc Huyền): `sontinh_saymeai.wav` giống TB 0,812, lệch chuẩn 0,041, thấp nhất 0,631, tụt 3,2%, liền kề 0,868; bản stream 0,828 / 0,035 / 0,677 / 1,6% / 0,877. -> giống hơn Flash (~0,81–0,83 vs 0,71) nhưng dao động ngang Flash B và có đoạn tụt; HD vẫn ổn định nhất.
+- Đa tiến trình Flash B s1500 (Sơn Tinh 108,5 s, máy 16 luồng logic): 1/2/4/8 tiến trình 18,5 / 9,7 / 5,5 / **3,8 s (RTF 0,035)** — tăng gần tuyến tính, nhỉnh hơn HD 8 tiến trình (4,0 s). SaymeAI (tự hồi quy) tốt nhất 2×8 RTF 0,35, thêm tiến trình chỉ +20%.
+- Stream Flash B s1500 (`say_stream`, 1 tiến trình 4 luồng, Sơn Tinh Ngọc Huyền): khúc âm đầu **~150–166 ms**, RTF 0,115, không lần nào phát bị chờ (máy luôn tạo nhanh hơn tốc độ phát).
+- Stream vs file (B s1500, Sơn Tinh): giống TB 0,728 vs 0,734, thấp nhất 0,587–0,603 vs 0,641–0,644, stream có 4,5% cửa sổ tụt (3/66) cả với seed khác và ngu_canh 48 -> không do chỗ nối Vocos hay seed; nghi do tách câu đầu ở dấu phẩy / tăng gain 7 dB + tanh. Chênh nhỏ, chưa nghe tai.
+- So VieNeu (cùng thước đo, Sơn Tinh Ngọc Huyền, file L-026): giống TB Turbo 0,856 / Turbo int8 0,859 / Nano16 0,793 / Nano8 0,793 vs **B 0,714**; dao động VieNeu 0,024–0,030 (B 0,043). -> B THUA rõ về giống giọng clone; hơn về tốc độ (RTF 0,035–0,05 vs Nano8 0,15, Turbo 0,48–0,67). Hướng bù: 500 giọng + tinh chỉnh Vocos.
+
+## L-054 — Tiếng rè của Flash B = Vocos RIÊNG Ngọc Huyền bị dùng cho mọi giọng (2026-12-02)
+`SaymeAI-Flash/model/vocos.pt` = bản sao `vocos_hd_b16000` (tinh chỉnh theo mel HD của NH). Engine tự nạp nó -> mọi giọng Flash qua Vocos 1 giọng.
+SQUIM không tham chiếu (`tools/cham_re.py`, cửa sổ 4 s), Sơn Tinh B s1500:
+| Giọng | Vocos | MOS | PESQ* | STOI* | SI-SDR* |
+|---|---|---|---|---|---|
+| NH thật | – | 4,34 | 3,80 | 0,994 | 26,9 |
+| NH | riêng NH b16000 | 4,22 | 3,25 | 0,984 | 18,6 |
+| NH | gốc charactr | 4,21 | **3,58** | 0,992 | **23,6** |
+| adam thật | – | 4,99 | 4,05 | 0,996 | 23,9 |
+| adam | riêng NH b16000 | 4,64 | 2,55 | 0,950 | 10,5 |
+| adam | gốc charactr | **4,95** | **3,82** | 0,994 | **20,3** |
+- Độ giống (x-vector) gần như không đổi giữa 2 Vocos (NH 0,734/0,729; adam 0,890/0,875) -> thước đo giống KHÔNG bắt được rè; phải dùng SQUIM/PESQ*.
+- Bộ chấm A/B (`p3liq_danh_gia.py`) vốn dùng Vocos gốc -> số L-048..L-052 không dính lỗi này; còn engine/bench/stream thì dính.
+- Sửa: đổi tên -> `model/vocos_nh_hd_b16000.pt`; engine nạp `model/vocos_flash.pt` (Vocos nhiều giọng) nếu có, không thì Vocos gốc. Tinh chỉnh Vocos nhiều giọng: `tools/p4_gta.py` (GTA của B s1500, nhịp+F0 thật, khớp khung: lệch 0 khung L1 0,49, lệch 1 khung 0,66) + `tools/p4_vocos.py` (khởi động D 1000 bước).
+- Người dùng nghe (Sơn Tinh NH): bản Vocos RIÊNG NH "trong hơn, bớt tiếng nhại" hơn Vocos gốc — NGƯỢC SQUIM (PESQ* 3,25 < 3,58). -> SQUIM không đủ tin để chọn Vocos; chọn bản P4 phải kèm nghe tai. Vocos tinh chỉnh đúng giọng có ích -> Vocos nhiều giọng P4 kỳ vọng đem lợi ích đó cho mọi giọng; giọng nam (adam) cần nghe xác nhận Vocos NH có tệ thật không.
+
+## L-055 — Máy nhà 16 GB RAM: không chạy chồng SaymeAI + train Vocos + Whisper large CPU (2026-12-03)
+- Chạy cùng lúc: P1b SaymeAI 8 song song (~5 GB), P4 Vocos (GPU, nạp dữ liệu), PhoWhisper-large CPU (~3 GB fp16 -> int8) => hết RAM, Claude Code dừng cả 3 tiến trình nền (01:4x).
+- Trạng thái lúc dừng: P1b 20/500 giọng (2455 file, 4,25 h âm, chạy lại được); P4 Vocos chưa tới mốc 2000 bước sau ~2 h (không có last.pt -> mất công); so Whisper chưa ra kết quả.
+- P4 Vocos trên RTX 2060 + CPU bận: < 2000 bước / 2 h -> quá chậm ở máy nhà khi CPU bị chiếm; nên chạy riêng hoặc thuê GPU.
+- Bài học: chạy tuần tự hoặc tối đa 1 việc nặng RAM + 1 việc GPU; log train phải ghi thẳng (python -u > file), không qua `grep` (bị giữ đệm, không thấy tiến độ).
+
+## L-056 — Bộ lấy giọng: x-vector (Flash) vs voice_emb SaymeAI trên giọng thật (2026-12-03)
+- `SaymeAI-Flash/tools/so_bo_lay_giong.py`: 80 giọng caudai, mẫu 10 s, lấy từ bản 1.wav tìm lại bằng bản 2.wav.
+- x-vector 192: cùng người 0,914 / khác người 0,203 (cách 0,711), EER 0%, top-1 100%, 352 ms/mẫu.
+- voice_emb 10×768: cùng 0,999 / khác 0,987 (cosine thô gần như hằng — có thành phần chung lớn, phải trừ trung bình nếu dùng), EER 0,1%, top-1 100%, 2.052 ms/mẫu (MOSS-Nano PyTorch).
+- => Cả hai đều PHÂN BIỆT người đủ tốt; phép thử này KHÔNG quyết định được bên nào giúp clone giống hơn. Chỉ biết sau khi train Flash điều kiện theo voice_emb (dữ liệu 697 giọng do SaymeAI sinh TỪ chính voice_emb -> khớp thầy). Đề xuất train A/B ở đợt GPU.
+
+## L-057 — LM tự hồi quy trên CPU: nút thắt là băng thông RAM, sinh LÔ nhiều câu gần như miễn phí (2026-12-03)
+- SaymeAI-LM P1 (trọng số ngẫu nhiên, 4 luồng): 6x512 mỗi bước lõi ~11,6 ms dù 1 lớp Linear riêng chỉ 0,07 ms -> aten::mm chiếm ~57–60%, đổi 1/4 luồng không nhanh hơn => đọc trọng số từ RAM mỗi bước.
+- Đầu sâu 12 bước tuần tự (12 mã/khung) tốn hơn cả lõi (7,6 s vs 5,4 s / 10 s âm) -> đổi đầu song song (GFSQ 12 nhóm song song, không phải RVQ).
+- Lô câu cùng giọng: 12x768 RTF 0,58 (1 câu) -> 0,20 (4) -> 0,12 (8) -> 0,08 (16). int8 động chỉ giúp câu đơn (0,58 -> 0,40), lô lớn gần như không khác.
+- Áp dụng: đọc văn bản dài = chia câu rồi sinh theo lô 8; stream câu đầu riêng. Số đủ: `saymeai-lm/KIEN_TRUC.md` mục 10.
+
+## L-058 — LM 73M train từ đầu trên 1,76 h một giọng: HỌC THUỘC sau ~1.500 bước (2026-12-03)
+- SaymeAI-LM P2 Ngọc Huyền (2.999 câu, 8x512, dropout 0,1, lr 3e-4, lô 3.000 khung): loss train 3,57 (b1000) -> 1,01 (b1500) -> 0,16 (b2300) nhưng VAL 6,86 (b1000) -> 11,32 (b2000). Dừng ở b2300.
+- Nguyên nhân: LM tự hồi quy chép lại mã khung trước rất dễ, dữ liệu quá ít -> nhớ từng câu. Câu đọc thử (mốc b1000) chưa thành tiếng nói rõ.
+- Áp dụng: KHÔNG train LM từ đầu trên 1 giọng ít dữ liệu. Train trước nhiều giọng (data/flash: 91 giọng, 25.217 câu ~20,8 h, đã có liq_codes + npz_r6) hoặc 697 giọng (~125 h), rồi tinh chỉnh giọng đích; theo dõi VAL mỗi 500 bước, giữ best theo VAL.
+
+## L-059 — Model nhiều giọng: tinh chỉnh riêng có lợi cho Flash, không cho LM (2026-12-03)
+- Flash 697 (+thẻ) tinh chỉnh 20 vòng trên 3.091 câu NH: Sơn Tinh WER 8,2% -> 6,9%, giống giọng 0,744 -> 0,778, hết rè/kéo lê. Val mel tốt nhất ở vòng 7 (train vẫn giảm -> chọn theo val).
+- LM p5 tinh chỉnh NH (trộn flash83, lr 3e-5): VAL tốt nhất ngay bước 500, WER 9,5% -> 10,2%. LM 140M cần >~5 h một giọng mới nhớ riêng (xem [[LESSONS#L-058]]).
+- Nhịp/F0 lấy từ Flash cho LM: kém nhịp riêng NH (13,6% vs 9,5%) với giọng có bộ nhịp riêng; chỉ dùng cho giọng clone.
+- Flash tinh chỉnh thẻ lô 64 OOM trên 32 GB (câu thẻ dài) -> lô 24.
+
+## L-060 — "Kéo lê lặp lại" của Flash là do Vocos GỐC bị ép hop 240, không phải mel (2026-12-03)
+- Vocos charactr/vocos-mel-24khz train hop 256; engine đặt `voc.head.istft.hop_length = 240` (100 khung/s) mà không train lại -> lệch pha giữa khung -> vang/kéo lê lặp lại. SQUIM (MOS/PESQ*/SI-SDR*) KHÔNG bắt được: mel thật -> Vocos gốc vẫn chấm PESQ* 3,93 nhưng người nghe nghe rõ kéo lê.
+- Mel thật -> Vocos riêng NH (vocos_nh_hd_b16000.pt, train hop 240): người dùng xác nhận "mất kéo lê luôn".
+- Hệ quả: Flash/HD phải dùng Vocos đã train hop 240. NH: vocos_nh_hd_b16000.pt. Nhiều giọng: phải train xong Vocos nhiều giọng hop 240 (model/vocos_ft, đã dừng b6000). Chấm vocoder phải NGHE, không chỉ SQUIM.
+
+## L-061 — Flash NH: thanh điệu bị NÉN ở MelHead, F0Flow đúng; flash_dur.pt sau --init là DurHead NỀN (2026-12-03)
+- Đo 80 câu NH (độ dài thật, nửa cung so trung vị câu, [đầu, giữa, cuối] âm tiết): F0Flow bám thật (ngã cuối +3,5 -> +3,9; hỏi cuối -3,5 -> -3,8) nhưng âm thanh ra bị nén: ngã +2,3, hỏi -2,5, nặng cuối -2,4 -> -0,8. Người dùng nghe "mây phủ -> mây phù", Whisper: phủ->phụ, ta->tạ, hô->hộ, phán->phạt.
+- Tạm: phóng F0 vào MelHead ×1,5 quanh TB (nhip "gian_cao_do"): Sơn Tinh 22 -> 18 lỗi, hết phủ->phụ; còn ngang->nặng (ta, hô) và nặng vẫn phẳng. Sửa gốc: train lại MelHead để bám F0 (tăng biên F0 / augment dịch cao độ / mất mát F0) — cần GPU.
+- `nh_flash_dur.pt` (p3_train --init, chọn theo val dur) trùng hệt DurHead nền 697 -> đọc nhanh 9%, "bây" ngắn 11%. Dùng DurHead trong nh_flash.pt (tỉ lệ 0,99). Kiểm file dur sau mỗi lần --init.
+- WER PhoWhisper có thể bị thổi lên do Whisper BỊA câu ở đoạn lặng cuối file (15,9% với cùng 22 lỗi) — đọc bảng lỗi, đừng chỉ nhìn WER.
+
+## L-062 — Flash: cờ HỮU THANH (vuv) của G2 lệch train/đọc -> đuôi âm hụt + đọc sai; luật theo âm vị sửa 21 -> 6 lỗi (2026-12-03)
+- MelHead train với vuv THẬT nhưng lúc đọc nhận vuv của G2. Đo NH: G2 khớp vuv thật 0,735 (âm tiết cuối câu 0,666): n 0,77/ng 0,74/j 0,64 bị tắt thanh; s 0,73/c 0,77/k 0,74 bị bật thanh (thật 0,23–0,36).
+- Triệu chứng người dùng nghe: "ạ", "nữa" cuối câu bị cắt hụt. Với nhịp + F0 + vuv THẬT, năng lượng âm tiết cuối đúng như người thật -> không phải MelHead/Vocos.
+- Sửa (engine._vuv): vô thanh = {c,k,t,p,s,ch,kh,th,f,<sil>}, còn lại hữu thanh; thẻ ≥39 giữ G2. Khớp 0,879 (âm tiết cuối 0,869). Sơn Tinh Flash NH: 21 -> 6 lỗi Whisper, CER 10,0 -> 6,3% (HD: 9 lỗi).
+- Điều tra "NH đọc nhanh": DurHead KHÔNG lệch (3.091 câu, tỉ lệ 0,996; âm tiết dài nhất −2,5%); 5 câu dashboard đầu tiên lệch do chọn mẫu + bản gốc có ~0,35 s lặng đầu -> dashboard chọn câu ngẫu nhiên + cắt lặng như nhau.
+- Việc tiếp: kiểm tra cùng lỗi vuv ở LM (doc_van_ban lấy vuv từ backbone VietSpeak) và HD.

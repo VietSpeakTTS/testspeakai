@@ -1,7 +1,7 @@
 ---
 title: Nhiệm vụ
 tags: [memory, tasks]
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Nhiệm vụ
@@ -26,7 +26,7 @@ updated: 2026-12-01
 - [x] P0 tải 91 giọng, P2 chuẩn bị (25.217 câu), P3 thử nhanh, nhịp riêng (nhip.json, D-025), gói zip GPU thuê
 - [ ] P3 đủ trên GPU thuê (người dùng chạy) -> tải flash.pt + mốc -> xuat_giong -> P4 đánh giá
 - [ ] (Tuỳ chọn) đọc nốt sách being_nobody từ nhóm 52; chấm thanh điệu 100 câu khó
-- [ ] Vocos nhiều giọng: tinh chỉnh trên GTA của MelHeadFlash (sau P3); tạm dùng vocos_hd (Ngọc Huyền) hoặc Vocos gốc
+- [ ] Vocos nhiều giọng HOP 240 (ƯU TIÊN, L-060: Vocos gốc ép hop 240 gây kéo lê): train tiếp từ model/vocos_ft b6000 trên GTA của Flash 697 (cần GPU thuê ~1–2 h); NH đã dùng vocos_nh_hd_b16000.pt (người dùng "tạm ổn" 2026-12-03)
 - [ ] API (FastAPI) giống saymeai/api
 
 ## Đang làm — VietSpeak-MOSS v1
@@ -83,3 +83,28 @@ updated: 2026-12-01
 - [x] LiquidCodec nhanh không train lại (D-030, L-046, `research/so_sanh_tocdo/LIQUID_NHANH.md`): 34,5 s -> 7,7 s Sơn Tinh; 1 môi trường `.venv-codec` đủ để đọc
 - [ ] LiquidCodec: sinh + giải gối nhau 1 môi trường -> server FastAPI + Docker -> ONNX; khứ hồi P0 (giữ thanh?)
 - [ ] SaymeAI-Flash: sửa R6 (MFA đa giọng + cổng lọc) — chờ duyệt
+
+## SaymeAI-Flash R6 (MFA đa giọng) + LiqFlash (2026-12-02)
+- [x] Gióng R6 + cổng lọc — xong 2026-12-02: âm tiết <40 ms 4,62% -> 0,05%, âm vị 1 khung 14,5% -> 0,2%, bỏ 56 câu
+- [x] Mã hoá Liquid đủ 25.217 câu (`p2liq_ma_hoa.py --giong tat_ca`) — xong 2026-12-02 (25 phút)
+- [x] `p2r6_npz.py` -> npz_r6: 25.164 câu (66 phút) — xong 2026-12-02
+- [x] A/B ab_liq10 vs ab_mel10 — xong 2026-12-02, L-048: B nhanh 3,8×, CER tốt hơn; A giống giọng hơn
+- [ ] Commit tool mới + sửa `p3_train.py` trong repo SaymeAI-Flash
+- [x] Gói máy thuê bản A: `D:/phanmem/claude/saymeai_flash_cloud_r6.zip` (1,62 GB), đã chạy thử độc lập
+- [x] Train A 83 giọng trên Vast 5090 (52 phút) + chấm — L-050, chọn e029 `model/flash_liq/liq.pt`
+- [ ] Sau A: bản B + GAN (`p3b_mel_gan.py` cần `--npz`/`--init`, nối vào chay_p3.sh)
+- [ ] Engine Flash đa tiến trình theo câu (như HD L-043), đo cps
+- [ ] Ghép lô đa tiến trình / tính sẵn cho p3liq_thu.py + p3_train.py (L-049) — trước khi train 500 giọng
+- [ ] Kịch bản 500 giọng: nhận danh sách giọng thật (mã, giới tính, miền) -> chạy lại `p0_chia_kich_ban.py --giong <file>`; cân nhắc thêm câu cho vần thiếu (oao, oap, oăm, uyn)
+- [x] B 83 giọng + GAN trên Vast (L-051) — mốc `model/flash_r6/gan/B_s1500.pt`, `B_s2000.pt`
+- [ ] Nghe/chấm B GAN (s1500 vs s2000) vs A cùng bộ câu + Sơn Tinh Ngọc Huyền 4 tiến trình
+- [ ] Engine Flash: tích hợp đa tiến trình (bench: B RTF 0,050, A 0,095 với 4 tiến trình)
+- [x] Chấm A vs B+GAN (L-052): chọn B `model/flash_r6/gan/B_s1500.pt` (+ flash_dur.pt) — chờ người dùng nghe xác nhận
+- [-] Flash B: tinh chỉnh Vocos nhiều giọng (P4, D-031, L-054) — NGƯỜI DÙNG HUỶ 2026-12-03 ở bước ~6000/20000 (nhường GPU cho SaymeAI-LM P2); mốc tốt nhất b4000 còn trong model/vocos_ft/. Trước đó: chạy GPU nhà: chay_p4_vocos.sh -> model/vocos_ft/; chọn bản bằng cham_re + cham_on_dinh rồi chép thành model/vocos_flash.pt
+- [ ] Train Flash 500 giọng (ước tính 2026-12-02, cần đo lại giờ dữ liệu hiện tại): kịch bản chia_500 = 126 h (~6,1× dữ liệu 83 giọng: 25.220 câu × 2,97 s = 20,8 h, đo 2026-12-03).
+  Dung lượng: wav 24 kHz 16-bit ~22 GB (44,1 kHz ~40 GB); gói đặc trưng npz (không liq) ~8–9 GB; Vast nên thuê ổ ≥ 60 GB.
+  Thời gian: MFA SAT tại nhà ~3–4 h; tạo npz vài giờ; GPU thuê: B chặng 1 ~3,5 h (20 vòng; ~1–1,5 h nếu sửa ghép lô L-049) + GAN ~20–30 phút + Vocos nhiều giọng (P4) ~1–2 h => ~5–6 h GPU.
+  Thứ tự: sửa ghép lô (L-049) -> MFA -> npz -> đóng gói -> B -> GAN -> P4 Vocos -> chấm (cham_on_dinh, cham_re, CER) so VieNeu.
+- [~] P1b dữ liệu 500 giọng bằng SaymeAI (2026-12-03): `SaymeAI-Flash/tools/p1b_sinh_500.py` -> `D:/phanmem/claude/data_train/<giọng>/raw/<muc>.wav|.txt` (48 kHz), kịch bản chia_500 + 1 câu bổ sung vần hiếm (oao, oap, oăm, uyn, ưn). 250 nam + 250 nữ cd_*, giữ lại 10 (chon_giong.json, bang_giong.tsv). CPU RTF ~0,32 -> ~40 h; tiến độ `data_train/tien_do.log`; chạy lại được. Sau đó: lọc Whisper CER -> MFA đa giọng -> npz.
+- [ ] (Đề xuất, chờ người dùng) Flash 500 giọng: thử điều kiện giọng = voice_emb SaymeAI (1×10×768, có sẵn `saymeai/model/voices/cd_*/voice.npz` cho cả 500 giọng) thay/kèm x-vector 192 VieNeu. So 3 cách (xv / voice_emb / cả hai) trên giọng giữ lại; clone chậm hơn (MOSS-Nano encode) nhưng giấy phép rõ hơn (MIT/Apache) và khớp đúng điều kiện của thầy.
+- [ ] SaymeAI-LM (D-033, `D:/phanmem/claude/saymeai-lm/HUONG_DAN.md`): P0 khung code -> P1 đo tốc độ -> P2 train 20 giọng -> P3 697 giọng (GPU thuê, hỏi trước) -> P4 thẻ + clone -> P5 A/B Flash -> P6 ONNX
