@@ -1,7 +1,7 @@
 ---
 title: Tiến độ
 tags: [memory, progress]
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Tiến độ
@@ -132,3 +132,14 @@ updated: 2026-12-03
 - 2026-12-03 tối: Clone Flash (the_flash.pt, mẫu 20 s, giọng giữ lại Duyên Hà My/Quốc Thắng, giống 0,62): người dùng nghe A/B cùng câu "clone khá giống, không giống là do lỗi kéo lê" -> ưu tiên số 1 = Vocos nhiều giọng hop 240 (L-060). Thanh điệu dẹt ở MelHead (L-061) là việc thứ 2. Tệp: saymeai-lm/thu/clone/.
 - 2026-12-03 ~23:40 VN: ✅ NGƯỜI DÙNG DUYỆT Flash Ngọc Huyền "chuẩn luôn, nghe gần giống y hệt" (D-034): sửa cờ hữu thanh theo âm vị (L-062, Sơn Tinh 21 -> 6 lỗi) + Vocos riêng NH + PauseHead. Thêm: PauseHead 697 (tools/p3p_ngat.py, Quốc Thắng tốc độ 0,84 -> 0,99, Duyên Hà My 0,94 -> 1,02 trên giọng KHÔNG có trong train), hồ sơ giọng (tools/ho_so_giong.py), dashboard so sánh (saymeai-lm/tools/bang_giong.py + web_bang.py, GPU cổng 10200 qua SSH). GPU Vast 5090 (ssh -p 58155 root@171.101.229.107) đang chạy đợt 2: MelHead bám F0 (tools/p3f_mel_f0.py) -> GTA (p4_gta2.py) -> Vocos hop 240 nhiều giọng.
 - 2026-12-03 ~00:00 VN: tạo 2 repo PRIVATE và push: VietSpeakTTS/SaymeAI-Flash (commit 5afce01), VietSpeakTTS/saymeai-lm (git init, commit đầu). Phát hiện testspeakai (repo doctiengviet) đang PUBLIC. GPU đợt 2: MelHead bám F0 lần 1 OOM (lô 24 + câu thẻ dài) -> chạy lại lô 12, bỏ câu > 12 s (chay_gpu3.sh).
+- 2026-12-04 ~00:20 VN: người dùng nghe Sơn Tinh (the_flash/the_f0 + vuv luật + PauseHead): "thanh vần điệu ổn rồi" -> chốt MelHead CŨ (the_flash.pt), MelHead bám F0 (model/f0/the_f0.pt) để dự phòng (L-063). Việc còn lại cho giọng khác: Vocos hop 240 nhiều giọng (đang train trên GPU).
+- 2026-12-04 ~00:45 VN — TỔNG KẾT SỬA 2026-12-03/04 (người dùng yêu cầu ghi nhớ):
+  1. Kéo lê = Vocos gốc ép hop 240 (L-060) -> NH dùng Vocos riêng NH; giọng khác chờ Vocos GAN chung hop 240 (đang train).
+  2. "ạ/nữa" hụt + lỗi thanh = vuv G2 lệch train/đọc (L-062) -> engine._vuv theo âm vị: Sơn Tinh NH 21 -> 6 lỗi (HD 9); the_flash chung + vuv: 5 lỗi.
+  3. Giọng khác đọc nhanh = thiếu ngắt giữa từ -> PauseHead 697 (model/ngat.pt): Quốc Thắng tốc độ 0,84 -> 0,99, Duyên Hà My 0,94 -> 1,02.
+  4. NH "đọc nhanh": DurHead đúng (0,996/3.091 câu); nh_flash_dur.pt là DurHead nền (L-061) -> dùng DurHead trong nh_flash.pt; dashboard chọn câu ngẫu nhiên + cắt lặng như nhau.
+  5. MelHead bám F0: hệ số bám 0,76 -> 0,99 nhưng nghe/pyin không khác (L-063) -> giữ MelHead cũ; người dùng: "thanh vần điệu ổn rồi".
+  6. Hồ sơ giọng (ho_so_giong.py), bản riêng (p5_rieng.py, engine._nap_rieng), dashboard (bang_giong/web_bang/web_log, 127.0.0.1 qua SSH), 3 repo GitHub (2 private mới; testspeakai đang public).
+  7. Người dùng duyệt: Flash NH "chuẩn luôn, gần giống y hệt" (D-034, tốc độ 1,0); chốt bản riêng + Vocos GAN cho mọi giọng (D-035).
+- 2026-12-04 ~07:30 VN: KÉO LÊ: thử 5 vocoder (L-067) -> lỗi ở mel Flash. MelHead + GAN (p3b_mel_gan B, 4.000 bước, 40.402 câu/1.369 giọng; model/gan697/B_s*.pt trên GPU): "dính" (unseen) 0,839 -> 0,788 (thật 0,783), chi tiết thật/model 1,40 -> 1,08. Người dùng nghe mốc 1000: "có vẻ cũng giảm"; KHÔNG dùng cắt lặng (người dùng). Thử NSF-HiFiGAN openvpi 44,1k (CC BY-NC-SA, chỉ thử) với mel MelHead GAN + F0 Flash: thu/vocos_thu/nsf_melgan4000_*.wav.
+- 2026-12-04 ~08:30 VN: ✅ FLASH V2 CHỐT (D-037, docs SaymeAI-Flash/docs/FLASH_V2.md): MelHead GAN + NSF-HiFiGAN 44,1k (GPU) + vuv âm vị + PauseHead v2 + hồ sơ 678 giọng + kNN x-vector cho giọng clone + sàn âm tiết cuối câu. Clone Quốc Thắng Sơn Tinh: hết mất chữ (thu/clone_nsf/SONTINH_quoc_thang_clone_flash_v2_nsf_BANCUOI_*.wav). MelHead nguyên mẫu + NSF vẫn kéo lê -> GAN bắt buộc. Push: SaymeAI-Flash 4927434.

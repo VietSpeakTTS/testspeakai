@@ -1,7 +1,7 @@
 ---
 title: Nhiệm vụ
 tags: [memory, tasks]
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Nhiệm vụ
@@ -26,7 +26,17 @@ updated: 2026-12-03
 - [x] P0 tải 91 giọng, P2 chuẩn bị (25.217 câu), P3 thử nhanh, nhịp riêng (nhip.json, D-025), gói zip GPU thuê
 - [ ] P3 đủ trên GPU thuê (người dùng chạy) -> tải flash.pt + mốc -> xuat_giong -> P4 đánh giá
 - [ ] (Tuỳ chọn) đọc nốt sách being_nobody từ nhóm 52; chấm thanh điệu 100 câu khó
-- [ ] Vocos nhiều giọng HOP 240 (ƯU TIÊN, L-060: Vocos gốc ép hop 240 gây kéo lê): train tiếp từ model/vocos_ft b6000 trên GTA của Flash 697 (cần GPU thuê ~1–2 h); NH đã dùng vocos_nh_hd_b16000.pt (người dùng "tạm ổn" 2026-12-03)
+- [~] Vocos GAN nhiều giọng HOP 240 (L-060): ĐANG train trên GPU 171.101.229.107:58155 (từ b6000 -> 26000, GTA 23.158 câu/1.368 giọng, ~0,21 s/bước) -> render clone lên dashboard, người dùng nghe chọn mốc
+- [x] 2026-12-03/04 sửa: vuv theo âm vị (L-062), PauseHead 697 (model/ngat.pt), hồ sơ giọng (ho_so_giong.py), Vocos riêng NH cho NH (D-034), dashboard so sánh (bang_giong/web_bang)
+- [x] MelHead bám F0 (p3f_mel_f0) — xong, KHÔNG dùng làm chính (L-063), giữ model/f0/the_f0.pt
+- [~] Bản RIÊNG từng giọng (D-035): Flash riêng 677 giọng (p5_rieng.py, 4 tiến trình, chỉ lưu khi mel val tốt hơn ≥0,5%) — đang chạy
+- [ ] Vocos GAN RIÊNG từng giọng (p4_vocos.py --nhe --tu <last.pt chung> --val 3 --am-d 0), chạy song song, sau khi Vocos chung xong
+- [ ] Bản riêng cho 300 giọng kịch bản đầy đủ (2.411 câu/giọng) khi 2 VPS sinh xong — Flash riêng + Vocos riêng (có tác dụng thật hơn 697 vì dữ liệu mới)
+- [ ] Engine dịch vụ: cài voices/<giọng>/{xv.npy, nhip.json, flash.pt?, vocos.pt?} cho cả 697 giọng (engine._nap_rieng đã hỗ trợ)
+- [ ] Áp các sửa hôm nay sang VietSpeak-HD và SaymeAI-LM (vuv theo âm vị, ngắt giữa từ)
+- [ ] Đo tốc độ công bằng Flash vs HD (nhiều tiến trình)
+- [ ] Người dùng quyết: chuyển repo testspeakai (public) sang private
+- [ ] Nhắc người dùng HUỶ máy Vast 171.101.229.107:58155 khi xong
 - [ ] API (FastAPI) giống saymeai/api
 
 ## Đang làm — VietSpeak-MOSS v1

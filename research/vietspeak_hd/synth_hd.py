@@ -100,7 +100,12 @@ class VietSpeakHD:
         f0in = None
         if self.use_f0:                                                    # nhánh cao độ: F0 của flow (nếu bật) hoặc G2
             from mel_head import f0_dac_trung
-            f0in = f0_dac_trung(f0_75[0, 0].numpy(), vuv_75[0, 0].numpy(), T, self.f0_mu, self.f0_sd, dien=False)[None]
+            v75 = vuv_75[0, 0].numpy()
+            if getattr(self, "vuv_luat", True):                           # L-062: nhánh F0 train với vuv THẬT -> cờ hữu thanh theo âm vị thay vuv G2
+                from vietspeak.frontend.phonemizer import phoneme_set as _ps
+                vo = {_ps.PHONEMES.index(p) for p in ("c", "k", "t", "p", "s", "ch", "kh", "th", "f", "<sil>")}
+                v75 = np.repeat([0.0 if p in vo else 1.0 for p in t["ph"][0].tolist()], dur75.numpy())[: len(v75)]
+            f0in = f0_dac_trung(f0_75[0, 0].numpy(), v75, T, self.f0_mu, self.f0_sd, dien=False)[None]
         mel = self.head(x, None, f0in) * self.sd + self.mu                # [1,100,T]
         if getattr(self, "cat_lang", False):
             # CẮT LẶNG: trong khung âm <sil> (biết chính xác từ âm vị + độ dài), sau 30 ms đầu ép phổ TẮT HẲN (−40 dB trong 60 ms).

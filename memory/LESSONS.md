@@ -1,7 +1,7 @@
 ---
 title: Kinh nghiệm kỹ thuật
 tags: [memory, lessons]
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Kinh nghiệm
@@ -405,3 +405,30 @@ SQUIM không tham chiếu (`tools/cham_re.py`, cửa sổ 4 s), Sơn Tinh B s150
 - Sửa (engine._vuv): vô thanh = {c,k,t,p,s,ch,kh,th,f,<sil>}, còn lại hữu thanh; thẻ ≥39 giữ G2. Khớp 0,879 (âm tiết cuối 0,869). Sơn Tinh Flash NH: 21 -> 6 lỗi Whisper, CER 10,0 -> 6,3% (HD: 9 lỗi).
 - Điều tra "NH đọc nhanh": DurHead KHÔNG lệch (3.091 câu, tỉ lệ 0,996; âm tiết dài nhất −2,5%); 5 câu dashboard đầu tiên lệch do chọn mẫu + bản gốc có ~0,35 s lặng đầu -> dashboard chọn câu ngẫu nhiên + cắt lặng như nhau.
 - Việc tiếp: kiểm tra cùng lỗi vuv ở LM (doc_van_ban lấy vuv từ backbone VietSpeak) và HD.
+
+## L-063 — "Thanh dẹt" chủ yếu do vuv G2, không phải MelHead; MelHead bám F0 (p3f_mel_f0) gần như không thêm gì đo được (2026-12-04)
+- Bảng thanh (pyin trên âm thanh ra, NH, nhịp thật): khi đưa vuv THẬT vào MelHead gốc (the_flash), cuối thanh hỏi −3,1 (thật −3,6; trước với vuv G2 −2,5), ngã +2,7 (thật +3,4; trước +2,3) -> phần lớn "nén thanh" ở L-061 là do vuv G2 (L-062).
+- p3f_mel_f0 (12k bước, 1.368 giọng): hệ số bám đo bằng bộ đọc F0 E: 0,76 -> 0,99, lỗi F0 0,24 -> 0,06 nửa cung, L1 0,2132 -> 0,2196; NHƯNG pyin trên âm thanh ra gần như y hệt the_flash. Nghi MelHead "chiều" bộ đọc E. Chọn bản theo tai người dùng.
+- Sơn Tinh (NH x-vector, Vocos NH, vuv luật, PauseHead): the_flash 5 lỗi Whisper / the_f0 6 lỗi (HD 9). Thanh nặng giữa âm tiết vẫn cao (+1,4 vs thật 0,0) ở cả hai — có thể do pyin với giọng kẹt.
+
+## L-064 — "<sil>" ngắn của MFA giữa âm tiết = NGẬM HƠI trước âm tắc, không phải ngắt; dạy PauseHead bằng chúng -> đọc giật từng chữ (2026-12-04)
+- Người dùng nghe Quốc Thắng (PauseHead v1): "đọc từng chữ giật cục". Câu "Món bún bò Huế…": người thật ngắt 3 chỗ ~400 ms; MFA còn đánh <sil> 27–53 ms trước c/k/d/t (18% c, 17% k, 12% z, 11% t) -> PauseHead v1 học cả chúng, chèn 10 chỗ ngắt.
+- Sửa: `p3p_ngat.py --min-ngat 8` (chỉ <sil> ≥ 107 ms là ngắt). Bản 91 giọng (npz_r6): đúng 3 chỗ như người thật. Bản 697 (dữ liệu SaymeAI sinh, ngắt thật chỉ 2,3%) quá dè dặt (model 0,6%, F1 0,25) -> dùng bản 91 giọng làm model/ngat.pt (v1 giữ ngat_v1_697_ngam_hoi.pt).
+- Bỏ ngậm hơi -> Quốc Thắng nhanh 11% (các khoảng ngậm hơi cộng lại đáng kể) -> HIỆU CHỈNH tốc độ theo bản thu (`ho_so_giong.py --wav --ngat`): đọc lại 20 câu thật, chỉnh toc_do (0,961 -> 0,864): 73,5 s thật / 73,1 s model.
+
+## L-065 — Nhấn nhá: model chung ĐÃ tái tạo tương phản nhấn của người thật; dữ liệu 697 (SaymeAI sinh) KHÔNG có nhấn (2026-12-04)
+- Thêm 3 kênh nhấn sea-g2p (nhấn/nhẹ) vào DurHead + F0Flow (`tools/p3s_nhan.py`, `saymeai_flash/nhan.py`): trên 697 giọng, chênh cao độ âm tiết nhấn − nhẹ của "thật" = −0,02 nửa cung (giọng TTS đọc đều) -> không học được gì, val dur xấu đi (0,0369 -> 0,0410).
+- Trên giọng NGƯỜI THẬT (691 VieNeu + NH): thật +0,60, model chung CHƯA thêm kênh đã +0,58 nửa cung -> model chung đã nhấn đúng mức; thêm kênh không cần. Muốn nhấn nhá mạnh hơn: cần dữ liệu người thật biểu cảm hơn / đánh dấu nhấn (`*từ*`) / luật hoặc LLM chọn từ nhấn.
+## L-066 — Máy Vast "256 nhân" thực tế chỉ ~14 nhân (tải ~13): việc nặng CPU song song 48 tiến trình chậm hơn 50 lần — đẩy phần nặng lên GPU (2026-12-04)
+- ho_so_giong 48 tiến trình CPU: 23 giọng/34 phút. Đo hồ sơ trên GPU + hiệu chỉnh tốc độ bằng THỜI LƯỢNG MODEL (engine.thoi_luong_noi, không sinh âm thanh) + 12 tiến trình: 678 giọng/14 phút.
+- Lệnh ssh có `pkill -f <mẫu>` mà chuỗi lệnh chứa mẫu đó -> tự giết phiên ssh (exit 255). Dùng file script + pgrep/kill trong script.
+
+## L-067 — Kéo lê còn lại của Flash (697 giọng) nằm ở MEL của MelHead, KHÔNG ở vocoder: thử 5 vocoder (2026-12-04)
+- Phép thử mỗi câu [gốc | mel THẬT -> vocoder | mel Flash -> Vocos GAN | mel Flash -> vocoder] trên cd_bui_khanh_linh_f738 với: Vocos GAN hop 240 (b26000), BigVGAN-v2 (nvidia 24k 100band, đổi mel HTK->Slaney + co 100->93,75 khung/s), FreeV (train lại 3k bước), RNDVoC (LibriTTS 24k train sẵn, 3,6M), HiFi-GAN V3 (train từ đầu, 8·6·5). Người dùng: "bản 2 trong và bản 4 nào cũng kéo lê" -> lỗi ở mel Flash.
+- Chi phí/tốc độ ghi nhận: BigVGAN-v2 112M (CPU chậm); RNDVoC GPU RTF 0,013; FreeV CPU RTF 0,02–0,06; HiFi-GAN V3 1,47M CPU RTF 0,12. GAN-WaveNeXt 2: không mã nguồn, 410 GPU-h.
+- Hướng sửa: MelHead + GAN (tools/p3b_mel_gan.py bản B, chỉ số "dính" t~t+3 và "chi tiết thời gian" đo đúng hiện tượng nhòe/kéo lê), rồi GTA mới -> tinh chỉnh Vocos. Cắt lặng (engine.cat_lang) chỉ xử lý phần trong khoảng lặng.
+
+## L-068 — Giọng CLONE nuốt chữ: DurHead quá nhạy với x-vector lạ -> kéo x-vector về kNN giọng đã học cho nhịp/cao độ (2026-12-04)
+- Người dùng: clone Quốc Thắng (NSF lẫn Vocos) mất chữ ("ở núi Tản Viên", "tinh", "tám"); Hà My ít hơn. Đo: x-vector clone (cos 0,97 với x-vector dữ liệu của chính người đó) vẫn làm DurHead co "ở núi Tản Viên" còn 46/84/131/133 ms (dữ liệu: 65/139/195/195; NH 81/196/238/270). Quốc Thắng xa mọi giọng trong bảng (gần nhất cos 0,77; Hà My 0,85) -> ngoài vùng đã học.
+- Sửa engine `_giong_nhip`: giọng ngoài bảng -> x-vector cho DurHead/PauseHead/F0Flow = 30% clone + 70% trung bình có trọng số 5 giọng gần nhất; MelHead vẫn x-vector clone. -> 113/219/293/298 ms; Sơn Tinh QT 26 -> 13 lỗi Whisper, hết cụm bị thiếu.
+- Bug kèm theo: do_nhip resample âm thanh model với SR=24k cố định trong khi NSF ra 44,1k -> nhịp clone đo sai (cao độ +5 nửa cung, tốc độ ×1,3). Sửa: orig_sr=self.sample_rate.

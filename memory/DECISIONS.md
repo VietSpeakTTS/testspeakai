@@ -1,7 +1,7 @@
 ---
 title: Quyết định kỹ thuật
 tags: [memory, decisions, adr]
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Quyết định (ADR)
@@ -166,3 +166,23 @@ Cấu hình chốt cho giọng NH (thay thế D-031 RIÊNG cho NH: dùng Vocos r
 - PauseHead `model/ngat.pt` (697 giọng, ngưỡng 0) — mặc định bật khi có file
 - Tốc độ: toc_do 1,0 (người dùng chọn 2026-12-03, so A/B với 0,97 trên dashboard)
 Số đo Sơn Tinh: 6 lỗi Whisper (HD 9), CER 6,3%, giống giọng 0,821. Giọng khác: chờ Vocos nhiều giọng hop 240 + MelHead bám F0 (đợt GPU 2).
+
+## D-035 — Mỗi giọng dùng BẢN RIÊNG của giọng đó + Vocos qua GAN hop 240; clone dùng bản chung (2026-12-04)
+Người dùng chốt: "giọng nào dùng riêng của giọng đó và đều được qua GAN để loại kéo lê, chạy đa luồng".
+- Engine `_nap_rieng(voice)`: nếu `voices/<giọng>/flash.pt` (DurHead/F0Flow/MelHead) và/hoặc `vocos.pt` có -> dùng; không có (clone) -> bản chung (the_flash + Vocos GAN chung). Đệm 16 giọng trong RAM; tốc độ đọc không đổi.
+- Flash riêng 697: model chung đã train trên chính các câu này -> tinh chỉnh ít/không cải thiện (4/6 giọng đầu 0–3%) -> CHỈ lưu khi mel val tốt hơn ≥0,5%. Giọng ngoài train (Quốc Thắng, 40 câu): giống 0,647 -> 0,742, Sơn Tinh 0,655 -> 0,757.
+- Vocos: mọi giọng phải qua Vocos GAN hop 240 (chung, rồi riêng từng giọng) — không dùng Vocos gốc (L-060).
+- Thay thế D-031 (Vocos mặc định) cho dịch vụ.
+
+## D-036 — Flash DỊCH VỤ = 1 FILE `flash_dichvu.pt` (model chung + Vocos GAN hop 240 + PauseHead v2 + bảng giọng) (2026-12-04)
+Người dùng: "làm 1 model chung", bỏ 18 bản Flash riêng (cải thiện < 1–3%).
+- `tools/dong_goi_dichvu.py`; file 103,6 MB, 678 giọng (677 + ngochuyen); mỗi giọng {ten, xv[192], nhip{toc_do (hiệu chỉnh theo bản thu), gian_nghi_phay, cao_do_nua_cung, gian_cao_do}} ~2 KB.
+- Engine: `SaymeAIFlash("flash_dichvu.pt").say(text, voice="<mã hoặc tên>")`; thư mục voices/ (clone) ưu tiên trước bảng. Nạp 2 s; ~0,1 RTF CPU 8 luồng.
+- Model trong gói = the_flash.pt (KHÔNG dùng bản nhấn âm, L-065). Thay thế D-035 phần "bản riêng" (giữ engine._nap_rieng cho giọng có dữ liệu mới sau này).
+- Bản sao: SaymeAI-Flash/model/dichvu/flash_dichvu.pt + vocos_gan_chung_b26000.pt.
+
+## D-037 — Flash v2 = MelHead GAN + NSF-HiFiGAN 44,1 kHz (người dùng: "tuyệt vời, sắc, rõ nét, không kéo lê, y giọng thật") (2026-12-04)
+- Gói `SaymeAI-Flash/model/dichvu/flash_dichvu_v2.pt` (= flash_dichvu.pt + mel từ MelHead GAN B_s4000), `SaymeAIFlash(..., vocoder="nsf", nsf_dev="cuda")`.
+- NSF: openvpi nsf_hifigan_44.1k_hop512_128bin_2024.02 (CC BY-NC-SA — người dùng xác nhận CHỈ dùng local, phi thương mại, tự chịu trách nhiệm); mã DiffSinger (Apache-2.0) ở `saymeai_flash/nsf/`; cầu nối `saymeai_flash/nsf_vocoder.py` (mel 24k HTK -> 44,1k Slaney + F0 Flash). Không dùng cắt lặng (người dùng).
+- Tốc độ Sơn Tinh (~100 s): Vocos CPU 11,4 s (RTF 0,11) | SaymeAI thường 2×8 27,5 s (0,29) | NSF CPU 16 luồng 56,9 s (0,56) | NSF GPU RTX 2060 15,2 s (0,15). -> NSF nên chạy GPU.
+- Bổ sung D-037 (2026-12-04): MelHead NGUYÊN MẪU + NSF vẫn kéo lê (người dùng nghe sontinh_ngochuyen_NGUYENMAU_nsf) -> MelHead GAN là BẮT BUỘC; NSF không tự sửa. Engine thêm: sàn độ dài âm tiết cuối câu (he_so_cuoi = 1,0 × TB âm tiết khác; thật trung vị 1,34) sửa "mưa về" mất chữ; giọng clone dùng x-vector kNN cho nhịp (L-068).
