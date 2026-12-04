@@ -432,3 +432,8 @@ SQUIM không tham chiếu (`tools/cham_re.py`, cửa sổ 4 s), Sơn Tinh B s150
 - Người dùng: clone Quốc Thắng (NSF lẫn Vocos) mất chữ ("ở núi Tản Viên", "tinh", "tám"); Hà My ít hơn. Đo: x-vector clone (cos 0,97 với x-vector dữ liệu của chính người đó) vẫn làm DurHead co "ở núi Tản Viên" còn 46/84/131/133 ms (dữ liệu: 65/139/195/195; NH 81/196/238/270). Quốc Thắng xa mọi giọng trong bảng (gần nhất cos 0,77; Hà My 0,85) -> ngoài vùng đã học.
 - Sửa engine `_giong_nhip`: giọng ngoài bảng -> x-vector cho DurHead/PauseHead/F0Flow = 30% clone + 70% trung bình có trọng số 5 giọng gần nhất; MelHead vẫn x-vector clone. -> 113/219/293/298 ms; Sơn Tinh QT 26 -> 13 lỗi Whisper, hết cụm bị thiếu.
 - Bug kèm theo: do_nhip resample âm thanh model với SR=24k cố định trong khi NSF ra 44,1k -> nhịp clone đo sai (cao độ +5 nửa cung, tốc độ ×1,3). Sửa: orig_sr=self.sample_rate.
+
+## L-069 — Clone: đo tốc độ KHÔNG văn bản sai chiều -> nhịp "chỗ nhanh chỗ chậm"; cần lời mẫu (2026-12-04)
+- Quốc Thắng: hồ sơ có văn bản toc_do 0,86 (nói chậm); do_nhip mù từ 20 s mẫu: 1,10 (nói nhanh) + bù ngắt phẩy 2,0 -> nói vội giữa các chỗ ngắt dài (người dùng: "chỗ đọc nhanh, chỗ đọc chậm", "khắp các vùng" nhanh).
+- Sửa: clone(van_ban=lời mẫu) -> toc_do = thời lượng CÓ TIẾNG model (engine._chi_am: bỏ mọi <sil>) / thật (librosa.effects.split top_db 35), lặp 2 lần -> 0,77. Không lời: kẹp toc_do 0,85–1,15, gian_nghi_phay 0,7–1,4.
+- Tỉ lệ từng âm tiết so TB câu (thật, 74.936 âm tiết): 1% 0,49 | 5% 0,61 | 10% 0,68 | trung vị 0,97 — hư từ ngắn là tự nhiên, không phải lỗi.
